@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F1E8">
+<title>离线连续语音 · 双轨无感替换 · 专利演示</title>
+<style>
+:root{
+  --paper:#F4F1E8;--panel:#F8F6F0;--ink:#1B1A17;--mute:#6B665C;
+  --red:#B5342A;--green:#0B3D24;--blue:#405F70;--rule:#D7D1C1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 24px 56px}
+.topline{display:flex;align-items:center;gap:10px;color:var(--red);font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.16em}
+.topline i{display:block;width:34px;height:1px;background:var(--red)}
+h1{font-size:clamp(24px,4vw,38px);margin:12px 0 6px;letter-spacing:-.02em;font-weight:800}
+.lead{margin:0 0 20px;color:var(--mute);font-size:13px;line-height:1.8;max-width:900px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button{
+  font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;
+  color:var(--ink);background:transparent;border:1px solid var(--rule);
+  padding:9px 13px;cursor:pointer;transition:.2s;
+}
+button:hover{border-color:var(--red);color:var(--red)}
+button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sep{width:1px;height:22px;background:var(--rule);margin:0 4px}
+.stage{position:relative;border:1px solid var(--rule);background:var(--panel);overflow:hidden}
+canvas#scene{display:block;width:100%;height:720px}
+body.embed .wrap{padding:14px 16px 18px}
+body.embed .topline,body.embed h1,body.embed .lead,body.embed .legend,body.embed .logic,body.embed .note{display:none}
+body.embed canvas#scene{height:720px}
+.badge{position:absolute;left:16px;top:14px;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
+.badge b{color:var(--red)}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0}
+.cell{background:var(--panel);padding:12px 14px}
+.cell .k{font:600 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
+.cell .v{font-size:15px;font-weight:700;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .v.red{color:var(--red)}.cell .v.green{color:var(--green)}.cell .v.blue{color:var(--blue)}
+.progress{height:3px;background:var(--rule);position:relative}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;font-size:12px;line-height:1.8;color:var(--mute)}
+.legend h3{font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--ink);margin:0 0 8px}
+.legend b{color:var(--ink)}
+.logic{margin-top:22px;padding:16px 18px;border:1px solid var(--rule);background:var(--panel)}
+.logic>h3{font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--red);margin:0 0 14px}
+.logic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:12px;line-height:1.85;color:var(--mute)}
+.logic-grid h4{font:700 12px/1.4 sans-serif;color:var(--ink);margin:0 0 8px}
+.logic-grid b{color:var(--ink)}
+.note{margin-top:18px;padding:12px 14px;border-left:3px solid var(--red);background:rgba(181,52,42,.045);font-size:12px;line-height:1.8;color:var(--mute)}
+@media(max-width:760px){
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .legend{grid-template-columns:1fr}
+  .logic-grid{grid-template-columns:1fr}
+  canvas#scene{height:600px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline"><i></i><span>PATENT MOTION STUDY · VOICE / 离线连续语音转写</span></div>
+  <h1>离线连续语音 · 双轨无感替换</h1>
+  <p class="lead">全程断网。语音切成片后分给两条轨：快轨用小模型先出草稿上屏，慢轨用大模型在后台精修；定稿按时间戳锚定到草稿位置，只替换差异字符。</p>
+
+  <div class="bar">
+    <button id="play" class="on">⏸ 暂停</button>
+    <button id="replay">↺ 重播</button>
+    <button id="speed">速度 ×1</button>
+    <span class="sep"></span>
+    <button data-t="0.8">0 采集</button>
+    <button data-t="2.4">1 切片</button>
+    <button data-t="4.2">2 双轨</button>
+    <button data-t="6.2">3 草稿上屏</button>
+    <button data-t="8.6">4 后台精修</button>
+    <button data-t="10.5">5 无感替换</button>
+    <button data-t="12.1">6 DONE</button>
+  </div>
+
+  <div class="stage">
+    <div class="badge">SCENE <b id="sceneId">00 / 音频采集</b></div>
+    <canvas id="scene" width="1000" height="720"></canvas>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+
+  <div class="hud">
+    <div class="cell"><div class="k">模拟时间</div><div class="v" id="hTime">0.0 s</div></div>
+    <div class="cell"><div class="k">网络状态</div><div class="v red" id="hNet">OFFLINE / 物理隔离</div></div>
+    <div class="cell"><div class="k">当前链路</div><div class="v" id="hTrack">等待输入</div></div>
+    <div class="cell"><div class="k">显示区域</div><div class="v" id="hScreen">空</div></div>
+  </div>
+
+  <div class="legend">
+    <div>
+      <h3>画面元素</h3>
+      顶部＝音频流被切成片（停顿 500–800ms 切一刀，说太久 8–10s 强制硬切）<br>
+      中部两条轨：<b>快轨 CPU</b> 出草稿、<b>慢轨 NPU</b> 出定稿<br>
+      显示区＝用户看到的字：草稿逐字上屏 → 错字原位换成对字<br>
+      底部＝算力仪表盘（队列积压→清零）与全程断网标记
+    </div>
+    <div>
+      <h3>正在发生什么</h3>
+      你说"我明天到北京出差"。<b>快轨</b>用小模型立刻吐出草稿"我明天到<b>被</b>京出差"先上屏——你马上有字看；<b>慢轨</b>用大模型在后台精修，词库命中"被京→北京"、再把相邻切片的重复字缝掉。定稿一到，按时间戳＋屏幕坐标锚定到"被"字，只改这一个字，其余不动。
+    </div>
+    <div>
+      <h3>专利要点</h3>
+      <b>切片</b>：停顿阈值切、超时硬切，防内存爆掉<br>
+      <b>双轨</b>：第一响应延迟 &lt; 第二响应延迟，快出草稿慢出定稿<br>
+      <b>替换</b>：全量覆盖 或 差异抹除（本页演示差异抹除）<br>
+      <b>收尾</b>：积压提示 → 处理进度 → 全部完成 DONE
+    </div>
+  </div>
+
+  <div class="logic">
+    <h3>专利机制解读</h3>
+    <div class="logic-grid">
+      <div>
+        <h4>① 为什么先切片</h4>
+        听见停顿 500–800ms 就切一刀，尽量不切断一句完整的话；一句话说完太久（8–10s）就强制硬切，防止长音频把内存撑爆。切片用完就销毁，几十上百分钟连说也不占内存。
+      </div>
+      <div>
+        <h4>② 为什么要两条轨</h4>
+        端侧算力和精度本来是矛盾的：小模型快但会写错字，大模型准但慢。那就别让它们互相等——<b>快轨（CPU）</b>先把草稿流式吐出来给你看，<b>慢轨（NPU）</b>在后台慢慢精修。两轨异步并行，各自用最合适的硬件。
+      </div>
+      <div>
+        <h4>③ 什么叫"无感替换"</h4>
+        定稿好了，不去动你看的那段文字的其余部分：按时间戳找到草稿在屏幕上的位置，只把差异的那一个字抹掉、写上对字（差异抹除），也能整段覆盖。配合算力仪表盘把后台等待变成看得见的进度，你不用干等、也不会误操作。
+      </div>
+    </div>
+  </div>
+
+  <div class="note">示意动画：文字、时长与切片阈值取自专利 CN 122201305 A 说明书（优选 500–800ms 停顿切、8–10s 硬切，快轨 CPU／慢轨 NPU），参数为示例值。</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+  var cv=document.getElementById('scene'),ctx=cv.getContext('2d');
+  var W=1000,H=720,DPR=Math.min(window.devicePixelRatio||1,2);
+
+  // ===== 时间轴（秒）=====
+  var AUDIO_END=1.6, SLICE_END=3.2, DUAL_END=5.0, DRAFT_END=7.0,
+      DEEP_END=9.5, REPLACE_END=11.5, DONE_END=12.5;
+  var DUR=12.5;
+  var t=0,playing=true,speed=1,last=0;
+
+  var qs=new URLSearchParams(location.search);
+  if(qs.has('t')){t=Math.max(0,Math.min(DUR-0.01,parseFloat(qs.get('t'))||0));playing=false;}
+  if(qs.has('pause'))playing=false;
+  if(qs.has('speed'))speed=parseFloat(qs.get('speed'))||1;
+
+  var embedded=document.body.classList.contains('embed');
+  function fit(){
+    cv.width=W*DPR;cv.height=H*DPR;
+    cv.style.width='100%';cv.style.height=(embedded?'720px':(window.innerWidth<=760?'600px':'720px'));
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  fit();window.addEventListener('resize',fit);
+
+  function box(x,y,w,h,title,active,accent){
+    ctx.fillStyle=active?'rgba(181,52,42,.045)':'rgba(27,26,23,.018)';
+    ctx.fillRect(x,y,w,h);
+    var c=accent||'#B5342A';
+    ctx.strokeStyle=active?c.replace(')',',.5)').replace('rgb(','rgba('):'#D7D1C1';
+    if(c.charAt(0)==='#'){ctx.strokeStyle=active?'rgba(181,52,42,.5)':'#D7D1C1';}
+    ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+    ctx.fillStyle=active?'#B5342A':'#6B665C';
+    ctx.font='600 10px ui-monospace,Consolas,monospace';
+    ctx.fillText(title,x+10,y+17);
+  }
+  function ring(cx,cy,r,p,label,color,sub){
+    ctx.lineWidth=6;ctx.strokeStyle='#E2DDD0';
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+    if(p>0){ctx.strokeStyle=color;ctx.lineCap='round';
+      ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*p);ctx.stroke();ctx.lineCap='butt';}
+    ctx.fillStyle='#1B1A17';ctx.textAlign='center';
+    ctx.font='700 15px ui-monospace,Consolas,monospace';ctx.fillText(label,cx,cy+2);
+    ctx.fillStyle='#6B665C';ctx.font='9px ui-monospace,Consolas,monospace';ctx.fillText(sub,cx,cy+r+15);
+    ctx.textAlign='left';
+  }
+  function bar(x,y,w,h,p,color){
+    ctx.fillStyle='#D7D1C1';ctx.fillRect(x,y,w,h);
+    ctx.fillStyle=color;ctx.fillRect(x,y,w*Math.max(0,Math.min(1,p)),h);
+  }
+  function stageOf(s){
+    if(s<AUDIO_END)return '00 / 音频采集';
+    if(s<SLICE_END)return '01 / 动态切片';
+    if(s<DUAL_END)return '02 / 双轨分发';
+    if(s<DRAFT_END)return '03 / 草稿逐字上屏';
+    if(s<DEEP_END)return '04 / 慢轨后台精修';
+    if(s<REPLACE_END)return '05 / 无感替换';
+    return '06 / 完成 DONE';
+  }
+
+  function draw(s){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(27,26,23,.045)';ctx.lineWidth=1;
+    for(var g=40;g<W;g+=40){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,H);ctx.stroke();}
+    for(var g2=40;g2<H;g2+=40){ctx.beginPath();ctx.moveTo(0,g2);ctx.lineTo(W,g2);ctx.stroke();}
+
+    // ===== 区域1：音频流与切片 y=44-150 =====
+    var aAct=s<AUDIO_END||(s>=AUDIO_END&&s<SLICE_END);
+    box(24,44,952,110,'① AUDIO STREAM / 音频流 · 动态切片',aAct);
+    var cuts=[300,560,820];
+    var waveActive=s<AUDIO_END;
+    ctx.strokeStyle=waveActive?'rgba(181,52,42,.8)':'rgba(27,26,23,.18)';
+    ctx.lineWidth=1.6;
+    ctx.beginPath();
+    for(var x=44;x<968;x+=4){
+      var amp=waveActive?(10+16*Math.abs(Math.sin(x*0.06)+Math.sin(x*0.017)*0.7)):6;
+      var y=98-Math.sin(x*0.11)*amp*0.5;
+      if(x===44)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    // 切点
+    var cutLabels=['停顿切','停顿切','硬切 8–10s'];
+    for(var i=0;i<cuts.length;i++){
+      var shown=s>=SLICE_END||(s>=AUDIO_END&&s<SLICE_END&&(i+1)*1.0<=s-AUDIO_END+0.6);
+      ctx.strokeStyle=shown?'rgba(181,52,42,.55)':'rgba(181,52,42,.18)';
+      ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cuts[i],66);ctx.lineTo(cuts[i],132);ctx.stroke();ctx.setLineDash([]);
+      if(shown){ctx.fillStyle='#B5342A';ctx.font='600 10px ui-monospace,Consolas,monospace';
+        ctx.fillText(cutLabels[i],cuts[i]-24,60);}
+    }
+    ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
+    ctx.fillText('停顿 500–800ms → 切',44,142);
+    ctx.fillText('说太久 8–10s → 强制硬切（防内存爆）',330,142);
+    ctx.fillText('切片用完即销毁',700,142);
+
+    // ===== 区域2：异步双轨 y=160-330 =====
+    var fastAct=s>=DUAL_END&&s<DEEP_END;
+    box(24,160,460,170,'② FAST TRACK / 快轨 · CPU · 轻量模型 · 流式草稿',fastAct);
+    var fp=s<DUAL_END?0:(s<DRAFT_END?(s-DUAL_END)/(DRAFT_END-DUAL_END):1);
+    ring(96,246,38,fp,'CPU','#0B3D24','低延迟');
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';
+    ctx.fillText('小模型流式解码',150,222);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('先出草稿，立刻上屏',150,246);
+    if(s>=DUAL_END){
+      ctx.fillStyle='#B5342A';ctx.font='700 12px sans-serif';
+      ctx.fillText('草稿：我明天到被京出差',150,278);
+      ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
+      ctx.fillText('"被" 是同音错字',150,300);
+    }else{
+      ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('等待切片分发…',150,278);
+    }
+
+    var deepAct=s>=DEEP_END&&s<REPLACE_END;
+    box(504,160,472,170,'③ DEEP TRACK / 慢轨 · NPU · 深度模型 · 后台精修',deepAct);
+    var dp=s<DUAL_END?0:(s<DEEP_END?(s-DUAL_END)/(DEEP_END-DUAL_END):(s<REPLACE_END?(s-DEEP_END)/(REPLACE_END-DEEP_END):1));
+    ring(576,246,38,dp,'NPU','#405F70','高延迟');
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';
+    ctx.fillText('深度语义精修',630,222);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('词库映射 + 相邻切片边界去重',630,246);
+    if(s>=DEEP_END){
+      ctx.fillStyle='#0B3D24';ctx.font='700 12px sans-serif';
+      ctx.fillText('定稿：我明天到北京出差',630,278);
+      ctx.fillStyle='#405F70';ctx.font='10px ui-monospace,Consolas,monospace';
+      ctx.fillText('词库命中：被京 → 北京',630,300);
+    }else if(s>=DUAL_END){
+      ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('后台推理中…',630,278);
+    }else{
+      ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('等待切片分发…',630,278);
+    }
+
+    // ===== 区域3：显示区域 y=342-560 =====
+    // 显示区起画点对齐 stageOf 的 DUAL_END（与"草稿上屏"阶段起点一致）
+    var dispAct=s>=DUAL_END;
+    box(24,342,952,218,'④ DISPLAY / 显示区域 · 草稿逐字上屏 → 定稿原位替换',dispAct);
+    // 屏幕
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(60,378,880,126);
+    ctx.strokeStyle='#D7D1C1';ctx.lineWidth=1;ctx.strokeRect(60.5,378.5,879,125);
+    // 状态徽章
+    if(s>=DUAL_END){
+      var badge=s<DEEP_END?'DRAFTING':(s<REPLACE_END?'REFINING':'DONE');
+      var bcol=s<DEEP_END?'#B5342A':(s<REPLACE_END?'#405F70':'#0B3D24');
+      ctx.fillStyle=bcol;ctx.font='700 10px ui-monospace,Consolas,monospace';
+      ctx.fillText(badge,900,400);
+    }
+    var draft=['我','明','天','到','被','京','出','差'];
+    var fin=['我','明','天','到','北','京','出','差'];
+    var DIFF=4,x0=300,step=52,y=452;
+    if(s>=DUAL_END){
+      var shown=0;
+      if(s<DUAL_END+1.6) shown=Math.min(8,Math.floor((s-DUAL_END)/1.6*8)+1);
+      else shown=8;
+      var rp=s<DEEP_END?0:(s<REPLACE_END?(s-DEEP_END)/(REPLACE_END-DEEP_END):1);
+      ctx.font='700 22px sans-serif';
+      for(var k=0;k<shown;k++){
+        var cx=x0+k*step;
+        if(k===DIFF){
+          var r=Math.round(181+(11-181)*rp),gg=Math.round(52+(61-52)*rp),b=Math.round(42+(36-42)*rp);
+          ctx.fillStyle='rgba('+r+','+gg+','+b+',.14)';ctx.fillRect(cx-8,y-32,44,46);
+          ctx.fillStyle='rgb('+r+','+gg+','+b+')';
+          // 同一个位置只画一个字：前半画错字"被"，过半画对字"北"，绝不叠画
+          ctx.fillText(rp>=0.5?fin[k]:draft[k],cx,y);
+        }else{
+          ctx.fillStyle='#1B1A17';ctx.fillText(draft[k],cx,y);
+        }
+      }
+      // 锚点标注
+      if(s>=DEEP_END){
+        var ax=x0+DIFF*step+12;
+        ctx.strokeStyle='rgba(181,52,42,.6)';ctx.setLineDash([3,3]);
+        ctx.beginPath();ctx.moveTo(ax,y-36);ctx.lineTo(ax,y-64);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle='#B5342A';ctx.font='600 10px ui-monospace,Consolas,monospace';
+        ctx.fillText('时间戳+屏幕坐标锚定',ax-58,y-70);
+      }
+    }else{
+      ctx.fillStyle='#6B665C';ctx.font='13px sans-serif';ctx.fillText('等待草稿上屏…',x0,y);
+    }
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('差异抹除：只把错的那个字换掉，其余原封不动（也可整段全量覆盖）',60,522);
+    ctx.fillStyle='#405F70';ctx.font='10px ui-monospace,Consolas,monospace';
+    ctx.fillText('替换后 DONE，全程无等待感',60,544);
+
+    // ===== 区域4：算力仪表盘 + 断网 y=572-700 =====
+    box(24,572,460,128,'⑤ COMPUTE / 算力仪表盘',s>=DUAL_END&&s<DONE_END);
+    var q=s<DUAL_END?0:(s<DEEP_END?3:(s<REPLACE_END?2:1));
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';
+    ctx.fillText('待处理切片：'+q,44,616);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    if(s<DONE_END){ctx.fillText('后台还在改字 → 显示处理进度',44,642);}
+    else{ctx.fillStyle='#0B3D24';ctx.fillText('全部完成，积压清零',44,642);}
+    var cp=s<DUAL_END?0:(s<DONE_END?(s-DUAL_END)/(DONE_END-DUAL_END):1);
+    bar(44,662,420,10,cp,'#0B3D24');
+    ctx.fillStyle='#6B665C';ctx.font='9px ui-monospace,Consolas,monospace';
+    ctx.fillText('积压提示 → 处理进度 → DONE',44,690);
+
+    box(504,572,472,128,'⑥ NETWORK / 全程断网 · 物理隔离',true);
+    // 打叉的网络图标
+    ctx.strokeStyle='#B5342A';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(548,626,16,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(537,615);ctx.lineTo(559,637);ctx.moveTo(559,615);ctx.lineTo(537,637);ctx.stroke();
+    ctx.fillStyle='#B5342A';ctx.font='700 12px ui-monospace,Consolas,monospace';
+    ctx.fillText('NETWORK PORT: CLOSED',580,620);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('无 WiFi · 无蓝牙 · 无云端上传',580,644);
+    ctx.fillText('音频与文字都不出本机',580,666);
+    if(s>=DONE_END){
+      ctx.fillStyle='#0B3D24';ctx.font='700 26px ui-monospace,Consolas,monospace';
+      ctx.fillText('DONE',900,660);
+    }
+  }
+
+  var elPlay=document.getElementById('play'),elReplay=document.getElementById('replay'),
+      elSpeed=document.getElementById('speed'),elProg=document.getElementById('prog'),
+      elScene=document.getElementById('sceneId'),elTime=document.getElementById('hTime'),
+      elNet=document.getElementById('hNet'),elTrack=document.getElementById('hTrack'),
+      elScreen=document.getElementById('hScreen');
+  elPlay.onclick=function(){playing=!playing;elPlay.textContent=playing?'⏸ 暂停':'▶ 播放';elPlay.className=playing?'on':'';};
+  elReplay.onclick=function(){t=0;playing=true;elPlay.textContent='⏸ 暂停';elPlay.className='on';};
+  var speeds=[1,0.5,2],si=0;
+  elSpeed.onclick=function(){si=(si+1)%3;speed=speeds[si];elSpeed.textContent='速度 ×'+speed;};
+  document.querySelectorAll('button[data-t]').forEach(function(b){
+    b.onclick=function(){t=Math.max(0,Math.min(DUR-0.01,parseFloat(b.dataset.t)));playing=false;elPlay.textContent='▶ 播放';elPlay.className='';};
+  });
+
+  function frame(now){
+    if(!last)last=now;
+    var dt=Math.min(0.05,(now-last)/1000);last=now;
+    if(playing){t+=dt*speed;if(t>=DUR){t=DUR;playing=false;elPlay.textContent='▶ 播放';elPlay.className='';}}
+    draw(t);
+    elScene.textContent=stageOf(t);elProg.style.width=(t/DUR*100)+'%';
+    elTime.textContent=t.toFixed(1)+' s';
+    elTrack.textContent=t<DUAL_END?'等待输入':(t<DRAFT_END?'快轨 · 草稿':(t<DEEP_END?'双轨并行':(t<REPLACE_END?'慢轨 · 定稿':'完成')));
+    elTrack.className='v'+(t>=DUAL_END?(t<DEEP_END?' red':(t<REPLACE_END?' blue':' green')):'');
+    elScreen.textContent=t<DUAL_END?'空':(t<DEEP_END?'草稿：…被京…':(t<REPLACE_END?'差异替换中…':'定稿：…北京…'));
+    elScreen.className='v'+(t>=REPLACE_END?' green':(t>=DUAL_END?' red':''));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
