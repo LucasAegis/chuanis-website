@@ -152,10 +152,23 @@ body.embed canvas#scene{height:720px}
   if(qs.has('speed'))speed=parseFloat(qs.get('speed'))||1;
 
   var embedded=document.body.classList.contains('embed');
+  // 响应式：宽屏沿用 1000px 设计稿等比缩放（桌面观感不变）；
+  // 窄屏改为逻辑坐标=CSS像素的 1:1 渲染，区块纵向堆叠，字号即屏幕像素 → 与桌面同样清晰。
+  var narrow=false,VW=W,VH=H,NVH=1168;
   function fit(){
-    cv.width=W*DPR;cv.height=H*DPR;
-    cv.style.width='100%';cv.style.height=(embedded?'720px':(window.innerWidth<=760?'600px':'720px'));
-    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var cw=cv.clientWidth||W;
+    narrow=cw<700;
+    if(narrow){
+      VW=Math.max(300,Math.round(cw));VH=NVH;
+      cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
+      cv.style.height=VH+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }else{
+      VW=W;VH=H;
+      cv.width=W*DPR;cv.height=H*DPR;
+      cv.style.width='100%';cv.style.height='720px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
   }
   fit();window.addEventListener('resize',fit);
 
@@ -194,7 +207,128 @@ body.embed canvas#scene{height:720px}
     return '06 / 完成 DONE';
   }
 
+  // ===== 窄屏专用绘制：逻辑坐标=CSS像素，区块单列堆叠，字号固定为屏幕像素 =====
+  function drawNarrow(s){
+    var W=VW,M=14,CW=W-M*2,y=8;
+    ctx.fillStyle='#F8F6F0';ctx.fillRect(0,0,W,VH);
+    ctx.strokeStyle='rgba(27,26,23,.04)';ctx.lineWidth=1;
+    for(var g=30;g<W;g+=30){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,VH);ctx.stroke();}
+    for(var g2=30;g2<VH;g2+=30){ctx.beginPath();ctx.moveTo(0,g2);ctx.lineTo(W,g2);ctx.stroke();}
+
+    // ① 音频流
+    var aAct=s<AUDIO_END||(s>=AUDIO_END&&s<SLICE_END);
+    box(M,y,CW,134,'① AUDIO STREAM / 音频流 · 动态切片',aAct);
+    var waveActive=s<AUDIO_END;
+    ctx.strokeStyle=waveActive?'rgba(181,52,42,.8)':'rgba(27,26,23,.18)';ctx.lineWidth=1.6;ctx.beginPath();
+    for(var x=M+12;x<M+CW-12;x+=3){
+      var amp=waveActive?(9+15*Math.abs(Math.sin(x*0.07)+Math.sin(x*0.019)*0.7)):5;
+      var wy=y+62-Math.sin(x*0.11)*amp*0.5;
+      if(x===M+12)ctx.moveTo(x,wy);else ctx.lineTo(x,wy);
+    }
+    ctx.stroke();
+    var cuts=[M+CW*0.24,M+CW*0.52,M+CW*0.8],labels=['停顿切','停顿切','硬切 8–10s'];
+    for(var i=0;i<3;i++){
+      var shown=s>=SLICE_END||(s>=AUDIO_END&&s<SLICE_END&&(i+1)*1<=s-AUDIO_END+0.6);
+      ctx.strokeStyle=shown?'rgba(181,52,42,.55)':'rgba(181,52,42,.18)';
+      ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cuts[i],y+36);ctx.lineTo(cuts[i],y+88);ctx.stroke();ctx.setLineDash([]);
+      if(shown){ctx.fillStyle='#B5342A';ctx.font='600 10px ui-monospace,Consolas,monospace';ctx.fillText(labels[i],cuts[i]-22,y+104);}
+    }
+    ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
+    ctx.fillText('停顿 500–800ms → 切',M+12,y+124);
+
+    // ② 快轨
+    y+=128;
+    var fastAct=s>=DUAL_END&&s<DEEP_END;
+    box(M,y,CW,168,'② FAST TRACK / 快轨 · CPU · 轻量模型 · 流式草稿',fastAct);
+    var fp=s<DUAL_END?0:(s<DRAFT_END?(s-DUAL_END)/(DRAFT_END-DUAL_END):1);
+    ringM(M+46,y+92,24,fp,'CPU','#0B3D24','');
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';ctx.fillText('小模型流式解码',M+88,y+58);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('低延迟 · 先出草稿上屏',M+88,y+80);
+    if(s>=DUAL_END){
+      ctx.fillStyle='#B5342A';ctx.font='700 12px sans-serif';ctx.fillText('草稿：我明天到被京出差',M+16,y+132);
+      ctx.fillStyle='#6B665C';ctx.font='10px sans-serif';ctx.fillText('"被" 是同音错字',M+16,y+152);
+    }else{ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('等待切片分发…',M+16,y+132);}
+
+    // ③ 慢轨
+    y+=176;
+    var deepAct=s>=DEEP_END&&s<REPLACE_END;
+    box(M,y,CW,168,'③ DEEP TRACK / 慢轨 · NPU · 深度模型 · 后台精修',deepAct);
+    var dp=s<DUAL_END?0:(s<DEEP_END?(s-DUAL_END)/(DEEP_END-DUAL_END):(s<REPLACE_END?(s-DEEP_END)/(REPLACE_END-DEEP_END):1));
+    ringM(M+46,y+92,24,dp,'NPU','#405F70','');
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';ctx.fillText('深度语义精修',M+88,y+58);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('高延迟 · 词库映射 + 边界去重',M+88,y+80);
+    if(s>=DEEP_END){
+      ctx.fillStyle='#0B3D24';ctx.font='700 12px sans-serif';ctx.fillText('定稿：我明天到北京出差',M+16,y+132);
+      ctx.fillStyle='#405F70';ctx.font='10px sans-serif';ctx.fillText('词库命中：被京 → 北京',M+16,y+152);
+    }else{ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText(s>=DUAL_END?'后台推理中…':'等待切片分发…',M+16,y+132);}
+
+    // ④ 显示区
+    y+=176;
+    box(M,y,CW,200,'④ DISPLAY / 显示区域 · 草稿逐字上屏 → 定稿原位替换',s>=DUAL_END);
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(M+10,y+36,CW-20,120);
+    ctx.strokeStyle='#D7D1C1';ctx.lineWidth=1;ctx.strokeRect(M+10.5,y+36.5,CW-21,119);
+    if(s>=DUAL_END){
+      var badge=s<DEEP_END?'DRAFTING':(s<REPLACE_END?'REFINING':'DONE');
+      var bcol=s<DEEP_END?'#B5342A':(s<REPLACE_END?'#405F70':'#0B3D24');
+      ctx.fillStyle=bcol;ctx.font='700 10px ui-monospace,Consolas,monospace';ctx.fillText(badge,M+CW-74,y+58);
+      var draft=['我','明','天','到','被','京','出','差'],fin=['我','明','天','到','北','京','出','差'];
+      var DIFF=4,step=Math.min(52,(CW-24)/8),x0=M+(CW-step*8)/2,ty=y+106;
+      var shown=s<DUAL_END+1.6?Math.min(8,Math.floor((s-DUAL_END)/1.6*8)+1):8;
+      var rp=s<DEEP_END?0:(s<REPLACE_END?(s-DEEP_END)/(REPLACE_END-DEEP_END):1);
+      ctx.font='700 22px sans-serif';
+      for(var k=0;k<shown;k++){
+        var cx=x0+k*step;
+        if(k===DIFF){
+          var r=Math.round(181+(11-181)*rp),gg=Math.round(52+(61-52)*rp),b=Math.round(42+(36-42)*rp);
+          ctx.fillStyle='rgba('+r+','+gg+','+b+',.14)';ctx.fillRect(cx-8,ty-32,step-4,46);
+          ctx.fillStyle='rgb('+r+','+gg+','+b+')';ctx.fillText(rp>=0.5?fin[k]:draft[k],cx,ty);
+        }else{ctx.fillStyle='#1B1A17';ctx.fillText(draft[k],cx,ty);}
+      }
+      if(s>=DEEP_END){
+        var ax=x0+DIFF*step+step/2;
+        ctx.strokeStyle='rgba(181,52,42,.6)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(ax,ty-34);ctx.lineTo(ax,ty-64);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle='#B5342A';ctx.font='600 10px sans-serif';ctx.fillText('时间戳+屏幕坐标锚定',ax-56,ty-70);
+      }
+    }else{ctx.fillStyle='#6B665C';ctx.font='13px sans-serif';ctx.fillText('等待草稿上屏…',M+CW/2-50,y+106);}
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('差异抹除：只换错字，其余原封不动（也可整段覆盖）',M+12,y+182);
+
+    // ⑤ 算力
+    y+=208;
+    box(M,y,CW,128,'⑤ COMPUTE / 算力仪表盘',s>=DUAL_END&&s<DONE_END);
+    var q=s<DUAL_END?0:(s<DEEP_END?3:(s<REPLACE_END?2:1));
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';ctx.fillText('待处理切片：'+q,M+14,y+48);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    if(s<DONE_END)ctx.fillText('后台还在改字 → 显示处理进度',M+14,y+72);
+    else{ctx.fillStyle='#0B3D24';ctx.fillText('全部完成，积压清零',M+14,y+72);}
+    var cp=s<DUAL_END?0:(s<DONE_END?(s-DUAL_END)/(DONE_END-DUAL_END):1);
+    bar(M+14,y+90,CW-28,10,cp,'#0B3D24');
+    ctx.fillStyle='#6B665C';ctx.font='9px ui-monospace,Consolas,monospace';ctx.fillText('积压提示 → 处理进度 → DONE',M+14,y+116);
+
+    // ⑥ 网络
+    y+=136;
+    box(M,y,CW,132,'⑥ NETWORK / 全程断网 · 物理隔离',true);
+    ctx.strokeStyle='#B5342A';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(M+30,y+68,16,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(M+19,y+57);ctx.lineTo(M+41,y+79);ctx.moveTo(M+41,y+57);ctx.lineTo(M+19,y+79);ctx.stroke();
+    ctx.fillStyle='#B5342A';ctx.font='700 12px ui-monospace,Consolas,monospace';ctx.fillText('NETWORK PORT: CLOSED',M+58,y+62);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('无 WiFi · 无蓝牙 · 无云端上传',M+58,y+84);
+    ctx.fillText('音频与文字都不出本机',M+58,y+104);
+    if(s>=DONE_END){ctx.fillStyle='#0B3D24';ctx.font='700 26px ui-monospace,Consolas,monospace';ctx.fillText('DONE',M+CW-72,y+104);}
+  }
+  // 窄屏用的圆环/进度条（字号固定 CSS 像素，不随画布缩放）
+  function ringM(cx,cy,r,p,label,color,sub){
+    ctx.lineWidth=6;ctx.strokeStyle='#E2DDD0';
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+    if(p>0){ctx.strokeStyle=color;ctx.lineCap='round';
+      ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*p);ctx.stroke();ctx.lineCap='butt';}
+    ctx.fillStyle='#1B1A17';ctx.textAlign='center';
+    ctx.font='700 15px ui-monospace,Consolas,monospace';ctx.fillText(label,cx,cy+2);
+    ctx.fillStyle='#6B665C';ctx.font='9px ui-monospace,Consolas,monospace';ctx.fillText(sub,cx,cy+r+15);
+    ctx.textAlign='left';
+  }
+
   function draw(s){
+    if(narrow){drawNarrow(s);return;}
     ctx.clearRect(0,0,W,H);
     ctx.strokeStyle='rgba(27,26,23,.045)';ctx.lineWidth=1;
     for(var g=40;g<W;g+=40){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,H);ctx.stroke();}

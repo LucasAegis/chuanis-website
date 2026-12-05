@@ -120,12 +120,23 @@ canvas#scene{display:block;width:100%;height:500px}
   if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
   var cv=document.getElementById('scene'),ctx=cv.getContext('2d');
   var W=1000,H=500,DPR=Math.min(window.devicePixelRatio||1,2);
+  // 响应式：宽屏沿用 1000px 设计稿等比缩放；窄屏改为逻辑坐标=CSS像素、区块纵向堆叠，字号即屏幕像素。
+  var narrow=false,VW=W,VH=H,NVH=1120;
 
   function fit(){
     var w=cv.clientWidth||W;
-    cv.width=Math.round(w*DPR);
-    cv.height=Math.round(w*(H/W)*DPR);
-    ctx.setTransform(DPR*w/W,0,0,DPR*w/W,0,0);
+    narrow=w<700;
+    if(narrow){
+      VW=Math.max(300,Math.round(w));VH=NVH;
+      cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
+      cv.style.height=VH+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }else{
+      VW=W;VH=H;
+      cv.width=Math.round(w*DPR);cv.height=Math.round(w*(H/W)*DPR);
+      cv.style.height='';
+      ctx.setTransform(DPR*w/W,0,0,DPR*w/W,0,0);
+    }
   }
   fit();
   window.addEventListener('resize',fit);
@@ -266,7 +277,90 @@ canvas#scene{display:block;width:100%;height:500px}
     return path[path.length-1];
   }
 
+  // ===== 窄屏绘制：逻辑坐标=CSS像素，单列纵向堆叠，字号固定为屏幕像素 =====
+  function drawNarrow(){
+    var W=VW,M=14,CW=W-M*2,y=8;
+    ctx.fillStyle='#F8F6F0';ctx.fillRect(0,0,W,VH);
+    ctx.strokeStyle='rgba(120,112,96,.10)';ctx.lineWidth=1;
+    for(var g=0;g<=W;g+=40){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,VH);ctx.stroke();}
+    for(var g2=0;g2<=VH;g2+=40){ctx.beginPath();ctx.moveTo(0,g2);ctx.lineTo(W,g2);ctx.stroke();}
+    var s=curState(t),C1='#B5342A',C2='#0B3D24',p=curPhase(t);
+    ctx.fillStyle='#6B665C';ctx.font='600 11px ui-monospace,Consolas,monospace';
+    ctx.fillText('SCENE '+p.id+' · '+p.name,M,y+16);y+=40;
+    // 判定
+    if(s.fail){
+      if(!s.detected){ctx.fillStyle=C2;ctx.font='800 16px sans-serif';ctx.fillText('LIFE / 已通电维持',M,y+18);}
+      else{
+        ctx.fillStyle=C1;ctx.font='800 20px ui-monospace,monospace';ctx.fillText('FAIL-SAFE',M,y+18);
+        ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+        var msg=!s.powerOff?'外部脱离检出：载体非预期分离趋势':(s.mech<1?'① 先断电：S1 / S2 同帧断开，切断能量':'双回路保持断开 · 杜绝带载分离与电弧');
+        ctx.fillText(msg,M,y+40);
+      }
+    }else if(t>=9.9){ctx.fillStyle=C2;ctx.font='800 14px sans-serif';ctx.fillText('S2 先于 S1：主电源此时才被施加',M,y+18);}
+    else if(t>=9.2){ctx.fillStyle=C2;ctx.font='800 14px sans-serif';ctx.fillText('COUNT=3 匹配 → C2 内部通路完整 → S2 闭合',M,y+18);}
+    else{ctx.fillStyle='#6B665C';ctx.font='13px sans-serif';ctx.fillText('低压测试信号验证中…',M,y+18);}
+    y+=52;
+    // 导体
+    ctx.fillStyle='#6B665C';ctx.font='700 11px ui-monospace,monospace';ctx.fillText('低压测试信号 / LOW-VOLTAGE TEST',M,y+14);
+    conductor(M,y+22,CW,104,'C1',C1,'c1');y+=140;
+    conductor(M,y,CW,104,'C2',C2,'c2');y+=118;
+    // 接触界面
+    ctx.fillStyle=s.contact?C1:'#6B665C';ctx.font='700 12px ui-monospace,monospace';
+    ctx.fillText('301 物理接触界面 · '+(s.contact?'已接触':'断开'),M,y+16);
+    if(s.contact){
+      ctx.fillStyle=C1;ctx.beginPath();ctx.arc(M+CW-30,y+12,6,0,6.29);ctx.fill();
+    }else{ctx.strokeStyle='rgba(181,52,42,.45)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(M+CW-30,y-2);ctx.lineTo(M+CW-30,y+24);ctx.stroke();ctx.setLineDash([]);}
+    y+=40;
+    // 主回路 + 开关
+    ctx.fillStyle='#6B665C';ctx.font='700 11px ui-monospace,monospace';ctx.fillText('主回路 / MAIN POWER PATH · S2 先于 S1',M,y+14);
+    var ly=y+96;
+    ctx.strokeStyle=s.current?'rgba(11,61,36,.35)':'rgba(120,112,96,.30)';ctx.lineWidth=6;ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(M+20,ly);ctx.lineTo(M+CW-20,ly);ctx.stroke();
+    if(s.current){
+      for(var k=0;k<40;k++){
+        var u=((k/40)+(t*0.35))%1,px=M+20+u*(CW-40);
+        ctx.fillStyle='rgba(11,61,36,'+(0.35+0.5*Math.sin(k*1.7+t*4)*0.5+0.25)+')';
+        ctx.beginPath();ctx.arc(px,ly,2.6,0,6.29);ctx.fill();
+      }
+    }
+    if(s.signal&&s.contact){
+      var pu=(t*2.2)%1,ppx=M+20+pu*(CW-40);
+      ctx.fillStyle=C1;ctx.shadowColor=C1;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(ppx,ly,5,0,6.29);ctx.fill();ctx.shadowBlur=0;
+    }
+    sw(M+CW*0.32,ly-46,s.s1,'S1');
+    sw(M+CW*0.68,ly-46,s.s2,'S2');
+    y+=124;
+    // 双计时器 + COUNT
+    ctx.fillStyle='#6B665C';ctx.font='700 11px ui-monospace,monospace';ctx.fillText('双计时器 / DUAL TIMER',M,y+14);
+    ring(M+CW*0.28,y+66,26,s.hw,'#405F70','10ms HW');
+    ring(M+CW*0.72,y+66,26,s.lg,C1,'20ms LOGIC');
+    ctx.fillStyle='#6B665C';ctx.font='10px sans-serif';ctx.textAlign='center';
+    ctx.fillText('硬件计时器',M+CW*0.28,y+108);ctx.fillText('逻辑计时器',M+CW*0.72,y+108);ctx.textAlign='left';
+    y+=134;
+    // COUNT
+    ctx.fillStyle='#6B665C';ctx.font='700 11px ui-monospace,monospace';ctx.fillText(failMode?'握手状态':'COUNT / 匹配指纹计数',M,y+14);
+    if(failMode){ctx.fillStyle=C2;ctx.font='800 18px sans-serif';ctx.fillText('已完成 · 合法身份',M,y+48);}
+    else{
+      ctx.fillStyle=s.count>=3?C2:'#1B1A17';ctx.font='800 40px ui-monospace,monospace';
+      ctx.fillText(String(s.count),M+6,y+62);
+      ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('匹配数达到 3 → 判定为正品',M+54,y+62);
+    }
+    y+=86;
+    // 示波器
+    ctx.fillStyle='#6B665C';ctx.font='700 10px ui-monospace,monospace';ctx.fillText('SIGNAL SCOPE / 信号波形',M,y+14);
+    var ox=M,oy=y+24,ow=CW,oh=92;
+    ctx.strokeStyle='#D7D1C1';ctx.lineWidth=1;ctx.strokeRect(ox+.5,oy+.5,ow-1,oh-1);
+    ctx.strokeStyle='rgba(120,112,96,.18)';ctx.beginPath();ctx.moveTo(ox,oy+oh/2);ctx.lineTo(ox+ow,oy+oh/2);ctx.stroke();
+    ctx.strokeStyle=C1;ctx.lineWidth=1.6;ctx.beginPath();
+    for(var px=0;px<=ow;px+=2){
+      var tt=t-1.6+px/ow*1.6,vv=failMode?0:signalAt(tt),yy=oy+oh-10-vv*(oh-24);
+      if(px===0)ctx.moveTo(ox+px,yy);else ctx.lineTo(ox+px,yy);
+    }
+    ctx.stroke();
+  }
+
   function draw(){
+    if(narrow){drawNarrow();return;}
     grid();
     var s=curState(t);
     var C1='#B5342A',C2='#0B3D24';
