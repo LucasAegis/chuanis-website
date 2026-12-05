@@ -1,92 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PORTFOLIO | CHUANIS</title>
+    <title>专利档案 · 原创专利全文目录 | CHUANIS</title>
+<meta name="description" content="CHUANIS原创专利档案：安全序列化电连接、离线连续语音转写。含说明书、权利要求与摘要">
     
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     
-    <link rel="stylesheet" href="assets/background.css">
-    <link rel="stylesheet" href="assets/nav.css">
     
-    <style>
-        .portfolio-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            padding: 80px 20px;
-            gap: 60px;
-            z-index: 10;
-        }
-
-        .patent-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 50px;
-            border-radius: 20px;
-            max-width: 700px;
-            width: 100%;
-            text-align: left;
-            backdrop-filter: blur(12px);
-            transition: all 0.4s ease;
-            cursor: pointer;
-            box-sizing: border-box; /* 确保内边距不会撑破宽度 */
-        }
-
-        .patent-card:hover {
-            border-color: #887dff;
-            transform: translateY(-5px);
-            box-shadow: 0 0 40px rgba(136, 125, 255, 0.15);
-        }
-
-        .category-label { color: #887dff; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; display: block; }
-        .patent-title { font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 15px; }
-        .patent-desc { font-size: 16px; color: #d2d0dd; line-height: 1.6; }
-
-        /* ==================== 移动端适配 ==================== */
-        @media (max-width: 900px) {
-            .portfolio-container {
-                padding: 40px 15px;
-                gap: 30px;
-            }
-            .patent-card {
-                padding: 30px 20px;
-            }
-            .patent-title {
-                font-size: 24px;
-                margin-bottom: 10px;
-            }
-            .patent-desc {
-                font-size: 14px;
-            }
-        }
-    </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="CHUANIS 首页"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html#patents">专利</a>
+      <a href="blueprints/index.html">蓝图</a>
+      <a href="index.html#products">产品</a>
+      <a href="Contact.html">联系</a>
+    </nav>
+    <div class="nav-right"><a href="voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
 
-    <main class="portfolio-container">
-        <div class="patent-card" onclick="window.location.href='portfolio/safelink/index.html'">
-            <span class="category-label">Physical-Layer Protocol</span>
-            <h2 class="patent-title">SafeLink Protocol</h2>
-            <p class="patent-desc">Official patent specifications for SafeLink physical-layer electrical connection safety protocol. Zero-communication design engineered for absolute safety in extreme environments.</p>
+    <main class="blueprints-container">
+        <h1 class="section-title">专利档案</h1>
+        <div class="blueprint-card" onclick="window.location.href='portfolio/safelink/index.html'">
+            <span class="card-subtitle">Physical-Layer Protocol</span>
+            <h2 class="card-title">SafeLink Protocol</h2>
+            <p class="card-desc">一种安全序列化电连接系统及方法 · CN 122225590 A。说明书、权利要求、摘要全文。</p>
         </div>
+    <div class="footer-right meta"><a href="index.html">专利档案 ↑</a><br><a href="voice/privacy.html">隐私声明</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
 
-        <div class="patent-card" onclick="window.location.href='portfolio/stealth/index.html'">
-            <span class="category-label">Communication Architecture</span>
-            <h2 class="patent-title">Stealth-Comm</h2>
-            <p class="patent-desc">Official patent specifications for physical-layer stealth communication. Engineered to achieve asynchronous state synchronization and secure data transmission in zero-network environments.</p>
-        </div>
-
-        <div class="patent-card" onclick="window.location.href='portfolio/voice/index.html'">
-            <span class="category-label">AI Transcription Core</span>
-            <h2 class="patent-title">Voice Core</h2>
-            <p class="patent-desc">Official patent specifications for offline continuous voice transcription. Optimized for edge-computing privacy with asynchronous dual-track processing.</p>
-        </div>
-    </main>
-
-    <script src="assets/background.js"></script>
-    <script src="assets/nav.js"></script>
+    <script src="assets/cursor-glow.js" defer></script>
 </body>
 </html>

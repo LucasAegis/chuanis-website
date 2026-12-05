@@ -1,180 +1,243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0a0118">
-    
-    <title>CHUANIS | Patent Portfolio</title>
-    
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    
-    <link rel="stylesheet" href="assets/background.css">
-    <link rel="stylesheet" href="assets/nav.css">
-    
-    <style>
-        .index-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            padding: 100px 20px;
-            gap: 150px;
-            z-index: 10;
-            position: relative; /* 确保内容层在最上方 */
-        }
-
-        .patent-section {
-            max-width: 800px;
-            text-align: center;
-            position: relative;
-            z-index: 20; /* 明确高于网格层 */
-        }
-
-        .archive-label {
-            font-size: 32px;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 5px;
-            letter-spacing: 0.5px;
-        }
-
-        .hero-title {
-            font-size: 56px;
-            font-weight: 700;
-            line-height: 1.1;
-            background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, 0.6) 100%);
-            -webkit-background-clip: text;
-            color: transparent;
-            margin-bottom: 20px;
-        }
-
-        .hero-desc {
-            font-size: 18px;
-            color: #d2d0dd;
-            line-height: 1.6;
-            margin-bottom: 40px;
-        }
-
-        /* ✨ 按钮容器：直接作为触发区，层级最高 */
-        .glowing-btn-wrapper {
-            position: relative;
-            display: inline-block;
-            padding: 2px;
-            border-radius: 999px;
-            background: rgba(136, 125, 255, 0.3);
-            animation: pulse 2s infinite;
-            cursor: pointer; /* 确保鼠标悬停时显示为可点击 */
-            pointer-events: auto; /* 确保事件穿透有效 */
-        }
-        
-        .glowing-btn {
-            background: #0a0118;
-            color: #fff;
-            padding: 15px 40px;
-            border-radius: 999px;
-            border: 1px solid #887dff;
-            cursor: pointer;
-            font-size: 16px;
-            transition: 0.3s;
-            display: block;
-            pointer-events: auto;
-        }
-        
-        .glowing-btn:hover { background: #887dff; }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(136, 125, 255, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(136, 125, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(136, 125, 255, 0); }
-        }
-
-        /* 背景容器不再遮挡任何点击 */
-        .cyber-grid-container { 
-            position: fixed; 
-            bottom: 0; 
-            width: 100%; 
-            height: 50vh; 
-            perspective: 600px; 
-            z-index: 1; /* 降层 */
-            pointer-events: none; /* 绝对禁止网格容器响应鼠标 */
-            mask-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 90%); 
-        }
-        
-        .cyber-grid { 
-            position: absolute; 
-            width: 200%; 
-            height: 200%; 
-            bottom: -50%; 
-            left: -50%; 
-            background-image: linear-gradient(rgba(136, 125, 255, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(136, 125, 255, 0.2) 1px, transparent 1px); 
-            background-size: 60px 60px; 
-            transform: rotateX(75deg); 
-            animation: gridMove 2s linear infinite; 
-        }
-        
-        @keyframes gridMove { 0% { transform: rotateX(75deg) translateY(0); } 100% { transform: rotateX(75deg) translateY(60px); } }
-
-        /* ==================== 优化3：首页内容的移动端适配 ==================== */
-        @media (max-width: 900px) {
-            .index-container {
-                padding: 60px 20px;
-                gap: 80px; /* 缩小两个专利模块之间的间距 */
-            }
-            .archive-label {
-                font-size: 20px; /* 缩小标签字体 */
-                margin-bottom: 10px;
-            }
-            .hero-title {
-                font-size: 38px; /* 缩小主标题字体 */
-            }
-            .hero-desc {
-                font-size: 15px; /* 缩小描述字体 */
-                margin-bottom: 30px;
-                padding: 0 10px; /* 增加一点内边距防止文字贴边 */
-            }
-            .glowing-btn {
-                padding: 12px 30px;
-                font-size: 14px;
-            }
-            .cyber-grid-container {
-                height: 40vh; /* 手机上降低网格的高度占比 */
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1E8">
+<title>CHUANIS · 原创专利公开档案｜专利说明书、摘要与全文</title>
+<meta name="description" content="CHUANIS 公开原创专利说明书全文：一种基于多智能体协同的自动化软件开发方法及设备（申请号 2026111307340）、一种安全序列化电连接系统及方法（CN 122225590 A）、一种离线连续语音转写与动态替换方法及电子设备（CN 122201305 A）。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "CHUANIS",
+  "url": "https://chuanis.com",
+  "description": "公开原创专利全文与技术蓝图。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "CHUANIS 原创专利公开档案",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"item":{"@type":"Patent","name":"一种基于多智能体协同的自动化软件开发方法及设备","applicationNumber":"2026111307340","filingDate":"2026-07-28","url":"https://chuanis.com/portfolio/agentic/index.html"}},
+    {"@type":"ListItem","position":2,"item":{"@type":"Patent","name":"一种安全序列化电连接系统及方法","patentNumber":"CN 122225590 A","url":"https://chuanis.com/portfolio/safelink/index.html"}},
+    {"@type":"ListItem","position":3,"item":{"@type":"Patent","name":"一种离线连续语音转写与动态替换方法及电子设备","patentNumber":"CN 122201305 A","url":"https://chuanis.com/portfolio/voice/index.html"}}
+  ]
+}
+</script>
 </head>
 <body>
 
-    <main class="index-container">
-        <section class="patent-section">
-            <div class="archive-label">Official Patent Archive</div>
-            <h1 class="hero-title">SafeLink Protocol<br>CN 122225590 A</h1>
-            <p class="hero-desc">
-                Official patent specifications for SafeLink physical-layer electrical connection safety protocol. 
-                Zero-communication design engineered for absolute safety in extreme environments (e.g., underwater applications).
-            </p>
-            <div class="glowing-btn-wrapper" onclick="window.location.href='portfolio/safelink/index.html'">
-                <button class="glowing-btn">EXPLORE SAFELINK</button>
-            </div>
-        </section>
+<!-- 静态导航：文字直接写在 HTML 里，不靠 JS 注入 -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="CHUANIS 首页">
+      <span class="en">CHUANIS</span><span class="tag">LAB</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#patents">专利</a>
+      <a href="blueprints/index.html">蓝图</a>
+      <a href="#products">产品</a>
+      <a href="Contact.html">联系</a>
+    </nav>
+    <div class="nav-right"><a href="voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
 
-        <section class="patent-section">
-            <div class="archive-label">Official Patent Archive</div>
-            <h1 class="hero-title">Voice Core<br>CN 122201305 A</h1>
-            <p class="hero-desc">
-                An offline continuous voice transcription and dynamic replacement method. 
-                Engineered for absolute privacy with asynchronous dual-track processing and zero-network dependency.
-            </p>
-            <div class="glowing-btn-wrapper" onclick="window.location.href='portfolio/voice/index.html'">
-                <button class="glowing-btn">EXPLORE VOICE CORE</button>
-            </div>
-        </section>
+<main id="top">
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
 
-        <div class="cyber-grid-container"><div class="cyber-grid"></div></div>
-    </main>
+  <section class="hero wrap">
+    <div class="eyebrow mono" style="color:var(--red)"><i></i><span>专利说明书公开 · 技术蓝图 · 语音产品</span></div>
 
-    <script src="assets/background.js"></script>
-    <script src="assets/nav.js"></script>
+    <h1>
+      <span class="line"><span class="inner">原创专利</span></span>
+      <span class="line"><span class="inner">公开档案<em>。</em></span></span>
+    </h1>
 
+    <p class="sub">
+      三件原创专利：说明书全文公开。
+    </p>
+
+    <div class="hero-foot">
+      <div class="scroll-cue"><span></span>专利目录</div>
+    </div>
+  </section>
+
+  <!-- ===== 专利一：多智能体协同（说明书全文公开 + 两个主题） ===== -->
+  <section class="section wrap" id="patents">
+    <div class="sec-head">
+      <div class="sec-title"><span class="no">01 / 专利</span><h2>多智能体协同</h2></div>
+      <p class="sec-note">一种基于多智能体协同的自动化软件开发方法及设备<br>申请号 2026111307340 · 2026-07-28</p>
+    </div>
+
+    <a class="patent-row" href="portfolio/agentic/index.html">
+      <div>
+        <div class="p-no">申请号 2026111307340 · 模型输出的约束执行</div>
+        <div class="p-title">一种基于多智能体协同的自动化软件开发方法及设备</div>
+        <div class="p-desc">无状态计算执行引擎、结构化行为约束模组、动态加载的策略构件、确定性判定变量、控制流与业务数据流内存级分离。</div>
+        <div class="p-meta">说明书全文</div>
+      </div>
+      <div class="p-arrow">↗</div>
+    </a>
+
+    <div class="theme-pair">
+      <div class="theme-card">
+        <span class="theme-k">主题一 · 方法</span>
+        <div class="theme-t">一种模型输出的约束执行方法</div>
+      </div>
+      <div class="theme-card">
+        <span class="theme-k">主题二 · 系统</span>
+        <div class="theme-t">一种模型输出的约束执行系统</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 专利二：安全序列化（专利 + 架构 + 信息解码） ===== -->
+  <section class="section wrap">
+    <div class="sec-head">
+      <div class="sec-title"><span class="no">02 / 专利</span><h2>安全序列化</h2></div>
+      <p class="sec-note">一种安全序列化电连接系统及方法 · CN 122225590 A</p>
+    </div>
+
+    <a class="patent-row" href="portfolio/safelink/index.html">
+      <div>
+        <div class="p-no">CN 122225590 A · 安全电连接</div>
+        <div class="p-title">一种安全序列化电连接系统及方法</div>
+        <div class="p-desc">先以非主回路验证接触界面状态，再做负载确认，最后才使能主回路，避免电弧、短路与误动作。</div>
+        <div class="p-meta">说明书 · 权利要求 · 摘要 · 附图</div>
+      </div>
+      <div class="p-arrow">↗</div>
+    </a>
+
+    <div class="arch-block">
+      <div class="arch-head">
+        <div>
+          <div class="arch-k">架构 01 · 连接时序</div>
+          <h3>从接触建立到主回路导通</h3>
+          <p>从物理接触建立到主回路导通：先以低压测试信号验证接触界面，再由双计时器裁决信号边界，随后按 S2 先于 S1 的严格顺序使能主回路。任何异常都回到断开状态。</p>
+        </div>
+      </div>
+      <div class="stage-frame">
+        <iframe class="arch-frame" src="demos/serialization.html?embed=1" title="安全序列化核心架构动态示意" loading="lazy" scrolling="no"></iframe>
+      </div>
+    </div>
+
+    <div class="arch-block">
+      <div class="arch-head">
+        <div>
+          <div class="arch-k">架构 02 · 信息解码</div>
+          <h3>信息的界定与解码</h3>
+          <p>无协议、无同步时钟：接收方自主锚定初始稳态，把断续的物理变化聚合进同一个信号周期，以硬件超时与逻辑确认双轨裁决结束边界，再从映射库解出唯一信息并执行。</p>
+        </div>
+      </div>
+      <div class="stage-frame">
+        <iframe class="arch-frame arch-frame-tall" src="demos/implicit-comm.html?embed=1" title="隐式信息传递核心架构动态示意" loading="lazy" scrolling="no"></iframe>
+      </div>
+    </div>
+
+    <a class="list-row" href="blueprints/physical-layer-auth.html">
+      <div><div class="list-main">物理层瞬时正品验证技术白皮书</div><div class="list-sub">物理接触界面的正品验证系统架构</div></div>
+      <div class="l-tag">蓝图 01 ↗</div>
+    </a>
+  </section>
+
+  <!-- ===== 专利三：离线语音（专利 + 产品） ===== -->
+  <section class="section wrap" id="products">
+    <div class="sec-head">
+      <div class="sec-title"><span class="no">03 / 专利</span><h2>离线语音</h2></div>
+      <p class="sec-note">一种离线连续语音转写与动态替换方法及电子设备 · CN 122201305 A</p>
+    </div>
+
+    <a class="patent-row" href="portfolio/voice/index.html">
+      <div>
+        <div class="p-no">CN 122201305 A · 离线语音</div>
+        <div class="p-title">一种离线连续语音转写与动态替换方法及电子设备</div>
+        <div class="p-desc">音频切片后进入异步双轨，快轨先出草稿，慢轨深度推理生成定稿，再按时间戳无感替换；全程不联网，处理后处理词库与切片边界重复。</div>
+        <div class="p-meta">说明书 · 权利要求 · 摘要</div>
+      </div>
+      <div class="p-arrow">↗</div>
+    </a>
+
+    <div class="arch-block">
+      <div class="arch-head">
+        <div>
+          <div class="arch-k">架构 03 · 双轨无感替换</div>
+          <h3>时间戳锚定的原位替换</h3>
+          <p>音频切成片后分给两条轨：快轨用小模型先出草稿上屏，慢轨用大模型在后台精修；定稿按时间戳与屏幕坐标锚定到草稿位置，替换差异字符。全程断网。</p>
+        </div>
+      </div>
+      <div class="stage-frame">
+        <iframe class="arch-frame arch-frame-voice" src="demos/voice.html?embed=1" title="离线语音双轨无感替换核心架构动态示意" loading="lazy" scrolling="no"></iframe>
+      </div>
+    </div>
+
+    <a class="list-row" href="blueprints/voice-core.html">
+      <div><div class="list-main">Voice Core 端侧全离线连续语音转写引擎</div><div class="list-sub">异步双轨、内存词库、切片边界去重</div></div>
+      <div class="l-tag">蓝图 02 ↗</div>
+    </a>
+
+    <a class="list-row" href="voice/index.html">
+      <div><div class="list-main">AEGIS Voice · 绝对静默的离线语音键盘</div><div class="list-sub">零网络、零日志、端侧双引擎转写</div></div>
+      <div class="l-tag">voice.chuanis.com ↗</div>
+    </a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <div class="logo">CHUANIS</div>
+      <div class="meta">原创专利公开档案</div>
+    </div>
+    <div class="footer-right meta">
+      <a href="index.html">返回顶部 ↑</a><br>
+      <a href="voice/privacy.html">隐私声明</a><br>
+      © 2026 CHUANIS
+    </div>
+  </div>
+</footer>
+
+<script src="assets/cursor-glow.js" defer></script>
+<!-- 让嵌入的动画 iframe 自动匹配内部内容高度，避免底部 HUD 被裁切 -->
+<script>
+(function(){
+  // 按 iframe 内部真实 scrollHeight 精确撑高；lazy-load 与 canvas 首帧可能晚于 load，
+  // 故做多次重试 + 内部尺寸监听，确保底部周期带/对照卡不被裁切。
+  function fitFrames(){
+    Array.prototype.forEach.call(document.querySelectorAll('iframe.arch-frame'),function(f){
+      try{
+        var d=f.contentDocument;
+        if(!d||!d.documentElement)return;
+        var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);
+        if(h>200){
+          var target=(h+4)+'px';
+          if(f.style.height!==target)f.style.height=target;
+        }
+      }catch(e){}
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('iframe.arch-frame'),function(f){
+    f.addEventListener('load',function(){
+      fitFrames();
+      [120,400,900].forEach(function(ms){setTimeout(fitFrames,ms);});
+      try{
+        var d=f.contentDocument;
+        if(d&&window.ResizeObserver){
+          var ro=new ResizeObserver(fitFrames);
+          if(d.documentElement)ro.observe(d.documentElement);
+        }
+      }catch(e){}
+    });
+  });
+  window.addEventListener('load',function(){setTimeout(fitFrames,400);});
+})();
+</script>
 </body>
 </html>
