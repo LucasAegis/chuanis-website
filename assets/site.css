@@ -235,7 +235,26 @@ main{position:relative;overflow-x:clip}
 /* ===== 响应式 ===== */
 @media(min-width:860px){.strokes{display:flex}}
 @media(max-width:860px){
-  .nav-links{display:none}
+  /* 移动端导航：两行式，第一行品牌/VOICE，第二行主导航；纯 CSS，无 JS */
+  .nav{background:linear-gradient(to bottom,var(--paper) 0%,var(--paper) 96%,rgba(244,241,232,0) 100%)}
+  .nav::before{display:none}
+  .nav-in{
+    height:auto;
+    grid-template-columns:1fr auto;
+    grid-template-areas:"brand right" "links links";
+    row-gap:12px;
+    padding-top:14px;
+    padding-bottom:12px;
+  }
+  .brand{grid-area:brand}
+  .nav-right{grid-area:right}
+  .nav-links{
+    grid-area:links;display:flex;justify-self:stretch;
+    gap:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;border-top:1px solid var(--rule);padding-top:12px;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{font-size:13px;white-space:nowrap}
   .hero-glow{
     background:
       radial-gradient(44% 30% at 46% 34%, rgba(198,72,50,.15), rgba(198,72,50,0) 72%),
@@ -321,8 +340,8 @@ main{position:relative;overflow-x:clip}
 .doc-tail a{color:var(--ink-soft)}
 .doc-tail a:hover{color:var(--red)}
 @media(max-width:860px){
-  .doc-layout{grid-template-columns:1fr;gap:24px}
-  .doc-side{position:static}
+  .doc-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .doc-side{position:static;min-width:0;max-width:100%}
   .doc-side nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
   .doc-side .cap{display:none}
   .doc-side a{white-space:nowrap;border:1px solid var(--rule);padding:8px 14px;font-size:12px}
