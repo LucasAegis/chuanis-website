@@ -9,8 +9,13 @@
   <url><loc>https://chuanis.com/blueprints/index.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://chuanis.com/blueprints/voice-core.html</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://chuanis.com/blueprints/physical-layer-auth.html</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
-  <url><loc>https://voice.chuanis.com/</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
-  <url><loc>https://voice.chuanis.com/demo.html</loc><lastmod>2026-12-04</lastmod><priority>0.5</priority></url>
-  <url><loc>https://voice.chuanis.com/download.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://voice.chuanis.com/privacy.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
+  <url><loc>https://chuanis.com/blueprints/stealth-comm.html</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://chuanis.com/portfolio/stealth/index.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://chuanis.com/voice/index.html</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://chuanis.com/voice/demo.html</loc><lastmod>2026-12-04</lastmod><priority>0.5</priority></url>
+  <url><loc>https://chuanis.com/voice/download.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://chuanis.com/voice/privacy.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
+  <url><loc>https://chuanis.com/demos/implicit-comm.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://chuanis.com/demos/serialization.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://chuanis.com/demos/voice.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
 </urlset>
