@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>墨盒与打印机：一次 53 毫秒的身份核对 | CHUANIS</title>
+    <meta name="description" content="墨盒装进打印机后，机器怎么在 53 毫秒里核对暗号、认出正品、锁死假货，还让偷录的假货下次失效。">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../index.html" aria-label="CHUANIS 首页"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html#patents">专利</a>
+      <a href="../blueprints/index.html">蓝图</a>
+      <a href="../index.html#products">产品</a>
+      <a href="../Contact.html">联系</a>
+    </nav>
+    <div class="nav-right"><a href="../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
+
+<main class="whitepaper-container">
+<article class="whitepaper-content">
+
+<h1>墨盒与打印机：一次 53 毫秒的身份核对</h1>
+
+<p>&emsp;&emsp;把一只墨盒装进打印机，机器怎么在 53 毫秒里认出它是不是自家的正品、决定让不让打印。</p>
+
+<h2>两个角色和开局</h2>
+
+<p>&emsp;&emsp;墨盒主动亮暗号，打印机看暗号、做决定、控制打印。信号走装进去时碰上的那组金属触点；打印机一直有电，墨盒自己不带电源。</p>
+
+<p>&emsp;&emsp;开局打印功能是<span class="highlight-text">锁死的</span>——这时就算发来打印任务，打印头也不会动。触点上的双向通道也关着，只留一条单向的路给墨盒亮暗号。打印机本子里预存一条约定：<strong>数到 3 = 正品 = 解锁打印</strong>。</p>
+
+<h2>暗号长什么样</h2>
+
+<p>&emsp;&emsp;墨盒不是发一串数字，而是用触点上的电压变化亮灯。每 1 毫秒亮一组固定组合：亮 200 微秒、灭 100、亮 300、灭 100、亮 200，峰值 3.0V。</p>
+
+<p>&emsp;&emsp;打印机记着这组脉冲的精确样子，逐项核对六个数：峰值 3.0V（允许 2.9 到 3.1V），五段时长依次是 200、100、300、100、200 微秒（每段上下差 5 微秒以内）。<span class="highlight-text">六项全对才算数，差一项就当没看见</span>。这么严是为了挡住装机时的抖动和杂波——随机毛刺不可能同时撞对这六个数。</p>
+
+<h2>53 毫秒里发生了什么</h2>
+
+<p>&emsp;&emsp;先看三个时间设定：底层电路计时 <strong>10 毫秒</strong>就停工，上层控制计时 <strong>20 毫秒</strong>才做最终决定，底层另有 <strong>15 毫秒</strong>自动复位。下面分五步。</p>
+
+<p><strong>第一步 · 装进去（约 5 毫秒）</strong><br>
+&emsp;&emsp;用户把墨盒推进槽位，触点碰上。双方约 5 毫秒内察觉接上了，开始干活。</p>
+
+<p><strong>第二步 · 对暗号、稳基准（10 毫秒）</strong><br>
+&emsp;&emsp;墨盒按要求连着亮上面那组脉冲，持续 10 毫秒。打印机一边测一边核，六项都对、而且稳稳维持了 10 毫秒，才把这组特征记下来当参照——先确认对方确实在按自己的规矩说话，同时锁定后面判断「信号有没有消失」的标准。</p>
+
+<p><strong>第三步 · 信号一断，计时开始（T=0）</strong><br>
+&emsp;&emsp;墨盒把信号断掉，电压掉到 0。打印机发现信号脱离了刚记下的样子，就在这一刻记下起点 T=0，两个计时器同时启动：底层的数到 10 毫秒，上层的数到 20 毫秒。</p>
+
+<p><strong>第四步 · 敲三下（T=5 到 T=18 毫秒）</strong><br>
+&emsp;&emsp;墨盒要传的意思是「3」，做法是重复三次「亮 1 毫秒、灭 5 毫秒」：<br>
+&emsp;&emsp;· T=5 亮第一下，T=6 灭；<br>
+&emsp;&emsp;· T=11 亮第二下，T=12 灭；<br>
+&emsp;&emsp;· T=17 亮第三下，T=18 灭，之后保持静默。<br>
+&emsp;&emsp;关键是每次只灭 5 毫秒，<span class="highlight-text">短于底层 10 毫秒的计时器</span>。所以每次信号重新亮起，两个计时器立刻清零重来——三下被算进同一个回合，而不是切成三个回合。打印机每核对一组合法脉冲就把计数加一：1、2、3。到 T=18 信号彻底归零，两个计时器最后一次启动。</p>
+
+<p><strong>第五步 · 放行（T=28 到 T=43 毫秒）</strong><br>
+&emsp;&emsp;静默满 10 毫秒（T=28），底层计时器到点，停止采集，在机器内部生成一条「我停工了」的消息，同时启动 15 毫秒复位延时。静默满 20 毫秒（T=38），上层计时器到点，打印机确认收到停工消息、自己也等够了，判定这一回合结束。它读出计数 3，一查本子——对上「3＝正品」——<span class="highlight-text">当场解除打印闭锁、放行打印</span>，同时把双向通道打开。到 T=43，底层复位完成。</p>
+
+<p>&emsp;&emsp;从触点碰上到放行打印，全程约 <strong>53 毫秒</strong>。</p>
+
+<h2>假墨盒装进来会怎样</h2>
+
+<p>&emsp;&emsp;第三方墨盒有两种情况会被挡住：开头的暗号过不了六项核对，或者敲的次数不对（数不出 3）。只要没核对成功，打印功能就继续锁着。同时可以给用户弹一条风险提示。</p>
+
+<p>&emsp;&emsp;用户看见提示还是想用，得在界面上明确点一下确认，机器才解锁应急打印。默认锁死。</p>
+
+<h2>防克隆的两道锁</h2>
+
+<p>&emsp;&emsp;最麻烦的攻击者不是乱试，而是拿仪器把正品这次的波形完整录下来，下次照着放。两道锁都依赖同一个前提：<span class="highlight-text">正品一旦核对通过、解锁打印，触点上的双向通道就打开了</span>——打印机可以借这条路给墨盒下发更新。</p>
+
+<p><strong>第一道锁 · 改暗号的内容</strong><br>
+&emsp;&emsp;解锁成功后，打印机通过这条通道告诉墨盒：下次把暗号从敲 3 下改成敲 5 下。墨盒写进自己的记忆，打印机把下次的合格条目改成 5、把 3 作废。攻击者录到的是这次的「3」，下次机器只认「5」。</p>
+
+<p><strong>第二道锁 · 改暗号的节奏</strong><br>
+&emsp;&emsp;核对要求「波形对」还不够，还得「节奏对」。解锁后，打印机下发节奏更新：底层超时从 10 毫秒收紧到 4 毫秒，墨盒每次灭掉的间隔从 5 毫秒压缩到 2 毫秒。下次对接时——<br>
+&emsp;&emsp;· 正品照新规矩灭 2 毫秒，2 小于 4，计时器照常清零，三下完整收进一个回合，数出 3，放行。<br>
+&emsp;&emsp;· 仿冒品照旧灭 5 毫秒，5 大于 4，第一下灭掉后不到 4 毫秒计时器就到点，回合提前切断，后面两下被切出去，只数到 1，对不上「3」，闭锁。</p>
+
+<p>&emsp;&emsp;两道锁造出一个不对称：<span class="highlight-text">正品解锁后能拿到更新，假货没这个通道</span>。市面上流出去的仿冒件拿不到更新，参数一变就被挡在门外。</p>
+
+<h2>同一套办法，还能装在哪</h2>
+
+<p>&emsp;&emsp;换个场景，只要把最后的「放行动作」换掉，整套逻辑原样可用：</p>
+
+<p>&emsp;&emsp;· <strong>医疗检测试剂盒</strong>：主机有电，解锁的是允许做检测；<br>
+&emsp;&emsp;· <strong>电池包与整机</strong>（电动工具、仪器）：触点要传主电源，解锁的是主回路开关接通——核对之前一直断着；<br>
+&emsp;&emsp;· <strong>净水设备与滤芯</strong>：解锁的是进水电磁阀打开；<br>
+&emsp;&emsp;· <strong>保险柜与接触式钥匙</strong>：解锁的是开锁。</p>
+
+<p>&emsp;&emsp;换掉的是动作，不变的是四件事：<strong>先验身份再放行、核对成功前主机一直握着控制权、核对成功当场放行、放行后打开双向通道做动态更新</strong>。</p>
+
+<p>&emsp;&emsp;常规做法是先把设备连通、再靠专用数据脚协商能力，关心的是能不能匹配上功率档位之类的业务参数；真要查身份，还得加一颗加密芯片。这里的顺序反过来：<span class="highlight-text">不管后面要干什么——打印还是传数据——先在接触的几十毫秒里、不靠任何加密芯片把身份验明白，身份对了才放行功能</span>，然后才谈得上别的。先接上再破解、带电试探都行不通。</p>
+
+<h2>系统架构图</h2>
+
+<div class="architecture-images">
+
+    <div class="image-block">
+        <h3>打印机墨盒正品验证系统架构图</h3>
+        <p>图中就是上文的两个角色：墨盒侧按规矩亮暗号，打印设备侧核对、计数、做决定并控制打印。全程只靠装进去时碰上的那组触点，没有网络，也没有额外引脚。</p>
+        <img src="打印机墨盒正品验证系统架构图.png" alt="打印机墨盒正品验证系统架构图">
+    </div>
+
+</div>
+
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><div class="logo">CHUANIS</div><div class="meta">原创专利公开档案</div></div>
+    <div class="footer-right meta"><a href="../index.html">专利档案 ↑</a><br><a href="../voice/privacy.html">隐私声明</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
+
+<script src="../assets/cursor-glow.js" defer></script>
+</body>
+</html>

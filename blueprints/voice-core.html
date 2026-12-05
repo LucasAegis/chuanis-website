@@ -3,110 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Voice Core 端侧全离线连续语音引擎白皮书 | CHUANIS BLUEPRINTS</title>
-    <meta name="description" content="攻克端侧语音识别的内存溢出与高延迟瓶颈。独创异步双轨并发与流式UI动态替换架构，已实现Android/HarmonyOS量产。">
+    <title>Voice Core 端侧全离线连续语音转写引擎 · 技术蓝图 | CHUANIS</title>
+    <meta name="description" content="端侧全离线连续语音转写引擎：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A。">
     
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../assets/background.css">
-    <link rel="stylesheet" href="../assets/nav.css">
     
-    <style>
-        .whitepaper-container { display: flex; justify-content: center; padding: 100px 20px; position: relative; z-index: 10; }
-        .whitepaper-content { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 60px 80px; border-radius: 20px; max-width: 900px; width: 100%; backdrop-filter: blur(15px); color: #d2d0dd; line-height: 1.8; font-size: 16px; box-sizing: border-box; }
-        
-        .title-group { text-align: center; border-bottom: 1px solid rgba(136, 125, 255, 0.3); padding-bottom: 30px; margin-bottom: 50px; }
-        .title-group h1 { color: #fff; font-size: 34px; line-height: 1.4; margin-bottom: 15px; }
-        .title-meta { font-family: monospace; color: #887dff; font-size: 14px; background: rgba(136, 125, 255, 0.1); display: inline-block; padding: 6px 16px; border-radius: 6px; }
-
-        .whitepaper-content h2 { color: #887dff; font-size: 24px; margin-top: 60px; margin-bottom: 20px; }
-        .whitepaper-content h3 { color: #fff; font-size: 18px; margin-top: 40px; margin-bottom: 15px; border-left: 3px solid #887dff; padding-left: 12px; }
-        .whitepaper-content p { margin-bottom: 20px; text-align: justify; }
-
-        .highlight-text { color: #fff; font-weight: 600; background: rgba(136, 125, 255, 0.15); padding: 2px 6px; border-radius: 4px; }
-
-        /* 量产双端 App 垂直堆叠展示 */
-        .app-stack { display: flex; flex-direction: column; gap: 50px; margin-top: 40px; }
-        .app-card { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: center; position: relative; overflow: hidden; }
-        
-        /* 语言限制专属标签 */
-        .lang-badge { position: absolute; top: 0; right: 0; background: rgba(136, 125, 255, 0.2); color: #887dff; padding: 8px 16px; font-size: 13px; font-weight: 700; border-bottom-left-radius: 12px; letter-spacing: 1px; }
-        .lang-badge.zh { background: rgba(255, 71, 87, 0.15); color: #ff4757; }
-        
-        .app-card h4 { color: #fff; margin-top: 0; margin-bottom: 10px; font-size: 26px; font-weight: 700; letter-spacing: 1px; }
-        .app-card .app-desc { color: #aaa; font-size: 15px; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .app-card img { width: 100%; max-width: 650px; height: auto; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.08); }
-        .store-btn { display: inline-block; padding: 12px 30px; background: rgba(136, 125, 255, 0.15); border: 1px solid #887dff; color: #887dff; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600; letter-spacing: 1px; transition: all 0.3s; }
-        .store-btn:hover { background: #887dff; color: #fff; box-shadow: 0 0 20px rgba(136, 125, 255, 0.4); }
-
-        /* GitHub 开源使命区域 */
-        .mission-box { background: rgba(136, 125, 255, 0.03); border: 1px dashed rgba(136, 125, 255, 0.4); padding: 30px; border-radius: 16px; margin-top: 40px; }
-        .mission-box h4 { color: #fff; margin-top: 0; margin-bottom: 15px; font-size: 20px; }
-        
-        .github-badge {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            background: #fff; color: #000; text-decoration: none; padding: 12px 24px; border-radius: 8px;
-            font-family: monospace; font-size: 15px; font-weight: 700; margin-top: 15px; margin-bottom: 30px;
-            transition: all 0.3s ease;
-        }
-        .github-badge:hover { background: #d2d0dd; transform: translateY(-2px); }
-        .github-badge svg { width: 20px; height: 20px; fill: currentColor; }
-
-        /* 授权声明 */
-        .license-note { border-left: 4px solid #887dff; padding-left: 15px; font-size: 14px; color: #aaa; line-height: 1.6; }
-        .license-note strong { color: #d2d0dd; }
-
-        @media (max-width: 900px) {
-            .whitepaper-container { padding: 40px 15px; }
-            .whitepaper-content { padding: 30px 20px; }
-            .title-group h1 { font-size: 26px; }
-            .whitepaper-content h2 { font-size: 20px; margin-top: 40px; }
-            .app-card { padding: 30px 15px; }
-            .app-card h4 { font-size: 22px; }
-            .lang-badge { font-size: 11px; padding: 6px 12px; }
-        }
-    </style>
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../index.html" aria-label="CHUANIS 首页"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html#patents">专利</a>
+      <a href="../blueprints/index.html">蓝图</a>
+      <a href="../index.html#products">产品</a>
+      <a href="../Contact.html">联系</a>
+    </nav>
+    <div class="nav-right"><a href="../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
 
 <main class="whitepaper-container">
 <article class="whitepaper-content">
 
     <div class="title-group">
-        <h1>Voice Core：端侧全离线连续语音转写引擎<br>攻克极限隐私环境下的“不可能三角”</h1>
+        <h1>Voice Core：端侧全离线连续语音转写引擎</h1>
         <div class="title-meta">架构保护：Patent CN 122201305 A</div>
     </div>
 
-    <h2>01. 行业困局：端侧算力的“物理魔咒”</h2>
-    <p>在政务、军工、商业机密及高端个人隐私场景中，<strong>“语音数据出境（上传云端）”是绝对的安全红线。</strong>然而，当我们将语音大模型强制部署在纯本地边缘设备（如智能手机、录音笔）时，行业普遍面临着难以逾越的物理瓶颈：</p>
-    <p><span class="highlight-text">困境一：长语音导致的 OOM（内存溢出）必崩魔咒。</span>连续输入超长语音会导致端侧声学特征矩阵无限膨胀，常规手机在识别 2~5 分钟后必定发生内存溢出，引发进程强杀或死机。</p>
-    <p><span class="highlight-text">困境二：速度与精度的物理互斥。</span>要实现实时上屏（低延迟），只能使用轻量级残缺模型，识别极差；要实现高精度纠错，必须调用重度大模型，但推理耗时巨大，导致屏幕长期无视觉反馈，体验断裂。</p>
+    <h2>01. 端侧语音转写的两个约束</h2>
+    <p>在政务、军工、机要通信及个人隐私场景中，语音数据需要留在本地设备。把语音大模型部署在手机、录音笔等边缘设备上，会遇到两个约束：</p>
+    <p><span class="highlight-text">约束一：长语音的内存占用。</span>连续输入会使声学特征矩阵持续膨胀，常规设备在识别 2~5 分钟后发生内存溢出，进程被强杀。</p>
+    <p><span class="highlight-text">约束二：延迟与精度的取舍。</span>轻量模型延迟低但识别差；大模型精度高但推理耗时长，屏幕长时间无反馈。</p>
 
-    <h2>02. Voice Core 降维架构：重构端侧交互调度</h2>
-    <p>本系统摒弃了传统的单线程识别路径，独创性地提出了<strong>“异步双轨并发 + 底层动态 UI 替换”</strong>架构，在纯本地零网络状态下，完美实现了“无限时长、极速上屏、极高精度”的共存。</p>
+    <h2>02. 架构</h2>
+    <p>系统采用<strong>“异步双轨并发 + 底层动态 UI 替换”</strong>架构，在纯本地零网络状态下运行。</p>
 
-    <h3>架构核武 1：动态切片与“接力式”内存销毁</h3>
-    <p>系统通过“VAD 语义停顿软切分”与“算力保护硬切分”双重阈值，将无限音频流动态切割。更为核心的是，采用交替接力内存释放策略：前一切片的超大推理缓存，必须等待后一切片定稿上屏后方可彻底销毁。这一机制将极度耗费 RAM 的空间复杂度强行降维至常数级开销，<strong>确保设备连续离线录音数小时（最高实测 500 分钟），内存水位线依然恒定如初。</strong></p>
+    <h3>01. 动态切片与内存接力释放</h3>
+    <p>系统通过“VAD 语义停顿软切分”与“算力保护硬切分”双重阈值切分音频流。前一切片的推理缓存要等后一切片定稿上屏后才释放，内存占用维持常数级，<strong>连续离线录音最高实测 500 分钟，内存水位稳定。</strong></p>
 
-    <h3>架构核武 2：异步双轨异构调度（CPU 掩护，NPU 狙击）</h3>
-    <p>架构同时向底层硬件并发两套管道：<br>
-    <strong>快轨（流式先锋）：</strong>调度 CPU 运行微型声学模型，以毫秒级延迟向屏幕输出“临时草稿”，彻底消灭视觉等待焦虑。<br>
-    <strong>慢轨（重火力后处理）：</strong>将高算力 NPU 深度绑定至端侧大模型，在后台执行深层推理。算力解耦不仅大幅降低芯片发热，还孕育出了极具弹性的“算力仪表盘（Compute Dashboard）”：在旗舰机（如骁龙 8Gen3）上实现零延迟实时上屏；而在中低端老旧机型上，系统允许任务在后台列队积压但绝不崩溃（Never Crash），硬件配置只决定处理速度，不决定生死。</p>
+    <h3>02. 异步双轨异构调度</h3>
+    <p>系统向底层硬件并发两套管道：<br>
+    <strong>快轨：</strong>CPU 运行微型声学模型，以毫秒级延迟向屏幕输出“临时草稿”。<br>
+    <strong>慢轨：</strong>NPU 运行端侧大模型，在后台执行深层推理。算力解耦降低芯片发热，并生成“算力仪表盘（Compute Dashboard）”：旗舰机（如骁龙 8Gen3）实时上屏；中低端机型任务在后台排队，硬件配置决定处理速度。</p>
 
-    <h3>架构核武 3：全局时间戳与底层 UI 无感平滑替换</h3>
-    <p>面对快慢双轨的物理时间差，系统在切分音频的瞬间为其打上“全局唯一时间戳”。当慢轨数秒后完成高精度定稿时，底层替换引擎携带该时间戳，精准检索此前“快轨临时草稿”在显示屏幕上的坐标区间。<strong>随后调用底层交互 API，将旧草稿静默抹除并覆写新字。</strong>利用人眼阅读的时间差，完成了一场华丽的视觉魔术。</p>
+    <h3>03. 全局时间戳与 UI 原位替换</h3>
+    <p>系统为每个音频切片打上“全局唯一时间戳”。慢轨定稿后，替换引擎按该时间戳检索快轨草稿在屏幕上的坐标区间，<strong>调用底层交互 API 抹除旧草稿并覆写定稿</strong>。</p>
 
-    <h3>架构核武 4：百万级词库矩阵与瀑布流干预</h3>
-    <p>为了达到极致的精准度，我们在底层嵌入了超 100 万词汇的本地基础巨型词典（涵盖通用、科技、法律、商业四大专属领域）。系统在 CPU 内存中执行相邻切片的 FuzzyMatch 去重算法，并辅以“白名单异常打标 → 用户热词强覆盖 → 领域词库定向兜底”的瀑布式干预，彻底压榨出端侧量化模型的极限精度。</p>
+    <h3>04. 本地词库与切片去重</h3>
+    <p>系统内置超 100 万词汇的本地词典（通用、科技、法律、经贸四个领域），在 CPU 内存中执行相邻切片的 FuzzyMatch 去重，并按“白名单异常打标 → 用户热词强覆盖 → 领域词库定向兜底”的顺序干预。</p>
 
-    <h2>03. 商业量产验证：双端 OS 级原生部署 (Show, Don't Tell)</h2>
-    <p>优秀的架构不应只停留在纸面。CHUANIS 实验室已基于此专利协议，完成了主流移动操作系统（Android / HarmonyOS）的原生级别编译与应用商店上架，并在真实商用机型压测中通过了极其严苛的工程级验证。</p>
+    <h2>03. 双端原生部署</h2>
+    <p>基于此专利协议已完成 Android / HarmonyOS 原生编译与应用商店上架，并在量产机型上完成压测。</p>
 
     <div class="app-stack">
         <div class="app-card">
             <div class="lang-badge">ENGLISH ONLY</div>
             <h4>Aegis Offline AI Keyboard</h4>
             <p class="app-desc">
-                发布于 Google Play 的硬核旗舰版本（定价 $299 USD）。专为极客与专业级英文办公场景打造。搭载百万级本地英文词库矩阵，提供毫无妥协的纯英文离线高精度转写体验。
+                Google Play 上架的英文版本（$299 USD），搭载本地英文词库，纯英文离线转写。
             </p>
             <img src="02.png" alt="Android Offline Voice App">
             <br>
@@ -117,7 +76,7 @@
             <div class="lang-badge zh">仅支持中文语境</div>
             <h4>繁星不语输入法</h4>
             <p class="app-desc">
-                发布于华为应用市场（AppGallery）的原生鸿蒙应用。深度适配中文语境特征，针对中文极简音节进行特定的 OOV 热词调优，为政企会议与个人记录提供绝对断网的中文智脑引擎。
+                华为应用市场（AppGallery）上架的鸿蒙应用，针对中文音节做 OOV 热词调优，离线中文转写。
             </p>
             <img src="01.png" alt="HarmonyOS Offline Voice App">
             <br>
@@ -126,25 +85,24 @@
     </div>
 
     <div class="mission-box">
-        <h4>04. The Open Source Mission（开源与授权许可）</h4>
-        <p>我们深知，伟大的架构需要接受极客的审视，技术的繁荣更离不开透明与开源。</p>
-        <p>因此，我们将 Voice Core 的底层工程调度源码（Titan V13 Core）基于 <strong>MIT 协议</strong>向全球开发者开源。独立开发者可零成本克隆、探究其底层的双轨解密与调度机制。如果您认为编译环境过于繁琐，也欢迎前往应用商店下载开箱即用的量产版本，以支持我们的独立研发。</p>
+        <h4>04. 开源</h4>
+        <p>Voice Core 的底层工程调度源码（Titan V13 Core）基于 <strong>MIT 协议</strong>开源。</p>
 
         <a href="https://github.com/chuanis/offline-voice-android" target="_blank" class="github-badge">
             <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
             VIEW SOURCE ON GITHUB
         </a>
-
-        <div class="license-note">
-            <strong>企业级商业授权提示：</strong><br>
-            对于期望将该架构深度集成至操作系统（OS）底层，或运用其双轨调度机制进行规模化商业封装与变现的硬件巨头及企业客户，本核心架构受专利 <strong>CN 122201305 A</strong> 严格保护。欢迎通过 Contact 页面联系实验室获取合规的商业级部署授权，构筑您的全离线隐私安全壁垒。
-        </div>
     </div>
 
 </article>
 </main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><div class="logo">CHUANIS</div><div class="meta">原创专利公开档案</div></div>
+    <div class="footer-right meta"><a href="../index.html">专利档案 ↑</a><br><a href="../voice/privacy.html">隐私声明</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
 
-<script src="../assets/background.js"></script>
-<script src="../assets/nav.js"></script>
+<script src="../assets/cursor-glow.js" defer></script>
 </body>
 </html>

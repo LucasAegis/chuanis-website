@@ -3,235 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>物理层瞬时正品验证防伪白皮书 | CHUANIS BLUEPRINTS</title>
-    <meta name="description" content="一种基于物理层事件计数的瞬时正品验证防伪白皮书。解析行业痛点，提供零容忍的物理层隔离与防伪解决方案。">
-    
+    <title>物理层事件计数的瞬时正品验证防伪白皮书 | CHUANIS</title>
+    <meta name="description" content="通过接触界面的电压变化，在几十毫秒内完成正品验证，放行决定由配件侧掌握。">
+
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    
-    <link rel="stylesheet" href="../assets/background.css">
-    <link rel="stylesheet" href="../assets/nav.css">
-    
-    <style>
-        .whitepaper-container {
-            display: flex;
-            justify-content: center;
-            padding: 100px 20px;
-            position: relative;
-            z-index: 10;
-        }
 
-        .whitepaper-content {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 60px 80px;
-            border-radius: 20px;
-            max-width: 900px;
-            width: 100%;
-            backdrop-filter: blur(15px);
-            color: #d2d0dd;
-            line-height: 1.8;
-            font-size: 16px;
-            box-sizing: border-box; /* 确保移动端不溢出 */
-        }
-
-        .whitepaper-content h1 {
-            color: #fff;
-            font-size: 32px;
-            text-align: center;
-            margin-bottom: 50px;
-            line-height: 1.4;
-            border-bottom: 1px solid rgba(136, 125, 255, 0.3);
-            padding-bottom: 20px;
-        }
-
-        .whitepaper-content h2 { color: #887dff; font-size: 24px; margin-top: 50px; margin-bottom: 20px; }
-        .whitepaper-content h3 { color: #fff; font-size: 18px; margin-top: 35px; margin-bottom: 15px; }
-        .whitepaper-content p { margin-bottom: 20px; text-align: justify; }
-
-        .highlight-text {
-            color: #fff;
-            font-weight: 600;
-            background: rgba(136, 125, 255, 0.15);
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
-        .architecture-images { margin-top: 60px; display: flex; flex-direction: column; gap: 60px; }
-        
-        .image-block {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 30px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .image-block h3 { margin-top: 0; color: #887dff; border-bottom: 1px dashed rgba(136, 125, 255, 0.3); padding-bottom: 10px; }
-        .image-block p { font-size: 14px; color: #aaa; }
-        
-        .architecture-images img {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.1);
-            margin-top: 20px;
-        }
-
-        /* ==================== 移动端适配 ==================== */
-        @media (max-width: 900px) {
-            .whitepaper-container { padding: 40px 15px; }
-            .whitepaper-content { padding: 30px 20px; }
-            .whitepaper-content h1 { font-size: 24px; margin-bottom: 30px; }
-            .whitepaper-content h2 { font-size: 20px; margin-top: 40px; }
-            .whitepaper-content h3 { font-size: 16px; margin-top: 25px; }
-            .whitepaper-content p { font-size: 14px; }
-            .image-block { padding: 20px 15px; }
-        }
-    </style>
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 
 <body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../index.html" aria-label="CHUANIS 首页"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html#patents">专利</a>
+      <a href="../blueprints/index.html">蓝图</a>
+      <a href="../index.html#products">产品</a>
+      <a href="../Contact.html">联系</a>
+    </nav>
+    <div class="nav-right"><a href="../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
 
 <main class="whitepaper-container">
 <article class="whitepaper-content">
 
 <h1>一种基于物理层事件计数的瞬时正品验证防伪白皮书</h1>
 
-<h2>概要（致手机A公司）：</h2>
+<p>&emsp;&emsp;两个东西一接触——墨盒装进打印机、钥匙碰到保险柜——主机怎么在几十毫秒里认出"这是不是我家的正品"，然后才决定放不放行关键动作。这套办法不靠 WiFi、不靠蓝牙、不靠加密芯片、不靠标准数据协议，靠的是接触那一刻电压的变化。</p>
 
-<h3>01. 行业现状与核心痛点分析：被误解的“安全验证”</h3>
-<p>&emsp;&emsp;在当前的智能设备生态中，伪劣充电设备不仅严重侵蚀了官方配件的利润池，更带来了无法估量的电池损坏与火灾隐患。然而，行业现有的解决方案在逻辑与成本上均存在巨大的错位：</p>
+<h2>这份白皮书要解决什么</h2>
 
-<p><span class="highlight-text">痛点一：95% 存量设备的“通信盲区”与高昂的鉴权成本</span><br>
-&emsp;&emsp;目前市面上超过 95% 的充电器仅具备基础的供电功能，根本不具备 Wi-Fi、蓝牙等常规无线通信模块。要在这种纯电力传输的线缆上实现防伪鉴权，传统方案（如苹果 MFi 认证）只能强行在插头内植入专用的数字加密芯片。这不仅带来了极高的 BOM（物料）与供应链管理成本，其常规的数字加密握手信号也极易被山寨厂商通过逻辑分析仪“录制并回放”从而低成本破解。</p>
+<p>&emsp;&emsp;现在的配件验身份，通常靠三样东西：专用安全芯片、独立通信接口、标准数字协议。问题也随之而来——加一颗芯片就多一份物料成本、多占一组引脚；在有干扰的环境里，基于数据包的数字通信不好建立，总线上的标准协议数据还容易被抓包复制；有些场合本来就不适合开一个标准数字接口。</p>
 
-<p><span class="highlight-text">痛点二：“功率协商”不等于“正品验证”的致命漏洞</span><br>
-&emsp;&emsp;目前绝大多数手机厂商采用的验证逻辑，本质上是 USB PD、QC 等“快充标准协议”的握手。其验证的核心是“你是否符合我的快充电压/电流输出标准”，而非“你是否是官方授权的正品”。<br>
-&emsp;&emsp;这种机制的妥协在于：如果协议不匹配，手机往往只是将充电功率“降级”为 5V/1A 的慢充。但只要物理回路导通，伪劣充电器的劣质电流依然在源源不断地涌入手机主板，这完全无法从根本上消除安全隐患。</p>
+<p>&emsp;&emsp;这套方案要绕开这三样东西，直接从最底层入手：<strong>不用无线、不用芯片、不用协议握手，只靠接触界面上电压、电流这些物理特征的变化传递信息</strong>。要达到的效果是四句话：<span class="highlight-text">成本更低、干扰环境下更稳、身份更难被复制、验明身份的瞬间就放行</span>。</p>
 
-<h3>02. 本方案的颠覆性价值：真伪判定前置与物理级拦截</h3>
-<p>&emsp;&emsp;本专利框架提供了一套无需专用芯片、基于底层 MCU 事件计数的物理层隐式验证协议。我们的核心设计哲学是：正品的防伪鉴权，必须凌驾于任何充电功率协商之上。</p>
+<h2>什么叫物理层验证</h2>
 
-<p><span class="highlight-text">零容忍的物理层隔离（0mA 拦截）：</span><br>
-&emsp;&emsp;在设备接入的最初 100ms 信号周期内，手机侧将通过物理层的脉冲序列进行瞬时真伪判定。在隐式指令解码成功、确认设备为正品之前，手机侧的底层逻辑控制单元将坚决拒绝闭合充电主回路。如果判定为非正品，一毫安的电流都无法充入手机，从物理层面上彻底掐断伪劣产品的入侵。</p>
+<p>&emsp;&emsp;"物理层"就是：不发包、不传数据帧、不握手，把信息藏在电压的变化里。配件在触点上把电压忽高忽低地"敲"出来，主机盯着这条线，看它敲了几下、每一下维持多久。<strong>敲的方式就是暗号，暗号的内容就是身份</strong>。</p>
 
-<p><span class="highlight-text">兼顾安全与体验的用户弹窗机制（最终裁决权）：</span><br>
-&emsp;&emsp;在实现底层物理拦截后，本框架在系统 UI 层保留了极高的产品灵活度。当拦截到非授权设备时，系统可向用户推送安全预警弹窗（例如：“检测到非官方授权充电设备，继续使用可能存在过热或起火风险，是否授权充电？”）。<br>
-&emsp;&emsp;这种设计将最终的充电选择权（应急需求）交还给用户，不仅规避了强行封杀可能带来的消费者舆论反弹与法律风险，更通过明确的风险提示，完成了品牌免责与安全教育的完美闭环。</p>
+<p>&emsp;&emsp;主机这一侧提前存好了两样东西：暗号合法时长什么样（电压区间、每一下的时长），以及"敲几下对应什么意思"的一张对照表。配件敲完，主机把数出来的次数往对照表里一查，就知道对方是谁、该不该放行。整个过程双方不用对表、不用同步时钟——主机只看触点上发生了什么，自己界定这次暗号从哪一刻开始、到哪一刻结束。</p>
 
-<h2>技术方案如下：</h2>
+<h2>核心：把决定权倒过来</h2>
 
-<h3>第一阶段：设计“无法伪造的数字指纹”（前提工作）</h3>
-<p>&emsp;&emsp;A公司首先要问的是：如何防止抄袭？<br>
-&emsp;&emsp;答案是，我们不依赖一个“固定密码”，而是依赖一个“无法伪造的物理信号指纹”。</p>
 
-<p>&emsp;&emsp;<strong>1. 设计标准 (方案001：高复杂度脉冲)</strong><br>
-&emsp;&emsp;我们不使用一个简单的3V脉冲（易被伪造），而是设计一个“脉冲簇指纹”。<br>
-&emsp;&emsp;例如：在 1ms 的时间内，发送一个 (200µs On) - (100µs Off) - (300µs On) - (100µs Off) - (200µs On) 的复杂组合。</p>
+<p>&emsp;&emsp;<strong>常规逻辑里，主机拥有一切。</strong>手机决定充不充电、打印机决定打不打印、主机主动去问配件"你是什么、多大功率"。配件只能被动应答，主机根据应答决定下一步。</p>
 
-<p>&emsp;&emsp;<strong>2. 阈值设计 (防火墙)</strong><br>
-&emsp;&emsp;“阈值”不是一个“电压值”，而是这个“脉冲簇指纹”的完整模板。A公司的手机 (202) 将内置一个“防火墙”，该防火墙会毫秒级地验证感应到的信号是否100%匹配以下所有参数：<br>
-&emsp;&emsp;• 幅度：3V ± 0.1V<br>
-&emsp;&emsp;• 脉冲1宽度：200µs ± 5µs<br>
-&emsp;&emsp;• 间隔1宽度：100µs ± 5µs<br>
-&emsp;&emsp;...等等（共计 5-10 个参数）</p>
+<p>&emsp;&emsp;<strong>这里的逻辑是倒过来的：配件掌握决定权。</strong><span class="highlight-text">主机就算已经检测到接触建立、负载也就绪了，也不会自己动手——它保持闭锁、持续等待</span>，直到配件主动"亮"出暗号、主机验明身份，才放行关键动作。</p>
 
-<p>&emsp;&emsp;<strong>3. 为什么防抄袭？</strong><br>
-&emsp;&emsp;• 防噪音：自然界的随机毛刺，不可能同时满足上述所有严格的时序和幅度参数。<br>
-&emsp;&emsp;• 防克隆：抄袭者必须使用昂贵的高速设备来“录制”。但A公司可以在下一次固件更新时，将“正品”的指纹和计数值（例如从 Count=3 改为 Count=5）进行远程更换，所有上一代“录制”的伪劣品将全部失效。</p>
+<p>&emsp;&emsp;<strong>打印机能不能打印，是墨盒说了算；手机能不能快充，是配件说了算；保险柜开不开锁，是钥匙说了算。</strong>主机从"我做主"变成"我验明对方才做"。这样做的好处是——假货插上来，就算接口对得上、电也通了，主机也不会因此放行；放行的唯一依据是配件用暗号主动证明的身份。</p>
 
-<h3>第二阶段：“瞬时验证”慢动作分解（A公司 = Count 3）</h3>
-<p>&emsp;&emsp;以下是用户从插入充电线到手机开始充电的10倍慢放动作分解（总耗时 < 100ms）：</p>
+<h2>四步把身份验明白</h2>
 
-<p>&emsp;&emsp;<strong>动作 0：物理接触</strong><br>
-&emsp;&emsp;[用户] 将C1（充电器）插入 C2（手机）。<br>
-&emsp;&emsp;[C1/C2] 双方（102 / 202）通过电容传感器或 VBUS 电压检测，立刻（~5ms）检测到物理连接已建立。</p>
+<p><strong>第一步 · 数次数</strong><br>
+&emsp;&emsp;配件在触点上敲一串通断，主机数有效事件一共发生了几次。比如约定"敲 3 下＝正品"。数的是物理动作的次数，不是数据包里的字段。</p>
 
-<p>&emsp;&emsp;<strong>动作 1：锚定 (隐式握手)</strong><br>
-&emsp;&emsp;[C1充电器] 检测到接触后，102立刻闭合103，并指令104发送第一个“脉冲指纹”（作为“锚定信号”），并持续10ms。<br>
-&emsp;&emsp;[C2手机] 204 感应到信号。202 启动“防火墙”对该信号进行比对。<br>
-&emsp;&emsp;[C2手机] 比对成功！202 确认：“对方是A公司的设备（虽然还不知真伪），信道已建立。”<br>
-&emsp;&emsp;[C2手机] 202 进入“锚定”状态，它的唯一任务是：“紧盯这个信号，等待它‘脱离’（消失）。”</p>
+<p><strong>第二步 · 双轨裁决，别把一次暗号切成几段</strong><br>
+&emsp;&emsp;暗号是断续的——敲一下、停一下、再敲一下。难点在于：停的这段多久算"暗号结束"？太早切割，三次敲击会被当成三条独立消息，数出来的次数就全错了。办法是<strong>两条计时轨一起走</strong>：底层硬件一条、上层控制一条，一个先到点停工、一个后到点最终拍板。而且只要信号在到点前重新亮起，<span class="highlight-text">两条计时立刻清零重来</span>——断续的敲击因此不会被切成几段。最后一次不再亮起，两条计时走到头，这一回合才算结束。</p>
 
-<p>&emsp;&emsp;<strong>动作 2：编码开始 (T=0)</strong><br>
-&emsp;&emsp;[C1充电器] 完成10ms锚定后，102 立刻指令 104 停止（电压变为 0V）。<br>
-&emsp;&emsp;[C2手机] 202 检测到信号“脱离了预设的稳定状态范围”！<br>
-&emsp;&emsp;[C2手机] 202 裁定：“信号周期开始 (T=0)！”<br>
-&emsp;&emsp;[C2手机] 204（传感器）启动10ms硬件计时器。202（控制器）启动20ms确认计时器。</p>
+<p><strong>第三步 · 查表放行，验明即执行</strong><br>
+&emsp;&emsp;主机把数出来的次数拿到本地对照表里查：3 对应正品、对应放行。查中的那一刻，<span class="highlight-text">立刻执行受控动作</span>——闭合主回路、或者解开功能闭锁。不是"先验完再等下一条命令"，验证成功和放行是同一个事件。</p>
 
-<p>&emsp;&emsp;<strong>动作 3：编码“正品”内容 (Count = 1, 2, 3)</strong><br>
-&emsp;&emsp;[C1充电器] 等待 5ms（此间隔 5ms 必须小于 204 的 10ms 超时）。<br>
-&emsp;&emsp;[C1充电器] 再次发送“脉冲指纹”。<br>
-&emsp;&emsp;[C2手机] 204/202 检测到信号恢复，立刻复位 10ms/20ms 计时器。202 启动“防火墙”... 验证成功！“计数器 +1” (Count=1)。<br>
-&emsp;&emsp;...<br>
-&emsp;&emsp;[C1充电器] C1迅速重复此过程（停止 -> 等待 5ms -> 发送指纹）。<br>
-&emsp;&emsp;[C2手机] C2 再次复位计时器... 验证成功！“计数器 +1” (Count=2)。<br>
-&emsp;&emsp;...<br>
-&emsp;&emsp;[C1充电器] C1 第三次重复此过程。<br>
-&emsp;&emsp;[C2手机] C2 第三次复位计时器... 验证成功！“计数器 +1” (Count=3)。</p>
+<p><strong>第四步 · 两道动态锁，让偷录的假货下次失效</strong><br>
+&emsp;&emsp;最麻烦的对手不是乱试，而是拿仪器把正品这次的波形完整录下来、下次照着放。方案准备了两道锁，前提都是同一条：<strong>正品一旦验明放行，触点上就打开一条双向通道</strong>，主机可以借它给配件下发更新。<br>
+&emsp;&emsp;· <strong>改次数</strong>：把暗号从敲 3 下改成敲 5 下。录到"3"的假货，下次机器只认"5"，录音作废。<br>
+&emsp;&emsp;· <strong>改节奏</strong>：把静默间隔从 5 毫秒压到 2 毫秒、底层超时从 10 毫秒收紧到 4 毫秒。正品收到更新，按 2 毫秒发——2 小于 4，计时照常清零，三下完整数出 3，放行；假货照旧按录来的 5 毫秒发——5 大于 4，第一下之后回合就被切断，只数到 1，对不上 3，闭锁。<br>
+&emsp;&emsp;这两道锁造出一个<strong>不对称</strong>：<span class="highlight-text">正品放行后能拿到更新，假货没有这条通道</span>。已经流出去的仿冒件不会联网升级，参数一换就被挡在门外，存量假货的流通空间被瓦解。</p>
 
-<p>&emsp;&emsp;<strong>动作 4：编码结束 (长静默)</strong><br>
-&emsp;&emsp;[C1充电器] A公司的“正品”暗号 Count=3 已发送完毕。102最后一次指令104停止，并且不再动作（保持静默）。<br>
-&emsp;&emsp;[C2手机] 204/202最后一次启动 10ms/20ms 计时器...</p>
+<h2>同一套逻辑，能装在哪</h2>
 
-<p>&emsp;&emsp;<strong>动作 5：最终裁决与执行 (总耗时 < 100ms)</strong><br>
-&emsp;&emsp;时间流逝... C1 保持静默...<br>
-&emsp;&emsp;... 10ms 后 ...<br>
-&emsp;&emsp;[C2手机] 204的10ms计时器超时（因C1没再发送信号来复位它）。204 停止工作并向202发送“硬件终止确认”。<br>
-&emsp;&emsp;... 20ms 后 ...<br>
-&emsp;&emsp;[C2手机] 202的20ms计时器超时。202 裁决：“我已超时，且已收到 204 的确认。” -> “信号周期确定性结束！”<br>
-&emsp;&emsp;[C2手机] 202读取计数器最终值：3。<br>
-&emsp;&emsp;[C2手机] 202匹配指令库：Count=3 -> “A公司正品”。<br>
-&emsp;&emsp;[C2手机] 202 立刻指令203开关闭合。<br>
-&emsp;&emsp;[用户视角] 用户插入数据线（0ms），在80ms内，他的手机屏幕亮起，显示充电中。他完全感知不到背后复杂验证过程。</p>
+<p>&emsp;&emsp;换一个场景，要换的只是最后那个"放行动作"，前面验身份的四步一模一样：</p>
 
-<h2>专利来源与核心保护机制（CN122225590A工程化解读）</h2>
+<p>&emsp;&emsp;· <strong>手机与充电配件</strong>：放行的是主回路导通——验明之前，主回路开关一直断开；<br>
+&emsp;&emsp;· <strong>打印机与墨盒</strong>：放行的是打印功能——验明之前，打印功能闭锁；<br>
+&emsp;&emsp;· <strong>医疗分析仪与一次性试剂盒</strong>：放行的是检测功能；<br>
+&emsp;&emsp;· <strong>整机与电池包</strong>（电动工具、仪器）：放行的是主回路闭合；<br>
+&emsp;&emsp;· <strong>净水设备与滤芯</strong>：放行的是进水电磁阀打开；<br>
+&emsp;&emsp;· <strong>保险柜与接触式钥匙</strong>：放行的是开锁机构。</p>
 
-<p>&emsp;&emsp;本白皮书技术来源于已公开专利 <strong>CN122225590A</strong>，并在此基础上进行了工程化表达与产业级解释，用于设备厂商理解与集成。</p>
+<p>&emsp;&emsp;常规协议的做法是"先连通、后协商"，重心在匹配功率档位之类的业务能力，要查身份还得加加密芯片。这里的顺序反过来：<span class="highlight-text">不管后面要干什么——充电、打印还是传数据——先在接触的几十毫秒里、不靠任何加密芯片把身份验明白，身份对了才放行功能</span>，然后才谈得上业务协商。这就从源头上堵住了"先接上再破解"和"带电试探"。</p>
 
-<h3>核心保护机制一：信号周期自主界定</h3>
-<p>&emsp;&emsp;系统通过“物理特征脱离 + 静默持续”自动定义周期边界，无需外部结束指令。</p>
+<h2>完整例子：墨盒和打印机的 53 毫秒</h2>
 
-<h3>核心保护机制二：双计时器确认机制</h3>
-<p>&emsp;&emsp;硬件计时器 + 逻辑计时器并行运行，通过时间差实现误差过滤与抗毛刺能力。</p>
 
-<h3>核心保护机制三：事件驱动终止确认</h3>
-<p>&emsp;&emsp;硬件停止采集行为本身作为终止事件，与信号内容解耦。</p>
+<p>&emsp;&emsp;<strong>开局：</strong>打印功能锁死，触点上的双向通道关着，只留一条单向的路给墨盒亮暗号。打印机本子里存着"数到 3＝正品＝解锁"。</p>
 
-<h3>核心保护机制四：计时重置机制</h3>
-<p>&emsp;&emsp;任何信号扰动都会清零全部计时器，保证周期不可被切割攻击。</p>
+<p>&emsp;&emsp;<strong>暗号：</strong>墨盒每 1 毫秒亮一组固定组合——亮 200 微秒、灭 100、亮 300、灭 100、亮 200，峰值 3.0V。打印机核对六个数：峰值 3.0V（允许 2.9 到 3.1V），五段时长各允许上下差 5 微秒。<span class="highlight-text">六项全对才算数</span>，随机毛刺不可能同时撞对六个数。</p>
 
-<h3>核心保护机制五：闭环执行原则</h3>
-<p>&emsp;&emsp;只有完成周期确认后，系统才允许执行供电或身份认证动作。</p>
+<p>&emsp;&emsp;先看两个计时器的设定：底层电路计时 <strong>10 毫秒</strong>就停工，上层控制计时 <strong>20 毫秒</strong>才做最终裁决，底层另有 <strong>15 毫秒</strong>自动复位延时。</p>
 
-<p><strong>商业价值：</strong>无需额外安全芯片，即可实现接近MFi级别甚至更高等级的物理层防伪能力。</p>
+<p><strong>第一步 · 装进去（约 5 毫秒）</strong><br>
+&emsp;&emsp;用户把墨盒推进槽位，触点碰上。双方大约 5 毫秒内察觉到"接上了"，各自准备干活。</p>
+
+<p><strong>第二步 · 对上暗号、稳住基准（10 毫秒）</strong><br>
+&emsp;&emsp;墨盒按要求连着亮上面那组脉冲，持续 10 毫秒。打印机一边测一边核，六项参数都对、而且稳稳维持了 10 毫秒，才把这一组特征记下来当参照——先确认对方确实在按自己的规矩说话，同时锁定后面判断"信号有没有消失"的标准。</p>
+
+<p><strong>第三步 · 信号一断，计时开始（T=0）</strong><br>
+&emsp;&emsp;墨盒把信号断掉，电压掉到 0。打印机发现信号脱离了刚才记下的样子，就在这一刻记下起点 T=0，两条计时同时启动：底层数到 10 毫秒，上层数到 20 毫秒。</p>
+
+<p><strong>第四步 · 敲三下（T=5 到 T=18 毫秒）</strong><br>
+&emsp;&emsp;墨盒要传的意思是"3"，做法是重复三次"亮 1 毫秒、灭 5 毫秒"：<br>
+&emsp;&emsp;· T=5 毫秒亮第一下，T=6 毫秒灭；<br>
+&emsp;&emsp;· T=11 毫秒亮第二下，T=12 毫秒灭；<br>
+&emsp;&emsp;· T=17 毫秒亮第三下，T=18 毫秒灭，之后保持静默。<br>
+&emsp;&emsp;按上面说的双轨裁决，<span class="highlight-text">每次只灭 5 毫秒，短于底层 10 毫秒的超时</span>，信号重新亮起计时就清零——三下被算进同一个回合，打印机每核对一组合法脉冲计数加一：1、2、3。到 T=18 毫秒信号彻底归零，两条计时最后一次启动。</p>
+
+<p><strong>第五步 · 裁决与放行（T=28 到 T=43 毫秒）</strong><br>
+&emsp;&emsp;静默满 10 毫秒（T=28），底层计时到点，停止采集，在机器内部生成一条"我停工了"的消息，同时启动 15 毫秒复位延时。静默满 20 毫秒（T=38），上层计时到点，打印机确认收到停工消息、自己也等够了，判定这一回合结束。它读出计数 3，一查本子对上"3＝正品"，<span class="highlight-text">当场解除打印闭锁、放行打印</span>，同时把双向通道打开。到 T=43 毫秒，底层复位完成。</p>
+
+<p>&emsp;&emsp;从触点碰上到放行打印，全程约 <strong>53 毫秒</strong>。</p>
+
+<p>&emsp;&emsp;<strong>假墨盒：</strong>暗号过不了六项核对，或者数不出 3，打印功能继续锁着；用户要在界面上明确点一下确认，机器才解锁应急打印。</p>
 
 <h2>系统架构图</h2>
 
 <div class="architecture-images">
 
     <div class="image-block">
-        <h3>充电器正品验证系统架构图（Charger Authentication System Architecture）</h3>
-        <p>
-            本图展示基于 <strong>CN122225590A</strong> 专利体系的第一导体系统 C1（充电器侧）完整架构。
-            该架构核心描述的是：如何在<strong>无 WiFi、无蓝牙、纯物理电连接条件下</strong>，
-            通过信号生成单元（104）、控制单元（102）与开关单元（103）的协同，实现对第二导体系统（手机/负载端）的
-            <strong>物理层正品验证与主回路闭合控制</strong>。
-        </p>
-        <img src="充电器正品验证系统架构图.png" alt="充电器正品验证系统架构图">
-    </div>
-
-    <div class="image-block">
-        <h3>打印机墨盒正品验证系统架构图（Ink Cartridge Authentication System Architecture）</h3>
-        <p>
-            本图展示基于同一专利框架扩展至耗材类设备的第二导体系统 C2 应用形态。
-            在该模型中，负载单元（201）与第二控制单元（202）、第二开关单元（203）、信号感应单元（204）协同工作，
-            实现墨盒/打印机体系中的<strong>非网络依赖型正品验证机制</strong>。
-        </p>
-        <p>
-            该架构说明该技术并不局限于手机充电场景，而是可扩展至：
-            <strong>打印机墨盒、耗材芯片替代方案、工业设备认证接口、封闭式供应链验证系统</strong>等多个类目。
-        </p>
+        <h3>打印机墨盒正品验证系统架构图</h3>
+        <p>图中就是上文的两个角色：墨盒侧按规矩亮暗号，打印设备侧核对、计数、裁决并控制打印。全程只靠装进去时碰上的那组触点，没有网络，也没有额外引脚。</p>
         <img src="打印机墨盒正品验证系统架构图.png" alt="打印机墨盒正品验证系统架构图">
     </div>
 
@@ -239,9 +132,13 @@
 
 </article>
 </main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><div class="logo">CHUANIS</div><div class="meta">原创专利公开档案</div></div>
+    <div class="footer-right meta"><a href="../index.html">专利档案 ↑</a><br><a href="../voice/privacy.html">隐私声明</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
 
-<script src="../assets/background.js"></script>
-<script src="../assets/nav.js"></script>
-
+<script src="../assets/cursor-glow.js" defer></script>
 </body>
 </html>

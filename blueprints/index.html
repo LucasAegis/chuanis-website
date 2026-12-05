@@ -3,90 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BLUEPRINTS | CHUANIS</title>
+    <title>技术蓝图 · 原创专利配套架构 | CHUANIS</title>
+<meta name="description" content="端侧全离线语音转写引擎架构、物理层瞬时正品验证架构。">
     
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     
-    <link rel="stylesheet" href="../assets/background.css">
-    <link rel="stylesheet" href="../assets/nav.css">
     
-    <style>
-        .blueprints-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            padding: 100px 20px;
-            gap: 60px;
-            z-index: 10;
-            position: relative;
-        }
-
-        .section-title {
-            font-size: 36px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 20px;
-            text-align: center;
-            letter-spacing: 2px;
-        }
-
-        /* 极客风卡片设计 */
-        .blueprint-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(136, 125, 255, 0.3);
-            padding: 50px;
-            border-radius: 20px;
-            max-width: 800px;
-            width: 100%;
-            text-align: left;
-            backdrop-filter: blur(12px);
-            transition: all 0.4s ease;
-            cursor: pointer;
-            box-sizing: border-box;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .blueprint-card:hover {
-            background: rgba(136, 125, 255, 0.08);
-            border-color: #887dff;
-            transform: translateY(-5px);
-            box-shadow: 0 0 40px rgba(136, 125, 255, 0.2);
-        }
-
-        .tags-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .tag {
-            color: #887dff;
-            background: rgba(136, 125, 255, 0.1);
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        .card-title { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.3; }
-        .card-subtitle { font-size: 16px; color: #887dff; margin-bottom: 20px; font-family: monospace; }
-        .card-desc { font-size: 16px; color: #d2d0dd; line-height: 1.6; text-align: justify; }
-
-        @media (max-width: 900px) {
-            .blueprints-container { padding: 50px 15px; gap: 40px; }
-            .section-title { font-size: 28px; }
-            .blueprint-card { padding: 30px 20px; }
-            .card-title { font-size: 22px; }
-            .card-subtitle { font-size: 13px; }
-            .card-desc { font-size: 14px; }
-            .tag { font-size: 11px; padding: 3px 8px; }
-        }
-    </style>
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../index.html" aria-label="CHUANIS 首页"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html#patents">专利</a>
+      <a href="../blueprints/index.html">蓝图</a>
+      <a href="../index.html#products">产品</a>
+      <a href="../Contact.html">联系</a>
+    </nav>
+    <div class="nav-right"><a href="../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
 
     <main class="blueprints-container">
         
@@ -100,9 +40,9 @@
                 <span class="tag">OPEN-SOURCE</span>
             </div>
             <h2 class="card-title">Voice Core 端侧全离线连续语音转写引擎</h2>
-            <div class="card-subtitle">攻克极限隐私环境下的“不可能三角” (Protected by CN 122201305 A)</div>
+            <div class="card-subtitle">CN 122201305 A</div>
             <p class="card-desc">
-                终结端侧大模型内存溢出（OOM）魔咒与高延迟瓶颈。独创异步双轨并发架构与流式 UI 动态替换机制，实现无网环境下的极低视觉延迟与高精度语义纠错。架构已通过 Android/HarmonyOS 双端商用量产验证，底层代码现已向全球开发者开源。
+                异步双轨并发、动态切片、时间戳锚定与 UI 原位替换，全程断网。专利 CN 122201305 A。
             </p>
         </div>
 
@@ -113,28 +53,15 @@
                 <span class="tag">ZERO NETWORK</span>
             </div>
             <h2 class="card-title">物理层瞬时正品验证技术白皮书</h2>
-            <div class="card-subtitle">泛耗材防伪的终极解决方案 (Based on CN 122225590 A)</div>
+            <div class="card-subtitle">CN 122225590 A</div>
             <p class="card-desc">
-                深度解析无需安全芯片的底层防伪机制。广泛适用于智能手机充电外设、打印机墨盒、单反镜头、高端医疗耗材及工业传感器。通过 MCU 事件计数实现 0mA 物理级断路拦截，从根本上杜绝“录制回放”攻击。
+                不依赖安全芯片与标准数据协议，通过接触界面的电压变化完成事件计数与身份核验。适用于打印机耗材、保险柜配件、医疗耗材、电池包与整机。
             </p>
         </div>
+    <div class="footer-right meta"><a href="../index.html">专利档案 ↑</a><br><a href="../voice/privacy.html">隐私声明</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
 
-        <div class="blueprint-card" onclick="window.location.href='stealth-comm.html'">
-            <div class="tags-row">
-                <span class="tag">ZERO-CARRIER</span>
-                <span class="tag">ASYNCHRONOUS</span>
-                <span class="tag">HARDWARE-TIMING</span>
-            </div>
-            <h2 class="card-title">Stealth-Comm 物理层隐式通信架构规范</h2>
-            <div class="card-subtitle">极端环境下的零网络指令传输体系 (Derived from CN 122225590 A)</div>
-            <p class="card-desc">
-                抛弃传统射频与数字总线。在无专用通信信道、无高频时钟同步的极端物理受限环境下，本架构通过重新定义“信号周期”与级联计时机制，利用纯物理电特征变化（如通断序列、衰减斜率）实现高鲁棒性的跨系统异步信息解码与指令执行。
-            </p>
-        </div>
-
-    </main>
-
-    <script src="../assets/background.js"></script>
-    <script src="../assets/nav.js"></script>
+    <script src="../assets/cursor-glow.js" defer></script>
 </body>
 </html>
