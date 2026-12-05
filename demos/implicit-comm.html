@@ -29,10 +29,10 @@ button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 button.warn.on{background:var(--red);color:#fff;border-color:var(--red)}
 .sep{width:1px;height:22px;background:var(--rule);margin:0 4px}
 .stage{position:relative;border:1px solid var(--rule);background:var(--panel);overflow:hidden}
-canvas#scene{display:block;width:100%;height:660px}
+canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/660}
 body.embed .wrap{padding:14px 16px 18px}
 body.embed .topline,body.embed h1,body.embed .lead,body.embed .legend,body.embed .logic,body.embed .note{display:none}
-body.embed canvas#scene{height:660px}
+body.embed canvas#scene{height:auto}
 .badge{position:absolute;left:16px;top:14px;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
 .badge b{color:var(--red)}
 .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0}
@@ -55,7 +55,8 @@ body.embed canvas#scene{height:660px}
   .hud{grid-template-columns:repeat(2,1fr)}
   .legend{grid-template-columns:1fr}
   .logic-grid{grid-template-columns:1fr}
-  canvas#scene{height:560px}
+  .badge{display:none}
+  canvas#scene{height:auto}
 }
 </style>
 </head>
@@ -176,22 +177,14 @@ body.embed canvas#scene{height:660px}
   if(qs.has('pause'))playing=false;
   if(qs.has('speed'))speed=parseFloat(qs.get('speed'))||1;
 
-  // 响应式：宽屏沿用 1000px 设计稿（CSS 缩放，观感不变）；窄屏逻辑坐标=CSS像素、区块纵向堆叠、字号即屏幕像素。
-  var narrow=false,VW=W,VH=H,NVH=1400;
   function fit(){
-    var cw=cv.clientWidth||W;
-    narrow=cw<700;
-    if(narrow){
-      VW=Math.max(300,Math.round(cw));VH=NVH;
-      cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
-      cv.style.height=VH+'px';
-      ctx.setTransform(DPR,0,0,DPR,0,0);
-    }else{
-      VW=W;VH=H;
-      cv.width=W*DPR;cv.height=H*DPR;
-      cv.style.width='100%';cv.style.height=(window.innerWidth<=760?'560px':'660px');
-      ctx.setTransform(DPR,0,0,DPR,0,0);
-    }
+    var cssW=cv.clientWidth||W;
+    var cssH=cssW*H/W;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(cssW*dpr);
+    cv.height=Math.round(cssH*dpr);
+    cv.style.width='100%';cv.style.height=cssH+'px';
+    ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
   }
   fit();window.addEventListener('resize',fit);
 
@@ -256,138 +249,7 @@ body.embed canvas#scene{height:660px}
     ctx.textAlign='left';
   }
 
-  // ===== 窄屏绘制：逻辑坐标=CSS像素，波形在上、C2 各框纵向堆叠 =====
-  function drawNarrow(ms){
-    var W=VW,M=12,CW=W-M*2,y=8;
-    ctx.fillStyle='#F8F6F0';ctx.fillRect(0,0,W,VH);
-    ctx.strokeStyle='rgba(27,26,23,.04)';ctx.lineWidth=1;
-    for(var g=30;g<W;g+=30){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,VH);ctx.stroke();}
-    for(var g2=30;g2<VH;g2+=30){ctx.beginPath();ctx.moveTo(0,g2);ctx.lineTo(W,g2);ctx.stroke();}
-    var st=stageOf(ms);
-    ctx.fillStyle='#6B665C';ctx.font='600 11px sans-serif';ctx.fillText('SCENE '+st[0],M,y+14);y+=28;
-
-    // ===== 波形区 =====
-    var X0=M+34,X1=M+CW-6,YTOP=y+40,YBOT=y+250;
-    function mx(m){return X0+(m/TOTAL)*(X1-X0);}
-    function my(v){return YBOT-(v/5.5)*(YBOT-YTOP);}
-    ctx.fillStyle='rgba(181,52,42,.075)';ctx.fillRect(X0,my(5.25),X1-X0,my(4.75)-my(5.25));
-    var anchored=ms>=T_ANCHOR;
-    if(anchored){ctx.fillStyle='rgba(11,61,36,.14)';ctx.fillRect(X0,my(5.0),X1-X0,my(4.90)-my(5.0));}
-    ctx.fillStyle='#B5342A';ctx.font='10px ui-monospace,monospace';
-    ctx.fillText('合法区间 [4.75, 5.25]',X0,y+28);
-    if(anchored){ctx.fillStyle='#0B3D24';ctx.fillText('锚定 [4.90, 5.00]',X0+150,y+28);}
-    ctx.strokeStyle='#B9B3A4';ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(X0,YTOP-10);ctx.lineTo(X0,YBOT);ctx.lineTo(X1+6,YBOT);ctx.stroke();
-    ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,monospace';
-    ctx.fillText('5V',M+2,my(5)+4);ctx.fillText('0V',M+2,my(0)+4);
-    for(var tk=0;tk<=TOTAL;tk+=100){ctx.fillText(tk+'',mx(tk)-9,YBOT+16);}
-    // 波形
-    function waveN(upto,dashed,color,lw){
-      ctx.save();ctx.beginPath();var first=true;
-      for(var x=X0;x<=Math.max(X0,mx(upto));x+=2){
-        var m=((x-X0)/(X1-X0))*TOTAL;if(m>upto+0.01)break;
-        var yy=my(voltageAt(m));if(first){ctx.moveTo(x,yy);first=false;}else ctx.lineTo(x,yy);
-      }
-      if(dashed){ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(107,102,92,.35)';}else ctx.strokeStyle=color;
-      ctx.lineWidth=lw;ctx.stroke();ctx.restore();
-    }
-    waveN(TOTAL,true,null,1);waveN(ms,false,'#B5342A',2.5);
-    if(ms>0&&ms<=TOTAL){
-      var hx=mx(ms),hy=my(voltageAt(ms));
-      ctx.strokeStyle='rgba(181,52,42,.25)';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(hx,YTOP-8);ctx.lineTo(hx,YBOT);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle='#B5342A';ctx.beginPath();ctx.arc(hx,hy,4.5,0,Math.PI*2);ctx.fill();
-    }
-    if(ms>=T0){
-      ctx.strokeStyle='#B5342A';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(mx(T0),YTOP);ctx.lineTo(mx(T0),YBOT);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle='#B5342A';ctx.font='700 10px ui-monospace,monospace';ctx.fillText('T=0 · 周期开始',mx(T0)+6,YTOP-2);
-    }
-    for(var i=0;i<P.length;i++){
-      if(ms>=P[i].off){
-        var ex=mx((P[i].on+P[i].off)/2);
-        ctx.fillStyle='#0B3D24';ctx.font='700 11px ui-monospace,monospace';ctx.fillText('E'+(i+1),ex-8,my(5)-10);
-      }
-    }
-    if(isResetWindow(ms)){
-      ctx.fillStyle='rgba(181,52,42,.95)';ctx.fillRect(mx(ms)-46,YBOT-56,92,20);
-      ctx.fillStyle='#fff';ctx.font='700 9px ui-monospace,monospace';ctx.fillText('静默<100ms 清零',mx(ms)-40,YBOT-42);
-    }
-    y=YBOT+34;
-
-    // ===== C2 内部五个框（纵向）=====
-    var anchActive=ms>=T_POWER&&ms<T_ANCHOR;
-    box(M,y,CW,104,'C2 / ① 稳态基准锚定',anchActive||anchored);
-    ctx.font='11px sans-serif';
-    if(ms<T_POWER){ctx.fillStyle='#6B665C';ctx.fillText('等待物理接触…',M+12,y+56);}
-    else if(ms<T_ANCHOR){
-      ctx.fillStyle='#1B1A17';ctx.fillText('读数 4.95V · 落入合法区间',M+12,y+50);
-      var ap=Math.min(1,(ms-T_POWER)/(T_ANCHOR-T_POWER));
-      ctx.fillStyle='#D7D1C1';ctx.fillRect(M+12,y+62,CW-24,6);
-      ctx.fillStyle='#B5342A';ctx.fillRect(M+12,y+62,(CW-24)*ap,6);
-    }else{
-      ctx.fillStyle='#1B1A17';ctx.fillText('恒定读数 4.95V',M+12,y+50);
-      ctx.fillStyle='#0B3D24';ctx.font='700 11px sans-serif';ctx.fillText('锁定 [4.90, 5.00] · 锚定完成',M+12,y+76);
-    }
-    y+=112;
-    var inSilent=silentStart(ms)>=0;
-    box(M,y,CW,140,'C2 / ② 双轨边界裁决',inSilent||ms>=T_VERDICT);
-    ring(M+CW*0.27,y+62,26,Math.min(1,hwElapsed(ms)/T_HW),String(Math.round(hwElapsed(ms))),'#B5342A','硬件超时 100ms');
-    ring(M+CW*0.73,y+62,26,Math.min(1,logicElapsed(ms)/T_LOGIC),String(Math.round(logicElapsed(ms))),'#405F70','逻辑确认 110ms');
-    ctx.fillStyle='#6B665C';ctx.font='10px sans-serif';ctx.textAlign='center';
-    var msg=ms<T0?'未进入静默，计时未启动':(isResetWindow(ms)?'脱离静默 → 双轨清零':(ms>=T_VERDICT?'周期边界已最终界定':(ms>=T_HW_EVT&&ms<T_VERDICT?'硬件停工事件已捕获':'静默持续中，双轨计时进行')));
-    ctx.fillText(msg,M+CW/2,y+118);ctx.textAlign='left';
-    y+=148;
-    var c=countAt(ms);
-    box(M,y,CW,86,'C2 / ③ 有效离散事件计数',c>0);
-    ctx.fillStyle=c>0?'#B5342A':'#B9B3A4';ctx.font='800 26px ui-monospace,monospace';ctx.fillText(String(c),M+14,y+58);
-    ctx.fillStyle='#6B665C';ctx.font='10px sans-serif';ctx.fillText('仅通过阈值验证的事件计入',M+52,y+54);
-    y+=94;
-    var hit=ms>=T_DECODE&&c===3;
-    box(M,y,CW,116,'C2 / ④ 信息映射库 → 解码',hit);
-    var rows=[['1','第一唯一信息（记录）'],['2','第二唯一信息（识别）'],['3','合法身份信息（关联受控动作）']];
-    for(var r=0;r<3;r++){
-      var ry=y+44+r*22,isHit=(r+1===c&&ms>=T_DECODE);
-      ctx.fillStyle=isHit?'#0B3D24':'#6B665C';ctx.font=(isHit?'700 ':'')+'11px sans-serif';
-      ctx.fillText(rows[r][0]+' → '+rows[r][1],M+14,ry);
-    }
-    y+=124;
-    var done=ms>=T_EXEC;
-    box(M,y,CW,92,'受控执行',done);
-    if(done){
-      ctx.fillStyle='#0B3D24';ctx.font='700 12px sans-serif';ctx.fillText('解码成功 → 执行受控动作',M+12,y+52);
-      ctx.fillStyle='#6B665C';ctx.font='10px sans-serif';ctx.fillText('（动作由映射库条目决定）',M+12,y+74);
-    }else{ctx.fillStyle='#B9B3A4';ctx.font='11px sans-serif';ctx.fillText('等待解码结果…',M+12,y+52);}
-    y+=100;
-
-    // ===== 周期归属带 =====
-    ctx.fillStyle='#1B1A17';ctx.font='700 11px sans-serif';ctx.fillText('周期归属带 · 信号消失计时启动 / 重现清零重采',M,y+14);
-    var TB_Y=y+22,TB_H=16;
-    ctx.fillStyle='rgba(27,26,23,.035)';ctx.fillRect(X0,TB_Y,X1-X0,TB_H);
-    for(var x=X0;x<=X1;x++){
-      var m=((x-X0)/(X1-X0))*TOTAL,past=m<=ms,inSil=silentStart(m)>=0;
-      var val=inSil?hwElapsed(m):0,hh=Math.max(1,(val/T_HW)*(TB_H-2));
-      if(past){ctx.fillStyle=m>=T_SIL_START?'rgba(11,61,36,.85)':'rgba(181,52,42,.8)';ctx.fillRect(x,TB_Y+TB_H-hh,1.6,hh);}
-      else{ctx.fillStyle='rgba(107,102,92,.13)';ctx.fillRect(x,TB_Y+TB_H-2,1.6,2);}
-    }
-    for(var i=0;i<P.length;i++){
-      if(ms>=P[i].on){
-        var rx=mx(P[i].on);ctx.strokeStyle='#0B3D24';ctx.lineWidth=1;
-        ctx.beginPath();ctx.moveTo(rx,TB_Y-3);ctx.lineTo(rx,TB_Y+TB_H+3);ctx.stroke();
-        ctx.fillStyle='#0B3D24';ctx.font='700 9px sans-serif';ctx.fillText('清'+(i+1),rx-8,TB_Y+TB_H+16);
-      }
-    }
-    y=TB_Y+TB_H+38;
-    // 对照卡
-    ctx.fillStyle='rgba(11,61,36,.06)';ctx.fillRect(M,y,CW,40);
-    ctx.strokeStyle='rgba(11,61,36,.4)';ctx.lineWidth=1;ctx.strokeRect(M+.5,y+.5,CW-1,39);
-    ctx.fillStyle='#0B3D24';ctx.font='700 11px sans-serif';ctx.fillText('✓ 有清零（本例）：1/2/3 → 同一周期 → Count=3',M+10,y+24);
-    y+=48;
-    ctx.fillStyle='rgba(181,52,42,.05)';ctx.fillRect(M,y,CW,40);
-    ctx.strokeStyle='rgba(181,52,42,.35)';ctx.strokeRect(M+.5,y+.5,CW-1,39);
-    ctx.fillStyle='#B5342A';ctx.font='700 11px sans-serif';ctx.fillText('✗ 若无清零：各自成周期 → Count=1,1,1',M+10,y+24);
-  }
-
   function draw(ms){
-    if(narrow){drawNarrow(ms);return;}
     ctx.clearRect(0,0,W,H);
     // 淡网格
     ctx.strokeStyle='rgba(27,26,23,.045)';ctx.lineWidth=1;
