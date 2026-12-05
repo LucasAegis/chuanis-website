@@ -177,14 +177,10 @@ main{position:relative;overflow-x:clip}
 .arch-head h3{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);font-weight:700;margin:0 0 10px;letter-spacing:-.01em}
 .arch-head p{max-width:60em;margin:0;font-size:13px;line-height:1.9;color:var(--ink-soft)}
 .stage-frame{border:1px solid var(--rule);background:var(--panel);overflow:hidden}
-/* 嵌入动画：默认高度按内部实测给足（隐式通信 embed 内容约 802px），
-   避免 lazy-load 时自动测高未赶上首屏渲染导致底部周期带/对照卡被裁切；
-   页面脚本 fitFrames 会在内容就绪后按真实 scrollHeight 精确覆盖。 */
-.arch-frame{display:block;width:100%;height:640px;border:0;background:var(--panel)}
-.arch-frame-tall{height:830px}
-/* 语音双轨动画：画布固定 720px，加上控件条/HUD，初始给足高度避免首屏裁切；
-   加载后由页面 fitFrames 按真实 scrollHeight 精确覆盖。 */
-.arch-frame-voice{height:920px}
+/* 嵌入动画保持横向比例，宽度自适应；加载后 fitFrames 按真实内容高度精确覆盖。 */
+.arch-frame{display:block;width:100%;height:auto;aspect-ratio:1000/500;border:0;background:var(--panel)}
+.arch-frame-tall{aspect-ratio:1000/660}
+.arch-frame-voice{aspect-ratio:1000/720}
 /* 首页两个占位主题卡 */
 .theme-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0 8px}
 .theme-pair .theme-card{border:1px solid var(--rule);padding:20px 22px;background:rgba(255,255,255,.32)}
@@ -194,9 +190,7 @@ main{position:relative;overflow-x:clip}
 @media(max-width:760px){
   .theme-pair{grid-template-columns:1fr;gap:12px}
   .arch-head{grid-template-columns:1fr;gap:12px}
-  .arch-frame{height:520px}
-  .arch-frame-tall{height:830px}
-  .arch-frame-voice{height:920px}
+  .arch-frame{height:auto}
 }
 
 /* 宣言 */
