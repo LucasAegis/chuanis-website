@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Instant anti-counterfeit verification via physical-layer event counting | CHUANIS whitepaper</title>
+    <meta name="description" content="Genuine-part verification is completed within tens of milliseconds through voltage changes at the contact interface, with the release decision held by the accessory side.">
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CHUANIS">
+<meta property="og:title" content="Instant anti-counterfeit verification via physical-layer event counting | CHUANIS whitepaper">
+<meta property="og:description" content="Genuine-part verification is completed within tens of milliseconds through voltage changes at the contact interface, with the release decision held by the accessory side.">
+<meta property="og:url" content="https://chuanis.com/blueprints/physical-layer-auth.html">
+<meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Instant anti-counterfeit verification via physical-layer event counting | CHUANIS whitepaper">
+<meta name="twitter:description" content="Genuine-part verification is completed within tens of milliseconds through voltage changes at the contact interface, with the release decision held by the accessory side.">
+<meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="canonical" href="https://chuanis.com/en/blueprints/physical-layer-auth.html">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/physical-layer-auth.html">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/physical-layer-auth.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/physical-layer-auth.html">
+</head>
+
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../index.html" aria-label="CHUANIS home"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html#patents">Patents</a>
+      <a href="../blueprints/index.html">Blueprints</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../Contact.html">Contact</a>
+    </nav>
+    <div class="nav-right"><a href="../../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
+
+<main class="whitepaper-container">
+<article class="whitepaper-content">
+
+<h1>Whitepaper: Instant Genuine-Part Verification via Physical-Layer Event Counting</h1>
+
+<p>&emsp;&emsp;When two parts touch — a cartridge entering a printer, a key meeting a safe — how does the host recognize "this is my genuine part" within tens of milliseconds and only then release the critical action? This method uses no Wi-Fi, no Bluetooth, no encryption chip and no standard data protocol; it relies on the voltage change at the instant of contact.</p>
+
+<h2>What this whitepaper addresses</h2>
+
+<p>&emsp;&emsp;Accessory authentication today usually relies on three things: a dedicated security chip, a separate communication interface and a standard digital protocol. The problems follow: a chip adds bill-of-material cost and pins; packet-based digital communication is hard to establish in noisy environments and standard bus data can be captured and copied; and some settings are simply unsuitable for a standard digital interface.</p>
+
+<p>&emsp;&emsp;This approach bypasses all three and starts at the lowest layer:<strong>No radio, no chip, no protocol handshake — information travels only through changes in physical characteristics such as voltage and current at the contact interface</strong>. The intended result comes down to four points:<span class="highlight-text">Lower cost, more robust under interference, harder to clone, and release at the instant identity is verified</span>.</p>
+
+<h2>What physical-layer verification means</h2>
+
+<p>&emsp;&emsp;"Physical layer" means: no packets, no data frames, no handshake — information is hidden in voltage changes. The accessory "taps" the contact with rising and falling voltage; the host watches that line, counting the taps and how long each one lasts.<strong>The way it taps is the code, and the content of the code is the identity</strong>.</p>
+
+<p>&emsp;&emsp;The host pre-stores two things: what a valid signal looks like (voltage range and pulse duration) and a table mapping "number of taps" to "meaning". After the accessory taps, the host looks up the count and knows who it is dealing with and whether to release. Neither side needs to exchange tables or synchronize clocks — the host observes only what happens at the contact and defines the start and end of the signal itself.</p>
+
+<h2>Core idea: reverse the decision authority</h2>
+
+
+<p>&emsp;&emsp;<strong>In conventional logic, the host owns everything.</strong>The phone decides whether to charge, the printer decides whether to print, and the host actively asks the accessory "what are you, what power do you need". The accessory can only respond passively and the host decides the next step.</p>
+
+<p>&emsp;&emsp;<strong>Here the logic is reversed: the accessory holds the decision authority.</strong><span class="highlight-text">Even after detecting contact and a ready load, the host does not act on its own — it stays locked and keeps waiting</span>, and the critical action is released only when the accessory actively shows its code and the host verifies its identity.</p>
+
+<p>&emsp;&emsp;<strong>Whether a printer can print is decided by the cartridge; whether a phone can fast-charge is decided by the accessory; whether a safe opens is decided by the key.</strong>The host changes from "I decide" to "I decide only after verifying the counterpart". A counterfeit may fit the connector and even conduct power, but the host will not release the function; release depends solely on the identity the accessory actively proves with its signal.</p>
+
+<h2>Four steps to verify identity</h2>
+
+<p><strong>Step 1 · Count the events</strong><br>
+&emsp;&emsp;The accessory taps a sequence of on/off states on the contacts and the host counts how many valid events occurred. For example, "three taps = genuine" is agreed in advance. What is counted is the number of physical actions, not a field in a data packet.</p>
+
+<p><strong>Step 2 · Dual-timer ruling: don't split one code into several</strong><br>
+&emsp;&emsp;The code is intermittent — tap, pause, tap again. The hard part is deciding how long a pause means "the code is over". Cut too early and three taps become three separate messages, making the count wrong. The solution is<strong>Both timer tracks run together</strong>: one in low-level hardware and one in upper-level control; the first expires and stops work, the second expires and makes the final ruling. And as long as the signal reappears before expiry,<span class="highlight-text">Both timers reset immediately</span>— The intermittent taps are therefore not split into separate messages. Only when the last pulse does not return and both timers expire does the round end.</p>
+
+<p><strong>Step 3 · Table lookup releases; verification and execution are one</strong><br>
+&emsp;&emsp;The host looks up the counted events in a local mapping table: 3 means genuine and means release. At that instant,<span class="highlight-text">Execute the controlled action immediately</span>— closing the main power path or releasing a functional lock. This is not "verify first, then wait for the next command": successful verification and release are the same event.</p>
+
+<p><strong>Step 4 · Two dynamic locks make recorded counterfeits fail next time</strong><br>
+&emsp;&emsp;The toughest adversary is not random trial but recording a genuine part's waveform with instruments and replaying it later. Two locks are provided, both resting on the same premise:<strong>Once a genuine part is verified and released, a bidirectional channel opens at the contacts</strong>, allowing the host to push updates to the accessory.<br>
+&emsp;&emsp;· <strong>Change the count</strong>: change the code from three taps to five. A counterfeit that recorded "3" will be rejected; the machine accepts only "5", making the recording useless.<br>
+&emsp;&emsp;· <strong>Change the rhythm</strong>: shrink the silence gap from 5 ms to 2 ms and tighten the hardware timeout from 10 ms to 4 ms. An updated genuine part signals at 2 ms — below 4, so the timers reset normally, all three taps are counted and release occurs. A counterfeit still signals at the recorded 5 ms — above 4, so the round is cut after the first tap, the count stops at 1, no match is found and the lock holds.<br>
+&emsp;&emsp;These two locks create a<strong>Asymmetric</strong>：<span class="highlight-text">Genuine parts can receive updates after release; counterfeits have no such channel</span>. Counterfeits already in circulation cannot be updated over the network; once the parameters change they are locked out, shrinking the space for existing fakes.</p>
+
+<h2>Where the same logic can be deployed</h2>
+
+<p>&emsp;&emsp;Change the scenario and only the final "release action" changes; the four identity-verification steps stay exactly the same:</p>
+
+<p>&emsp;&emsp;· <strong>Phones and charging accessories</strong>: what is released is main-loop conduction — before verification, the main-loop switches stay open;<br>
+&emsp;&emsp;· <strong>Printers and cartridges</strong>: what is released is printing — before verification, printing stays locked;<br>
+&emsp;&emsp;· <strong>Medical analyzers and disposable reagent kits</strong>: what is released is the detection function;<br>
+&emsp;&emsp;· <strong>Complete devices and battery packs</strong>(Power tools, instruments): what is released is main-loop closure;<br>
+&emsp;&emsp;· <strong>Water purifiers and filter cartridges</strong>: what is released is the opening of the inlet solenoid valve;<br>
+&emsp;&emsp;· <strong>Safes and contact keys</strong>: what is released is the lock mechanism.</p>
+
+<p>&emsp;&emsp;Conventional protocols connect first and negotiate later, focusing on business capabilities such as power profiles; identity still needs an added encryption chip. Here the order is reversed:<span class="highlight-text">Whatever comes next — charging, printing or data transfer — identity is verified within the first tens of milliseconds of contact without any encryption chip, and the function is released only after verification</span>, and only then can business negotiation begin. This blocks "connect first, crack later" and live probing at the source.</p>
+
+<h2>A complete example: 53 ms between a cartridge and a printer</h2>
+
+
+<p>&emsp;&emsp;<strong>Opening:</strong>Printing is locked, the bidirectional channel at the contacts is closed, and only a one-way path remains for the cartridge to signal. The printer stores "count 3 = genuine = unlock".</p>
+
+<p>&emsp;&emsp;<strong>Code:</strong>Every millisecond the cartridge emits a fixed pattern — 200 µs on, 100 off, 300 on, 100 off, 200 on, peaking at 3.0 V. The printer checks six figures: a 3.0 V peak (2.9–3.1 V allowed) and five pulse durations each within ±5 µs.<span class="highlight-text">All six parameters must match</span>, so random glitches cannot match all six values at once.</p>
+
+<p>&emsp;&emsp;First look at the two timer settings: the low-level circuit timer <strong>10 ms</strong>and the low-level circuit stops; the upper control timer <strong>20 ms</strong>only then is the final ruling made; at the lower level there is another <strong>15 ms</strong>Automatic reset delay.</p>
+
+<p><strong>Step 1 · Insertion (about 5 ms)</strong><br>
+&emsp;&emsp;The user pushes the cartridge into the slot and the contacts touch. Within about 5 ms both sides sense that contact is established and prepare to work.</p>
+
+<p><strong>Step 2 · Match the code and hold the reference (10 ms)</strong><br>
+&emsp;&emsp;The cartridge emits the specified pulse pattern for 10 ms. The printer measures and checks continuously; only when all six parameters match and hold for 10 ms does it store the pattern as a reference — confirming the counterpart is speaking the expected language and fixing the standard for judging whether the signal has disappeared.</p>
+
+<p><strong>Step 3 · Signal breaks, timing starts (T=0)</strong><br>
+&emsp;&emsp;The cartridge cuts the signal and voltage falls to zero. The printer sees the signal depart from the stored pattern, marks T=0 at that instant and starts both timers: the hardware timer counts to 10 ms, the logic timer to 20 ms.</p>
+
+<p><strong>Step 4 · Three taps (T=5 to T=18 ms)</strong><br>
+&emsp;&emsp;To convey "3", the cartridge repeats "1 ms on, 5 ms off" three times:<br>
+&emsp;&emsp;· At T=5 ms the first pulse lights; at T=6 ms it goes dark;<br>
+&emsp;&emsp;· At T=11 ms the second pulse lights; at T=12 ms it goes dark;<br>
+&emsp;&emsp;· At T=17 ms the third pulse lights; at T=18 ms it goes dark, then stays silent.<br>
+&emsp;&emsp;Under the dual-track ruling described above,<span class="highlight-text">Each off period lasts only 5 ms, shorter than the 10 ms hardware timeout</span>, the signal reappears and the timers reset — the three taps are counted in the same round, and the printer increments its count for each valid pulse group: 1, 2, 3. At T=18 ms the signal goes fully to zero and both timers start for the last time.</p>
+
+<p><strong>Step 5 · Ruling and release (T=28 to T=43 ms)</strong><br>
+&emsp;&emsp;At 10 ms of silence (T=28) the hardware timer expires, sampling stops and an internal "I stopped" message is generated while a 15 ms reset delay begins. At 20 ms of silence (T=38) the logic timer expires; the printer confirms receipt of the stop message and that it has waited enough, ruling the round closed. It reads Count=3, looks up "3 = genuine",<span class="highlight-text">The print lock is released on the spot and printing is allowed</span>, and the bidirectional channel opens. At T=43 ms the hardware reset is complete.</p>
+
+<p>&emsp;&emsp;From first contact to released printing takes about <strong>53 ms</strong>.</p>
+
+<p>&emsp;&emsp;<strong>Counterfeit cartridge:</strong>If the code fails the six-parameter check or the count is not three, printing stays locked; the user must explicitly confirm on screen before emergency printing is unlocked.</p>
+
+<h2>System architecture diagram</h2>
+
+<div class="architecture-images">
+
+    <div class="image-block">
+        <h3>Printer cartridge genuine-part verification architecture diagram</h3>
+        <p>The figure shows the two roles described above: the cartridge signals according to the rules, while the printer checks, counts, rules and controls printing. Everything runs over the contacts touched during insertion — no network and no extra pins.</p>
+        <img src="../../blueprints/printer-cartridge-verification-architecture.png" alt="Printer cartridge genuine-part verification architecture diagram">
+    </div>
+
+</div>
+
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><div class="logo">CHUANIS</div><div class="meta">Original patent archive</div></div>
+    <div class="footer-right meta"><a href="../index.html">Patent archive ↑</a><br><a href="../../voice/privacy.html">Privacy notice</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
+
+<script src="../../assets/cursor-glow.js" defer></script>
+<script src="../../assets/i18n-dict.js"></script>
+<script src="../../assets/i18n-runtime.js" defer></script>
+</body>
+</html>

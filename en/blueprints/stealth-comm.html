@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stealth-Comm physical-layer implicit communication architecture specification | CHUANIS</title>
+    <meta name="description" content="Physical-layer implicit communication: instructions and state synchronization through physical characteristic changes, with no dedicated channel and no high-frequency carrier.">
+    
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    
+    
+<link rel="stylesheet" href="../../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CHUANIS">
+<meta property="og:title" content="Stealth-Comm physical-layer implicit communication architecture specification | CHUANIS">
+<meta property="og:description" content="Physical-layer implicit communication: instructions and state synchronization through physical characteristic changes, with no dedicated channel and no high-frequency carrier.">
+<meta property="og:url" content="https://chuanis.com/blueprints/stealth-comm.html">
+<meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stealth-Comm physical-layer implicit communication architecture specification | CHUANIS">
+<meta name="twitter:description" content="Physical-layer implicit communication: instructions and state synchronization through physical characteristic changes, with no dedicated channel and no high-frequency carrier.">
+<meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="canonical" href="https://chuanis.com/en/blueprints/stealth-comm.html">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/stealth-comm.html">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/stealth-comm.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/stealth-comm.html">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../index.html" aria-label="CHUANIS home"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html#patents">Patents</a>
+      <a href="../blueprints/index.html">Blueprints</a>
+      <a href="../index.html#products">Products</a>
+      <a href="../Contact.html">Contact</a>
+    </nav>
+    <div class="nav-right"><a href="../../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
+
+<main class="whitepaper-container">
+<article class="whitepaper-content">
+
+    <div class="title-group">
+        <h1>Physical-layer implicit communication architecture whitepaper</h1>
+        <div class="title-meta">CN 122225590 A</div>
+    </div>
+
+    <p>With no dedicated communication channel and no high-frequency carrier, instructions and state synchronization cross systems through changes in physical characteristics.</p>
+
+    <h2>01. Architecture</h2>
+    <p>The system reuses existing physical connections such as power contacts or sensing surfaces, encoding information in changes of physical state (on/off, voltage slope, parameter offset) to establish a one-way instruction channel from the first system (master) to the second (controlled). No communication cable or high-frequency carrier is needed.</p>
+
+    <h2>02. Clock-free signal period</h2>
+    <p>With no dedicated clock line, the boundaries of an information frame are established by redefining the signal cycle.</p>
+
+    <h3>2.1 Physical anchor of a cycle</h3>
+    <p><strong>Signal start (T=0):</strong>Defined as the moment the sensed physical characteristic first leaves the preset initial-stable-state range. This point is the time reference for all later timing and decisions.</p>
+    <p><strong>Signal end:</strong>Defined as the moment the physical characteristic enters and remains in a final silent state (for example a theoretical zero or full power-off) for a confirmation interval. Using absolute physical disappearance as the event anchor removes ambiguity caused by environmental interference.</p>
+
+    <h3>2.2 Cascaded timer coordination (debounce and state confirmation)</h3>
+    <p>The receiver uses two cooperating timers to capture the signal cycle; example parameters are:</p>
+    
+    <div class="timer-cascade">
+        <div class="timer-item timer-1">
+            <strong>Hardware timeout timer (e.g. 100 ms)</strong>
+            Starts immediately when the signal is sensed to have physically disappeared. After timing ends, the low-level hardware stops sampling and generates an end-confirmation event.
+        </div>
+        <div class="timer-item timer-2">
+            <strong>Logic confirmation timer (e.g. 110 ms)</strong>
+            It starts synchronously when a data-stream interruption is detected. Because its duration exceeds the hardware timeout, the control unit has time within its lifetime to receive an end-confirmation event and issue a definite logical ruling that the signal cycle has ended.
+        </div>
+        <div class="timer-item timer-3">
+            <strong>Reset delay (e.g. 25 ms)</strong>
+            After confirmation ends, the hardware resets after a delay.
+        </div>
+    </div>
+
+    <h2>03. Physical-layer implicit encoding and decoding paradigms</h2>
+    <p>Within one signal cycle, the first system encodes by changing a physical output characteristic and the second system samples the characteristic and decodes it through an instruction-table mapping. Four encoding paradigms are supported:</p>
+
+    <div class="paradigm-grid">
+        <div class="paradigm-card">
+            <h4>Paradigm 1: discrete event-count encoding (pulse train)</h4>
+            <div class="mechanic"><span>Encoding principle:</span>By controlling a physical switching unit, the first system outputs a specific disappear–appear–disappear sequence.</div>
+            <div class="mechanic"><span>Decoding mechanism:</span>Instead of complex waveform matching, the second system treats each valid signal presence that passes threshold checks as a discrete event. It sums the events in a cycle (for example one means process A, two means process B) and matches the total numerically against a preset instruction table.</div>
+        </div>
+        <div class="paradigm-card">
+            <h4>Paradigm 2: physical decay-slope encoding (attitude encoding)</h4>
+            <div class="mechanic"><span>Encoding principle:</span>When cutting the signal, the first system controls how fast it turns off, for example a slow soft shutdown versus an instant hard cut.</div>
+            <div class="mechanic"><span>Decoding mechanism:</span>The second system measures the time the signal takes to decay from its initial state to zero. For example, 50 ms falls in the [40 ms, 60 ms] window and decodes as instruction A, while 5 ms falls in [1 ms, 10 ms] and decodes as instruction B.</div>
+        </div>
+        <div class="paradigm-card">
+            <h4>Paradigm 3: electrical parameter-shift encoding (step characteristic)</h4>
+            <div class="mechanic"><span>Encoding principle:</span>Before the signal disappears completely, the first system actively shifts a specific electrical parameter (such as voltage or current) to another stable value and holds it.</div>
+            <div class="mechanic"><span>Decoding mechanism:</span>The second system extracts the new physical characteristic value after the change (for example a stable 9 V or 6 V) and uses it as a decode parameter for precise comparison with the instruction table.</div>
+        </div>
+        <div class="paradigm-card">
+            <h4>Paradigm 4: presence-duration window encoding (lifecycle)</h4>
+            <div class="mechanic"><span>Encoding principle:</span>The first system controls the physical duration of each signal presence.</div>
+            <div class="mechanic"><span>Decoding mechanism:</span>The second system measures how long the signal exists (for example 20 ms or 10 ms) and resolves the corresponding implicit instruction by matching preset time-window thresholds.</div>
+        </div>
+    </div>
+
+    <h2>04. Control logic</h2>
+
+    <h3>4.1 Control boundary</h3>
+    <p>For critical controlled actions such as safety isolation or state reset, the second system acts only on the implicit instruction sent by the first system. Even if local conditions are met, no action is triggered until the instruction arrives.</p>
+
+    <h3>4.2 Action is decoding</h3>
+    <p>An implicit instruction carries no state packet; it is only a key that triggers a template in the local instruction table. The instant decoding succeeds is the instant the action executes. All mappings are pre-stored, so no handshake, retransmission or clock synchronization is required.</p>
+
+    <h3>4.3 Application scenarios</h3>
+    <p>Applicable to:<br>
+    • <strong>Modular electronic devices:</strong>Blade-mate identification and state synchronization between a host and pluggable components.<br>
+    • <strong>Industrial control and harsh environments:</strong>Provides underlying safety isolation and control for field sensors and actuators with extreme reliability requirements.<br>
+    • <strong>Security authentication and lifecycle management:</strong>Provides a minimal physical-layer authentication channel for consumables and accessories.</p>
+
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><div class="logo">CHUANIS</div><div class="meta">Original patent archive</div></div>
+    <div class="footer-right meta"><a href="../index.html">Patent archive ↑</a><br><a href="../../voice/privacy.html">Privacy notice</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
+
+<script src="../../assets/cursor-glow.js" defer></script>
+<script src="../../assets/i18n-dict.js"></script>
+<script src="../../assets/i18n-runtime.js" defer></script>
+</body>
+</html>
