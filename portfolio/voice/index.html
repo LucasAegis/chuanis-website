@@ -19,6 +19,9 @@
 <meta name="twitter:title" content="一种离线连续语音转写与动态替换方法及电子设备 | CN 122201305 A | CHUANIS 专利">
 <meta name="twitter:description" content="一种离线连续语音转写与动态替换方法及电子设备（CN 122201305 A）全文：摘要、权利要求、说明书与附图。解决端侧离线语音识别低延迟与高精度不可兼得的问题。">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/voice/index.html">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/voice/index.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/voice/index.html">
 </head>
 <body>
 <header class="nav">
@@ -55,7 +58,7 @@
         <a href="#figures">附图</a>
         </nav>
       </aside>
-      <div class="doc-body">
+      <div class="doc-body" data-no-i18n>
       <section id="abstract">
         <h2>摘要</h2>
 <p>本发明公开了一种离线连续语音转写与动态替换方法及电子设备，旨在解决端侧语音识别无法兼顾低延迟与高精度的物理死锁。该方法在纯本地环境下运行，将音频流动态切片后分发至异步双轨：极速快轨率先生成初始草稿并输出至显示区域，消除视觉延迟；精准慢轨并行执行深度推理，结合权限分级的内存词库后处理与相邻切片边界去重，生成高精度定稿文本。随后，系统利用时间戳与屏幕坐标锚定，调用底层指令将显示区域的草稿瞬间无感、全量替换为定稿，并辅以动态算力UI联动。本发明突破了端侧算力瓶颈，实现了感知零延迟、结果极高精度的交互体验。</p>
@@ -367,5 +370,7 @@
   </div>
 </footer>
 <script src="../../assets/cursor-glow.js" defer></script>
+<script src="../../assets/i18n-dict.js"></script>
+<script src="../../assets/i18n-runtime.js" defer></script>
 </body>
 </html>
