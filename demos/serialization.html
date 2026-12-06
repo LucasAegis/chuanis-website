@@ -534,10 +534,15 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
     pTxt('低压测试信号 / TEST SIGNAL',16,19,10.5,600,PC.mute);
     pTxt('t = '+(t*10).toFixed(1)+' ms',374,19,10.5,700,PC.red,'right');
 
-    pCond(16,30,164,104,'C1','供电端 FIRST',S.s1,PC.red);
-    pCond(210,30,164,104,'C2','受电端 SECOND',S.s2,PC.green);
-    pTxt('S1',168,61,11,700,PC.red,'right');
-    pTxt('S2',362,61,11,700,PC.green,'right');
+    /* 与电脑版同一段 approach：0.9s 起 C1 向 C2 滑，1.45s 贴合。
+       分离 → 靠近 → 贴合通电，就是这套动画的主线，不能画成两个静止框。 */
+    var ap=Math.max(0,Math.min(1,(t-0.9)/0.55));
+    var c1w=148, c1x=14+64*ap, c1y=30, c1h=104, c2x=228, c2w=148;
+    var touching=(ap>=0.995);
+
+    pCond(c1x,c1y,c1w,c1h,'C1','供电端 FIRST',S.s1,PC.red);
+    pCond(c2x,c1y,c2w,c1h,'C2','受电端 SECOND',S.s2,PC.green);
+    pTxt(touching?'物理接触':'分离',195,19,9.5,700,touching?PC.green:PC.mute,'center');
 
     var y0=100;
     ctx.strokeStyle=S.current?'rgba(11,61,36,.38)':'rgba(120,112,96,.28)';
@@ -546,19 +551,35 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
     if(S.current){
       for(var k=0;k<14;k++){
         var u=((k/14)+(t*0.30))%1, px=24+u*342;
-        if(px>180&&px<210) continue;
+        if(!touching && px>c1x+c1w-2 && px<c2x) continue;
         ctx.fillStyle='rgba(11,61,36,.85)';
         ctx.beginPath(); ctx.arc(px,y0,2.6,0,6.29); ctx.fill();
       }
     }
-    var cx=195;
-    ctx.fillStyle=S.current?PC.green:'#fff';
-    ctx.strokeStyle=S.current?PC.green:PC.red; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.arc(cx,y0,7,0,6.29); ctx.fill(); ctx.stroke();
-    pTxt('301',cx,120,10.5,700,S.current?PC.green:PC.mute,'center');
+    /* 接触界面：分离时红色虚线 + 空心圈；贴合瞬间实心 + 电弧。
+       不再向用户抛「301」这种只有读过专利才懂的编号。 */
+    if(!touching){
+      ctx.strokeStyle='rgba(181,52,42,'+(0.55-0.3*ap).toFixed(2)+')';
+      ctx.setLineDash([6,6]); ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(c2x,c1y+12); ctx.lineTo(c2x,c1y+c1h-12); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle=PC.red; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.arc(c2x,y0,6,0,6.29); ctx.stroke();
+    }else{
+      ctx.strokeStyle='rgba(181,52,42,'+(0.5+0.4*Math.sin(t*26)).toFixed(2)+')';
+      ctx.lineWidth=1.5;
+      for(var e=0;e<3;e++){
+        var ey=y0-13+e*13, jx=4+3*Math.sin(t*9+e*2);
+        ctx.beginPath(); ctx.moveTo(c2x-1,ey); ctx.lineTo(c2x-jx,ey-5); ctx.lineTo(c2x-jx*0.6,ey+2); ctx.lineTo(c2x-1,ey+7); ctx.stroke();
+      }
+      ctx.fillStyle=S.current?PC.green:PC.red;
+      ctx.beginPath(); ctx.arc(c2x,y0,7,0,6.29); ctx.fill();
+    }
 
-    pSw(74,y0,S.s1,PC.red);
-    pSw(316,y0,S.s2,PC.green);
+    pSw(c1x+58,y0,S.s1,PC.red);
+    pSw(302,y0,S.s2,PC.green);
+    pTxt('S1',c1x+58,y0+18,10,700,PC.red,'center');
+    pTxt('S2',302,y0+18,10,700,PC.green,'center');
 
     ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1; ctx.lineCap='butt';
     ctx.beginPath(); ctx.moveTo(16,150); ctx.lineTo(374,150); ctx.stroke();
@@ -632,32 +653,50 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
     pTxt('低压测试信号 / TEST SIGNAL',16,14,10,600,PC.mute);
     pTxt('t = '+(t*10).toFixed(1)+' ms',828,14,10,700,PC.red,'right');
 
-    // 导体：左右并排，中间留 40px 接触界面
-    pCondShort(16,24,280,70,'C1','供电端 FIRST',S.s1,PC.red);
-    pCondShort(336,24,280,70,'C2','受电端 SECOND',S.s2,PC.green);
+    /* 导体：C1 从左侧滑向 C2（与竖版/电脑版同一条 approach 时间线） */
+    var ap=Math.max(0,Math.min(1,(t-0.9)/0.55));
+    var c1w=260, c1x=16+80*ap, c1y=24, c1h=70, c2x=356, c2w=260;
+    var touching=(ap>=0.995);
+    pCondShort(c1x,c1y,c1w,c1h,'C1','供电端 FIRST',S.s1,PC.red);
+    pCondShort(c2x,c1y,c2w,c1h,'C2','受电端 SECOND',S.s2,PC.green);
+    pTxt(touching?'物理接触':'分离',250,14,10,700,touching?PC.green:PC.mute);
 
     // 回路带：导体框下方独走一条，不与任何文字相交
     var y0=108;
     ctx.strokeStyle=S.current?'rgba(11,61,36,.45)':'rgba(120,112,96,.30)';
     ctx.lineWidth=3; ctx.lineJoin='round';
-    ctx.beginPath(); ctx.moveTo(30,y0); ctx.lineTo(602,y0); ctx.stroke();
+    var railA=30+80*ap;
+    ctx.beginPath(); ctx.moveTo(railA,y0); ctx.lineTo(602,y0); ctx.stroke();
     if(S.current){
       for(var k=0;k<20;k++){
-        var u=((k/20)+(t*0.30))%1, px=30+u*572;
-        if(px>304&&px<328) continue;
+        var u=((k/20)+(t*0.30))%1, px=railA+u*(602-railA);
+        if(!touching && px>c1x+c1w-2 && px<c2x) continue;
         ctx.fillStyle='rgba(11,61,36,.85)';
         ctx.beginPath(); ctx.arc(px,y0,2.4,0,6.29); ctx.fill();
       }
     }
-    pSw(120,y0,S.s1,PC.red);
-    pSw(510,y0,S.s2,PC.green);
-    pTxt('S1',120,y0+20,10,700,PC.red,'center');
-    pTxt('S2',510,y0+20,10,700,PC.green,'center');
+    pSw(c1x+120,y0,S.s1,PC.red);
+    pSw(486,y0,S.s2,PC.green);
+    pTxt('S1',c1x+120,y0+20,10,700,PC.red,'center');
+    pTxt('S2',486,y0+20,10,700,PC.green,'center');
 
-    ctx.fillStyle=S.current?PC.green:'#fff';
-    ctx.strokeStyle=S.current?PC.green:PC.red; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.arc(316,y0,6,0,6.29); ctx.fill(); ctx.stroke();
-    pTxt('301',332,y0+20,10.5,700,S.current?PC.green:PC.mute);
+    if(!touching){
+      ctx.strokeStyle='rgba(181,52,42,'+(0.55-0.3*ap).toFixed(2)+')';
+      ctx.setLineDash([6,6]); ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(c2x,c1y+10); ctx.lineTo(c2x,c1y+c1h-10); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle=PC.red; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.arc(c2x,y0,6,0,6.29); ctx.stroke();
+    }else{
+      ctx.strokeStyle='rgba(181,52,42,'+(0.5+0.4*Math.sin(t*26)).toFixed(2)+')';
+      ctx.lineWidth=1.5;
+      for(var e=0;e<2;e++){
+        var ey=y0-13+e*13, jx=4+3*Math.sin(t*9+e*2);
+        ctx.beginPath(); ctx.moveTo(c2x-1,ey); ctx.lineTo(c2x-jx,ey-5); ctx.lineTo(c2x-jx*0.6,ey+2); ctx.lineTo(c2x-1,ey+7); ctx.stroke();
+      }
+      ctx.fillStyle=S.current?PC.green:PC.red;
+      ctx.beginPath(); ctx.arc(c2x,y0,7,0,6.29); ctx.fill();
+    }
 
     // 示波器
     var ox=16,oy=136,ow=600,oh=62;

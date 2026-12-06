@@ -38,7 +38,7 @@ body.embed canvas#scene{height:auto}
 .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0}
 .cell{background:var(--panel);padding:12px 14px}
 .cell .k{font:600 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
-.cell .v{font-size:15px;font-weight:700;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .v{font-size:15px;font-weight:700;margin-top:7px;white-space:normal;overflow:visible;overflow-wrap:anywhere}
 .cell .v.red{color:var(--red)}.cell .v.green{color:var(--green)}
 .progress{height:3px;background:var(--rule);position:relative}
 .progress i{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0}
@@ -51,13 +51,25 @@ body.embed canvas#scene{height:auto}
 .logic-grid h4{font:700 12px/1.4 sans-serif;color:var(--ink);margin:0 0 8px}
 .logic-grid b{color:var(--ink)}
 .note{margin-top:18px;padding:12px 14px;border-left:3px solid var(--red);background:rgba(181,52,42,.045);font-size:12px;line-height:1.8;color:var(--mute)}
-@media(max-width:760px){
+@media(max-width:900px){
+  /* 画布满宽：之前左右各 16px 内边距把 390 的屏吃掉 34px，画面白小一圈 */
+  .wrap{padding:12px 0 16px}
+  body.embed .wrap{padding:12px 0 16px}
   .hud{grid-template-columns:repeat(2,1fr)}
   .legend{grid-template-columns:1fr}
   .logic-grid{grid-template-columns:1fr}
   .badge{display:none}
   canvas#scene{height:auto}
 }
+/* HUD 列数跟随版式 */
+body[data-mode="portrait"] .hud{grid-template-columns:repeat(2,1fr)}
+body[data-mode="landscape"] .hud{grid-template-columns:repeat(4,1fr)}
+/* 嵌入形态压薄按钮与数据格，把纵向空间让给画布 */
+body.embed .bar{margin-bottom:4px}
+body.embed .bar button{padding:6px 9px;font-size:10px}
+body.embed .hud .cell{padding:5px 10px}
+body.embed .hud .cell .k{font-size:9px;letter-spacing:.1em}
+body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 </style>
 <link rel="canonical" href="https://chuanis.com/demos/implicit-comm.html">
 <meta property="og:type" content="website">
@@ -191,14 +203,32 @@ body.embed canvas#scene{height:auto}
   if(qs.has('pause'))playing=false;
   if(qs.has('speed'))speed=parseFloat(qs.get('speed'))||1;
 
+  var MODE='wide',DW=1000,DH=660;
   function fit(){
     var cssW=cv.clientWidth||W;
-    var cssH=cssW*H/W;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
+    /* 方向判定必须读「真正承载页面的视口」：首页把 demo 嵌在 iframe 里，
+       iframe 的高由内容决定，用自身 innerHeight 会把竖屏手机判成横屏。 */
+    var dirWin=window;
+    try{ if(window.parent&&window.parent!==window&&window.parent.innerWidth) dirWin=window.parent; }catch(e){}
+    var dirPortrait = dirWin.innerHeight >= dirWin.innerWidth;
+    var portrait = cssW<900 && dirPortrait;
+    MODE = cssW>=900 ? 'wide' : (portrait?'portrait':'landscape');
+    if(MODE==='portrait'){DW=390;DH=560;}
+    else if(MODE==='landscape'){DW=844;DH=290;}
+    else {DW=1000;DH=660;}
+    // 平板竖：限宽 560 居中，字号放大且整页仍一屏
+    if(MODE==='portrait' && cssW>560){
+      cv.style.width='560px';cv.style.marginLeft='auto';cv.style.marginRight='auto';cssW=560;
+    }else{
+      cv.style.width='';cv.style.marginLeft='';cv.style.marginRight='';
+    }
+    var cssH=cssW*DH/DW;
+    var dpr=Math.min(window.devicePixelRatio||1, MODE==='wide'?2:3);
     cv.width=Math.round(cssW*dpr);
     cv.height=Math.round(cssH*dpr);
-    cv.style.width='100%';cv.style.height=cssH+'px';
-    ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
+    cv.style.height=cssH+'px';
+    ctx.setTransform(dpr*cssW/DW,0,0,dpr*cssW/DW,0,0);
+    document.body.setAttribute('data-mode',MODE);
   }
   /* 只上报 body 自身的内容高度。
    * 坑：iframe 里 documentElement.scrollHeight 等于"当前视口高度"，一旦用
@@ -507,12 +537,195 @@ body.embed canvas#scene{height:auto}
     elBranch.classList.toggle('on');
   };
 
+  /* ================= 手机竖版 390×560 / 手机横版 844×290 =================
+   * 和桌面版共用同一条时间线（voltageAt / countAt / silentStart / hwElapsed / logicElapsed），
+   * 只是坐标系按设备重排：字号是屏幕真实像素，不参与任何整体缩放。 */
+  var MK={paper:'#F8F6F0',ink:'#1B1A17',mute:'#6B665C',red:'#B5342A',green:'#0B3D24',blue:'#405F70'};
+  function iTxt(t,x,y,size,weight,color,align,font){
+    ctx.font=weight+' '+size+'px '+(font||'ui-monospace,SFMono-Regular,Consolas,monospace');
+    ctx.fillStyle=color; ctx.textAlign=align||'left';
+    ctx.fillText(t,x,y); ctx.textAlign='left';
+  }
+  function iGrid(w,h,step){
+    ctx.fillStyle=MK.paper; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='rgba(120,112,96,.10)'; ctx.lineWidth=1;
+    for(var x=0;x<=w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(var y=0;y<=h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  }
+  function ivText(ms){
+    if(ms<T_VERDICT)return '待终裁';
+    if(ms<T_DECODE)return 'Count=3 · 同一周期';
+    if(ms<T_EXEC)return '查库解码 → 映射命中';
+    return '受控执行 · DONE';
+  }
+  // 周期归属带（竖/横共用）
+  function cycleBand(x,y,w,h,ms){
+    var segs=[[0,110,'待机'],[110,125,'静默'],[125,305,'1/2/3 段'],[305,415,'终裁']];
+    var cols=['rgba(120,112,96,.10)','rgba(181,52,42,.45)','rgba(181,52,42,.14)','rgba(11,61,36,.22)'];
+    for(var i=0;i<segs.length;i++){
+      var sx=x+w*(segs[i][0]/470), sw=w*((segs[i][1]-segs[i][0])/470);
+      ctx.fillStyle=cols[i]; ctx.fillRect(sx,y,sw,h);
+      iTxt(segs[i][2],sx+sw/2,y+h+12,9.5,600,MK.mute,'center');
+    }
+    var px=x+w*(Math.min(ms,TOTAL)/470);
+    ctx.strokeStyle=MK.ink; ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(px,y-3);ctx.lineTo(px,y+h+3);ctx.stroke();
+  }
+  // 电压曲线（含区间带、事件编号），竖/横共用
+  function voltChart(x0,x1,yTop,yBot,ms,labelSize){
+    function yv(v){return yBot-(v/5.5)*(yBot-yTop);}
+    function xm(m){return x0+(m/TOTAL)*(x1-x0);}
+    ctx.fillStyle='rgba(11,61,36,.07)'; ctx.fillRect(x0,yv(5.25),x1-x0,yv(4.75)-yv(5.25));
+    ctx.strokeStyle='rgba(11,61,36,.35)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x0,yv(5.25));ctx.lineTo(x1,yv(5.25));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x0,yv(4.75));ctx.lineTo(x1,yv(4.75));ctx.stroke();
+    iTxt('合法区间 4.75 – 5.25V',x1-2,yv(5.25)-6,labelSize,600,MK.green,'right');
+    ctx.strokeStyle='rgba(120,112,96,.45)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x0,yBot);ctx.lineTo(x1,yBot);ctx.stroke();
+    ctx.strokeStyle=MK.red; ctx.lineWidth=2; ctx.beginPath();
+    for(var px=Math.round(x0);px<=x1;px++){
+      var m=(px-x0)/(x1-x0)*TOTAL, y=yv(voltageAt(m));
+      if(px===Math.round(x0))ctx.moveTo(px,y); else ctx.lineTo(px,y);
+    }
+    ctx.stroke();
+    if(ms>0&&ms<TOTAL){
+      var hx=xm(ms),hy=yv(voltageAt(ms));
+      ctx.strokeStyle='rgba(181,52,42,.25)'; ctx.setLineDash([3,4]);
+      ctx.beginPath();ctx.moveTo(hx,yTop-2);ctx.lineTo(hx,yBot);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=MK.red; ctx.beginPath();ctx.arc(hx,hy,4,0,6.29); ctx.fill();
+    }
+    for(var i=0;i<P.length;i++){
+      var ex=xm(P[i].on);
+      ctx.strokeStyle='rgba(181,52,42,.28)'; ctx.lineWidth=1; ctx.setLineDash([3,3]);
+      ctx.beginPath();ctx.moveTo(ex,yv(5));ctx.lineTo(ex,yBot);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=MK.red; ctx.beginPath();ctx.arc(ex,yv(5),3,0,6.29); ctx.fill();
+    }
+    return {yv:yv,xm:xm};
+  }
+  function silentState(ms){
+    var sst=silentStart(ms),stTxt,stCol=MK.mute;
+    if(sst<0){stTxt='未进入静默，计时未启动';}
+    else if(isResetWindow(ms)){stTxt='信号重现 → 双轨立刻清零重置';stCol=MK.red;}
+    else if(ms>=T_HW_EVT&&ms<T_VERDICT){stTxt='硬件停工事件已捕获，待逻辑届满';stCol=MK.blue;}
+    else if(ms>=T_VERDICT){stTxt='周期结束边界已最终界定';stCol=MK.green;}
+    else stTxt='静默持续中，双轨计时进行';
+    return {sst:sst,txt:stTxt,col:stCol};
+  }
+
+  function drawPortrait(ms){
+    iGrid(390,560,26);
+    iTxt('电压 / VOLTAGE',16,19,10.5,600,MK.mute);
+    iTxt(stageOf(ms)[0],374,19,10,700,MK.red,'right');
+
+    var ch=voltChart(32,374,48,186,ms,9.5);
+    iTxt('5V',14,ch.yv(5)+4,9.5,600,MK.mute);
+    iTxt('0V',14,190,9.5,600,MK.mute);
+    for(var i=0;i<P.length;i++){iTxt(String(i+1),ch.xm(P[i].on),200,9.5,700,MK.red,'center');}
+    iTxt('0',32,200,9.5,600,MK.mute,'center');
+    iTxt(TOTAL+' ms',374,200,9.5,600,MK.mute,'right');
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(16,212);ctx.lineTo(374,212);ctx.stroke();
+
+    iTxt('硬件计时 HW · 上限 100ms',16,230,10.5,600,MK.mute);
+    iTxt(Math.round(hwElapsed(ms))+' ms',374,230,11,700,MK.blue,'right');
+    ctx.fillStyle='#E2DDD0'; ctx.fillRect(16,238,358,8);
+    ctx.fillStyle=MK.blue; ctx.fillRect(16,238,358*(hwElapsed(ms)/T_HW),8);
+
+    iTxt('逻辑计时 LOGIC · 上限 110ms',16,264,10.5,600,MK.mute);
+    iTxt(Math.round(logicElapsed(ms))+' ms',374,264,11,700,MK.red,'right');
+    ctx.fillStyle='#E2DDD0'; ctx.fillRect(16,272,358,8);
+    ctx.fillStyle=MK.red; ctx.fillRect(16,272,358*(logicElapsed(ms)/T_LOGIC),8);
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(16,292);ctx.lineTo(374,292);ctx.stroke();
+
+    var c=countAt(ms), ss=silentState(ms);
+    iTxt('指纹计数 COUNT',16,310,10.5,600,MK.mute);
+    var cFont='"PingFang SC","Microsoft YaHei",sans-serif';
+    iTxt(String(c),16,362,46,800,c>=3?MK.green:MK.ink,'left',cFont);
+    ctx.font='800 46px '+cFont;
+    iTxt('/ 3',18+ctx.measureText(String(c)).width,362,13,600,MK.mute);
+    iTxt('静默 '+(ss.sst<0?0:Math.round(ms-ss.sst))+' ms',374,316,11,700,MK.mute,'right');
+    iTxt(c>=3?'三次脱离已归入同一周期':'每次脱离都清零重计',374,336,10,600,MK.mute,'right');
+    iTxt(ss.txt,16,382,10.5,700,ss.col);
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(16,396);ctx.lineTo(374,396);ctx.stroke();
+
+    iTxt('裁决 / VERDICT',16,414,10.5,600,MK.mute);
+    var done=ms>=T_EXEC;
+    iTxt(ivText(ms),16,442,17,800,done?MK.green:(c>=3?MK.ink:MK.mute));
+
+    var v=voltageAt(ms);
+    iTxt('电压 '+(v>0?v.toFixed(2):'0.00')+' V',16,466,10.5,600,(v>=4.75&&v<=5.25)?MK.green:MK.red);
+    iTxt(isResetWindow(ms)?'偏离 清零':(ss.sst>=0?'偏离 静默':'偏离 —'),150,466,10.5,600,MK.mute);
+    iTxt(done?'网络 本机':'网络 —',272,466,10.5,600,done?MK.green:MK.mute);
+
+    iTxt('周期归属带',16,492,10,600,MK.mute);
+    cycleBand(16,504,358,7,ms);
+  }
+
+  function drawLandscape(ms){
+    iGrid(844,290,26);
+    iTxt('电压 / VOLTAGE',16,14,10,600,MK.mute);
+    iTxt(stageOf(ms)[0],150,14,10,700,MK.red);
+    iTxt(Math.round(ms)+' ms',828,14,10,700,MK.red,'right');
+
+    // 左区：电压曲线
+    var ch=voltChart(46,584,30,176,ms,9);
+    iTxt('5V',22,ch.yv(5)+4,9,600,MK.mute);
+    iTxt('0V',22,180,9,600,MK.mute);
+    for(var i=0;i<P.length;i++){iTxt(String(i+1),ch.xm(P[i].on),190,9,700,MK.red,'center');}
+    iTxt('0',46,190,9,600,MK.mute,'center');
+    iTxt(TOTAL+' ms',584,190,9,600,MK.mute,'right');
+
+    // 左区：双轨计时
+    iTxt('硬件 HW ≤100ms',16,210,9.5,600,MK.mute);
+    iTxt(Math.round(hwElapsed(ms))+' ms',584,210,10,700,MK.blue,'right');
+    ctx.fillStyle='#E2DDD0'; ctx.fillRect(16,216,568,7);
+    ctx.fillStyle=MK.blue; ctx.fillRect(16,216,568*(hwElapsed(ms)/T_HW),7);
+
+    iTxt('逻辑 LOGIC ≤110ms',16,240,9.5,600,MK.mute);
+    iTxt(Math.round(logicElapsed(ms))+' ms',584,240,10,700,MK.red,'right');
+    ctx.fillStyle='#E2DDD0'; ctx.fillRect(16,246,568,7);
+    ctx.fillStyle=MK.red; ctx.fillRect(16,246,568*(logicElapsed(ms)/T_LOGIC),7);
+
+    var ss=silentState(ms);
+    iTxt(ss.txt,16,272,10,700,ss.col);
+
+    // 右区
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(604,24);ctx.lineTo(604,276);ctx.stroke();
+
+    var c=countAt(ms);
+    iTxt('指纹计数 COUNT',616,30,9.5,600,MK.mute);
+    iTxt(String(c),616,80,42,800,c>=3?MK.green:MK.ink,'left','"PingFang SC","Microsoft YaHei",sans-serif');
+    iTxt('/ 3',656,80,12,600,MK.mute);
+    iTxt(c>=3?'同一周期':'清零重计',828,80,9.5,600,c>=3?MK.green:MK.mute,'right');
+    iTxt('静默 '+(ss.sst<0?0:Math.round(ms-ss.sst))+' ms',828,48,10,700,MK.mute,'right');
+
+    iTxt('裁决 / VERDICT',616,108,9.5,600,MK.mute);
+    var done=ms>=T_EXEC;
+    iTxt(ivText(ms),616,132,16,800,done?MK.green:(c>=3?MK.ink:MK.mute));
+
+    iTxt('周期归属带',616,160,9.5,600,MK.mute);
+    cycleBand(616,170,212,7,ms);
+
+    var v=voltageAt(ms);
+    iTxt('电压 '+(v>0?v.toFixed(2):'0.00')+' V',616,214,10,600,(v>=4.75&&v<=5.25)?MK.green:MK.red);
+    iTxt(isResetWindow(ms)?'偏离 清零':(ss.sst>=0?'偏离 静默':'偏离 —'),720,214,10,600,MK.mute);
+    iTxt(done?'网络 本机':'网络 —',616,238,10,600,done?MK.green:MK.mute);
+  }
+
   function frame(now){
     if(!last)last=now;
     var dt=Math.min(0.05,(now-last)/1000);last=now;
     if(playing){t+=dt*speed;if(t>=DUR){t=DUR;playing=false;elPlay.textContent='▶ 播放';elPlay.className='';}}
     var ms=Math.min(TOTAL,t*MS_PER_SEC);
-    draw(ms);
+    if(MODE==='portrait')drawPortrait(ms);
+    else if(MODE==='landscape')drawLandscape(ms);
+    else draw(ms);
     var st=stageOf(ms);
     elScene.textContent=st[0];elProg.style.width=(t/DUR*100)+'%';
     elTime.textContent=Math.round(ms)+' ms';
