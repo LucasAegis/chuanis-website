@@ -15,14 +15,40 @@
   if(qs.has('pause'))playing=false;
   if(qs.has('speed'))speed=parseFloat(qs.get('speed'))||1;
 
+  var MODE='wide',DW=1000,DH=720;
+  /* 横屏嵌入时按钮栏必须收成一行：英文标签比中文长一倍（"4 / Background
+     refinement"），一整行放不下就会顶成两行，多出的 31px 把 HUD 挤出屏幕。
+     横屏嵌入只留序号（阶段名画布顶栏已经写了），全尺寸页仍保留完整标签。 */
+  var __stepLabels=null;
+  function compactSteps(){
+    var bs=document.querySelectorAll('button[data-t]');
+    if(!__stepLabels){__stepLabels=[];for(var i=0;i<bs.length;i++)__stepLabels.push(bs[i].textContent);}
+    var compact=(MODE==='landscape'&&document.body.classList.contains('embed'));
+    for(var j=0;j<bs.length;j++)bs[j].textContent=compact?String(j):__stepLabels[j];
+  }
   function fit(){
     var cssW=cv.clientWidth||W;
-    var cssH=cssW*H/W;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var dirWin=window;
+    try{ if(window.parent&&window.parent!==window&&window.parent.innerWidth) dirWin=window.parent; }catch(e){}
+    var dirPortrait = dirWin.innerHeight >= dirWin.innerWidth;
+    var portrait = cssW<900 && dirPortrait;
+    MODE = cssW>=900 ? 'wide' : (portrait?'portrait':'landscape');
+    if(MODE==='portrait'){DW=390;DH=560;}
+    else if(MODE==='landscape'){DW=844;DH=290;}
+    else {DW=1000;DH=720;}
+    if(MODE==='portrait' && cssW>560){
+      cv.style.width='560px';cv.style.marginLeft='auto';cv.style.marginRight='auto';cssW=560;
+    }else{
+      cv.style.width='';cv.style.marginLeft='';cv.style.marginRight='';
+    }
+    var cssH=cssW*DH/DW;
+    var dpr=Math.min(window.devicePixelRatio||1, MODE==='wide'?2:3);
     cv.width=Math.round(cssW*dpr);
     cv.height=Math.round(cssH*dpr);
-    cv.style.width='100%';cv.style.height=cssH+'px';
-    ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
+    cv.style.height=cssH+'px';
+    ctx.setTransform(dpr*cssW/DW,0,0,dpr*cssW/DW,0,0);
+    document.body.setAttribute('data-mode',MODE);
+    compactSteps();
   }
   /* 只上报 body 自身的内容高度。
    * 坑：iframe 里 documentElement.scrollHeight 等于"当前视口高度"，一旦用
@@ -122,7 +148,7 @@
       ctx.fillStyle='#B5342A';ctx.font='700 12px sans-serif';
       ctx.fillText('Draft: Set the break pressure to 3 bar',150,278);
       ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
-      ctx.fillText('same sound - wrong word',150,300);
+      ctx.fillText('"same sound - wrong word',150,300);
     }else{
       ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('waiting for slices...',150,278);
     }
@@ -139,7 +165,7 @@
       ctx.fillStyle='#0B3D24';ctx.font='700 12px sans-serif';
       ctx.fillText('Final: Set the brake pressure to 3 bar',630,278);
       ctx.fillStyle='#405F70';ctx.font='10px ui-monospace,Consolas,monospace';
-      ctx.fillText('lexicon hit: break -> brake',630,300);
+      ctx.fillText('lexicon: break -> brake',630,300);
     }else if(s>=DUAL_END){
       ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('background inference...',630,278);
     }else{
@@ -147,7 +173,7 @@
     }
 
     // ===== 区域3：显示区域 y=342-560 =====
-    // 显示区起画点对齐 stageOf 的 DUAL_END（与"草稿上屏"阶段起点一致）
+    // 显示区起画点对齐 stageOf 的 DUAL_END（与"Draft上屏"阶段起点一致）
     var dispAct=s>=DUAL_END;
     box(24,342,952,218,'④ DISPLAY / draft streaming -> in-place correction',dispAct);
     // 屏幕
@@ -189,8 +215,7 @@
       }
       // 锚点标注
       if(s>=DEEP_END){
-        var ax=xs[DIFF]+12;   // 英文逐词按实测宽度排布，不再有固定 step；
-                             // 留着 step 会让 s>=9.5 时整帧抛异常，底部仪表盘直接消失
+        var ax=x0+DIFF*step+12;
         ctx.strokeStyle='rgba(181,52,42,.6)';ctx.setLineDash([3,3]);
         ctx.beginPath();ctx.moveTo(ax,y-36);ctx.lineTo(ax,y-64);ctx.stroke();ctx.setLineDash([]);
         ctx.fillStyle='#B5342A';ctx.font='600 10px ui-monospace,Consolas,monospace';
@@ -246,11 +271,257 @@
     b.onclick=function(){t=Math.max(0,Math.min(DUR-0.01,parseFloat(b.dataset.t)));playing=false;elPlay.textContent='▶ Play';elPlay.className='';};
   });
 
+  /* ================= 手机竖版 390×560 / 手机横版 844×290 =================
+   * 与桌面版同一条时间轴（AUDIO_END / SLICE_END / DUAL_END / DRAFT_END / DEEP_END / REPLACE_END），
+   * 坐标系按设备重排，字号即屏幕真实像素。横版把Draft/Final左右并排，一眼对照。 */
+  var MK={paper:'#F8F6F0',ink:'#1B1A17',mute:'#6B665C',red:'#B5342A',green:'#0B3D24',blue:'#405F70'};
+  var CNF='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  function iTxt(t,x,y,size,weight,color,align,font){
+    ctx.font=weight+' '+size+'px '+(font||'ui-monospace,SFMono-Regular,Consolas,monospace');
+    ctx.fillStyle=color; ctx.textAlign=align||'left';
+    ctx.fillText(t,x,y); ctx.textAlign='left';
+  }
+  function iGrid(w,h,step){
+    ctx.fillStyle=MK.paper; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='rgba(120,112,96,.10)'; ctx.lineWidth=1;
+    for(var x=0;x<=w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(var y=0;y<=h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  }
+  function iLine(str,x,y,size,color,hl,hlColor){
+    ctx.font='700 '+size+'px '+CNF;
+    var cx=x;
+    for(var i=0;i<str.length;i++){
+      var ch=str[i];
+      ctx.fillStyle=(hl===i)?hlColor:color;
+      ctx.fillText(ch,cx,y);
+      var w=ctx.measureText(ch).width;
+      if(hl===i){ctx.fillStyle=hlColor; ctx.fillRect(cx,y+3,Math.max(w-1,4),2);}
+      cx+=w;
+    }
+    return cx;
+  }
+  function iWave(x,y,w,h,s){
+    ctx.fillStyle='rgba(27,26,23,.03)'; ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle='rgba(120,112,96,.35)'; ctx.lineWidth=1; ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+    var audible=Math.min(1,s/AUDIO_END);
+    for(var b=0;b<w-8;b+=4){
+      var env=Math.abs(Math.sin(b*0.21))*0.7+0.3;
+      var amp=env*(h-14)*0.5*audible;
+      if(amp<0.6)amp=0.6;
+      var on=(b/w)<Math.min(1,s/DUR*1.6);
+      ctx.fillStyle=on?MK.red:'rgba(181,52,42,.15)';
+      ctx.fillRect(x+4+b,y+h/2-amp,2.4,amp*2);
+    }
+    var cuts=[0.22,0.52,0.78];
+    for(var c2=0;c2<cuts.length;c2++){
+      if(s<SLICE_END*0.4+c2*0.5)continue;
+      var cx=x+w*cuts[c2];
+      ctx.strokeStyle=MK.blue; ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.moveTo(cx,y);ctx.lineTo(cx,y+h);ctx.stroke();
+    }
+  }
+  var W_DRAFT=['Set','the','break','pressure','to','3','bar'];
+  var W_FINAL=['Set','the','brake','pressure','to','3','bar'];
+  var W_ERR=2;
+  /* English streams word by word: CJK is monospaced, Latin is not, so every
+     word is measured. The wrong word is flagged in red, the fix in green. */
+  function iWords(words,x,y,size,reveal,hl,color,hlColor){
+    ctx.font='700 '+size+'px '+CNF;
+    var n=Math.max(0,Math.min(words.length,Math.round(words.length*reveal)));
+    var space=ctx.measureText(' ').width, cx=x;
+    for(var i=0;i<n;i++){
+      var isMark=(i===hl);
+      ctx.fillStyle=isMark?hlColor:color;
+      ctx.fillText(words[i],cx,y);
+      var w=ctx.measureText(words[i]).width;
+      if(isMark){ctx.fillStyle=hlColor;ctx.fillRect(cx,y+2,Math.max(w-1,4),2);}
+      cx+=w+space;
+    }
+    return cx;
+  }
+  // Draft / Final逐字上屏，错字标红、修字标绿
+  function iDraft(str,x,y,size,reveal,hl){
+    ctx.font='700 '+size+'px '+CNF;
+    var cx=x, n=Math.round(str.length*reveal);
+    for(var i=0;i<n;i++){
+      var ch=str[i], isErr=(i===hl);
+      ctx.fillStyle=isErr?MK.red:MK.ink;
+      ctx.fillText(ch,cx,y);
+      var w=ctx.measureText(ch).width;
+      if(isErr){ctx.fillStyle=MK.red; ctx.fillRect(cx,y+3,Math.max(w-2,6),2);}
+      cx+=w;
+    }
+    return cx;
+  }
+  function iFinal(str,x,y,size,hl){
+    ctx.font='700 '+size+'px '+CNF;
+    var cx=x;
+    for(var i=0;i<str.length;i++){
+      var ch=str[i], isFix=(i===hl);
+      ctx.fillStyle=isFix?MK.green:MK.ink;
+      ctx.fillText(ch,cx,y);
+      var w=ctx.measureText(ch).width;
+      if(isFix){ctx.fillStyle=MK.green; ctx.fillRect(cx,y+3,Math.max(w-2,6),2);}
+      cx+=w;
+    }
+    return cx;
+  }
+
+  function drawPortrait(s){
+    iGrid(390,560,26);
+    iTxt('VOICE',16,19,10.5,600,MK.mute);
+    iTxt(stageOf(s),374,19,9.5,700,MK.red,'right');
+
+    iWave(16,30,358,56,s);
+    iTxt('pause 500-800ms -> cut · >8-10s -> hard cut',16,105,9.5,600,MK.mute);
+    iTxt('slices freed after use',374,105,9.5,600,MK.mute,'right');
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(16,116);ctx.lineTo(374,116);ctx.stroke();
+
+    // fast · draft
+    ctx.fillStyle='rgba(181,52,42,.045)'; ctx.fillRect(16,126,358,104);
+    ctx.strokeStyle='rgba(181,52,42,.45)'; ctx.lineWidth=1; ctx.strokeRect(16.5,126.5,357,103);
+    iTxt('FAST CPU · draft first',28,146,10.5,700,MK.red);
+    var reveal=Math.max(0,Math.min(1,(s-4.2)/2.0));
+    if(s<DUAL_END){
+      iTxt('waiting for slices...',28,178,11,600,MK.mute);
+    }else{
+      var cx=iWords(W_DRAFT,28,188,15,reveal,W_ERR,MK.ink,MK.red);
+      iTxt(reveal>=3/7?'':'|',cx,188,15,700,MK.mute);
+      if(reveal>=3/7){
+        iTxt('wrong word (same sound)',28,212,9.5,600,MK.red);
+        iTxt('on screen now, no waiting',374,212,9.5,600,MK.mute,'right');
+      }else{
+        iTxt('streaming '+Math.round(7*reveal)+' / 7',28,212,9.5,600,MK.mute);
+      }
+    }
+
+    // deep · final
+    var deepOn=(s>=DEEP_END);
+    ctx.fillStyle='rgba(11,61,36,.04)'; ctx.fillRect(16,238,358,104);
+    ctx.strokeStyle=deepOn?'rgba(11,61,36,.45)':'#D7D1C1'; ctx.lineWidth=1; ctx.strokeRect(16.5,238.5,357,103);
+    iTxt('DEEP NPU · background refine',28,258,10.5,700,deepOn?MK.green:MK.mute);
+    if(!deepOn){
+      var p=Math.max(0,Math.min(1,(s-DRAFT_END)/(DEEP_END-DRAFT_END)));
+      iTxt('refining · non-blocking',28,292,11,600,MK.mute);
+      ctx.fillStyle='#E2DDD0'; ctx.fillRect(28,306,330,6);
+      ctx.fillStyle=MK.green; ctx.fillRect(28,306,330*p,6);
+      iTxt('progress '+Math.round(p*100)+'%',28,330,9.5,600,MK.mute);
+    }else{
+      iWords(W_FINAL,28,292,15,1,W_ERR,MK.ink,MK.green);
+      iTxt('lexicon: break -> brake · boundary dedup',28,326,9.5,600,MK.green);
+    }
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(16,350);ctx.lineTo(374,350);ctx.stroke();
+
+    // 两行对照
+    ctx.fillStyle='rgba(27,26,23,.02)'; ctx.fillRect(16,358,358,58);
+    iTxt('Draft',28,382,9.5,600,MK.mute);
+    iTxt('Final',28,404,9.5,600,MK.mute);
+    iWords(W_DRAFT,62,382,12,1,W_ERR,MK.mute,MK.red);
+    iWords(W_FINAL,62,404,12,1,W_ERR,MK.mute,MK.green);
+    iTxt('in-place: replace only the wrong word, keep everything else',28,432,9.5,600,MK.mute);
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(16,446);ctx.lineTo(374,446);ctx.stroke();
+
+    // 队列
+    var q=(s<SLICE_END)?0:(s<DRAFT_END?3:(s<DEEP_END?2:(s<REPLACE_END?1:0)));
+    iTxt('pending slices: '+q,16,468,10.5,600,q>0?MK.red:MK.green);
+    var qp=(s>=REPLACE_END)?1:Math.max(0,(s-SLICE_END)/(REPLACE_END-SLICE_END));
+    ctx.fillStyle='#E2DDD0'; ctx.fillRect(110,462,264,7);
+    ctx.fillStyle=q>0?MK.red:MK.green; ctx.fillRect(110,462,264*qp,7);
+
+    // 断网
+    ctx.fillStyle='rgba(11,61,36,.05)'; ctx.fillRect(16,480,226,40);
+    ctx.strokeStyle='rgba(11,61,36,.4)'; ctx.lineWidth=1; ctx.strokeRect(16.5,480.5,225,39);
+    iTxt('NETWORK PORT: CLOSED',28,498,10,700,MK.green);
+    iTxt('no WiFi · no Bluetooth · no cloud upload',28,514,9.5,600,MK.green);
+
+    var done=(s>=REPLACE_END);
+    iTxt(done?'DONE':'working',374,500,16,800,done?MK.green:MK.mute,'right');
+    iTxt('audio and text never leave the device',374,536,9.5,600,MK.mute,'right');
+  }
+
+  function drawLandscape(s){
+    iGrid(844,290,26);
+    iTxt('VOICE',16,14,10,600,MK.mute);
+    iTxt(stageOf(s),132,14,9.5,700,MK.red);
+    iTxt(s.toFixed(1)+' s',828,14,10,700,MK.red,'right');
+
+    iWave(16,24,578,52,s);
+    iTxt('pause 500-800ms -> cut · >8-10s -> hard cut',16,90,9.5,600,MK.mute);
+    iTxt('slices freed after use',594,90,9.5,600,MK.mute,'right');
+
+    // 快轨 / 慢轨 左右并排（横屏最大的好处：Draft与Final可以同时看）
+    ctx.fillStyle='rgba(181,52,42,.045)'; ctx.fillRect(16,98,284,96);
+    ctx.strokeStyle='rgba(181,52,42,.45)'; ctx.lineWidth=1; ctx.strokeRect(16.5,98.5,283,95);
+    iTxt('FAST CPU · draft first',28,116,9.5,700,MK.red);
+    var reveal=Math.max(0,Math.min(1,(s-4.2)/2.0));
+    if(s<DUAL_END){
+      iTxt('waiting for slices...',28,146,10,600,MK.mute);
+    }else{
+      var cx=iWords(W_DRAFT,28,152,14,reveal,W_ERR,MK.ink,MK.red);
+      iTxt(reveal>=3/7?'':'|',cx,152,14,700,MK.mute);
+      iTxt(s>=DEEP_END?'wrong word · on screen, no waiting':'streaming '+Math.round(7*reveal)+' / 7',28,180,9,600,s>=DEEP_END?MK.red:MK.mute);
+    }
+
+    var deepOn=(s>=DEEP_END);
+    ctx.fillStyle='rgba(11,61,36,.04)'; ctx.fillRect(310,98,284,96);
+    ctx.strokeStyle=deepOn?'rgba(11,61,36,.45)':'#D7D1C1'; ctx.lineWidth=1; ctx.strokeRect(310.5,98.5,283,95);
+    iTxt('DEEP NPU · background refine',322,116,9.5,700,deepOn?MK.green:MK.mute);
+    if(!deepOn){
+      var p=Math.max(0,Math.min(1,(s-DRAFT_END)/(DEEP_END-DRAFT_END)));
+      iTxt('refining · non-blocking',322,142,9.5,600,MK.mute);
+      ctx.fillStyle='#E2DDD0'; ctx.fillRect(322,150,260,6);
+      ctx.fillStyle=MK.green; ctx.fillRect(322,150,260*p,6);
+      iTxt('progress '+Math.round(p*100)+'%',322,174,9,600,MK.mute);
+    }else{
+      iWords(W_FINAL,322,152,14,1,W_ERR,MK.ink,MK.green);
+      iTxt('lexicon: break -> brake',322,180,9,600,MK.green);
+    }
+
+    // 断网
+    ctx.fillStyle='rgba(11,61,36,.05)'; ctx.fillRect(16,204,578,44);
+    ctx.strokeStyle='rgba(11,61,36,.4)'; ctx.lineWidth=1; ctx.strokeRect(16.5,204.5,577,43);
+    iTxt('NETWORK PORT: CLOSED',28,224,10,700,MK.green);
+    iTxt('no WiFi · no Bluetooth · no cloud upload',28,240,9.5,600,MK.green);
+    iTxt('in-place: replace only the wrong word, keep everything else',582,224,9,600,MK.mute,'right');
+
+    // 右区
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(600,22);ctx.lineTo(600,272);ctx.stroke();
+
+    var q=(s<SLICE_END)?0:(s<DRAFT_END?3:(s<DEEP_END?2:(s<REPLACE_END?1:0)));
+    iTxt('pending slices: '+q,610,32,10,600,q>0?MK.red:MK.green);
+    var qp=(s>=REPLACE_END)?1:Math.max(0,(s-SLICE_END)/(REPLACE_END-SLICE_END));
+    ctx.fillStyle='#E2DDD0'; ctx.fillRect(610,40,218,6);
+    ctx.fillStyle=q>0?MK.red:MK.green; ctx.fillRect(610,40,218*qp,6);
+
+    var pDeep=Math.max(0,Math.min(1,(s-DRAFT_END)/(DEEP_END-DRAFT_END)));
+    iTxt('progress',610,68,9.5,600,MK.mute);
+    iTxt(Math.round(pDeep*100)+'%',828,68,9.5,700,deepOn?MK.green:MK.mute,'right');
+    ctx.fillStyle='#E2DDD0'; ctx.fillRect(610,76,218,6);
+    ctx.fillStyle=MK.green; ctx.fillRect(610,76,218*pDeep,6);
+
+    var done=(s>=REPLACE_END);
+    iTxt(done?'DIFF done':'replacing',610,110,10,600,done?MK.green:MK.mute);
+    iTxt(done?'only 1 word changed':'awaiting final',828,110,9.5,600,MK.mute,'right');
+
+    iTxt(done?'DONE':'working',828,160,18,800,done?MK.green:MK.mute,'right');
+    iTxt('audio and text never leave the device',828,184,9.5,600,MK.mute,'right');
+    iTxt('offline end-to-end',610,210,9.5,600,MK.mute);
+  }
+
   function frame(now){
     if(!last)last=now;
     var dt=Math.min(0.05,(now-last)/1000);last=now;
     if(playing){t+=dt*speed;if(t>=DUR){t=DUR;playing=false;elPlay.textContent='▶ Play';elPlay.className='';}}
-    draw(t);
+    if(MODE==='portrait')drawPortrait(t);
+    else if(MODE==='landscape')drawLandscape(t);
+    else draw(t);
     elScene.textContent=stageOf(t);elProg.style.width=(t/DUR*100)+'%';
     elTime.textContent=t.toFixed(1)+' s';
     elTrack.textContent=t<DUAL_END?'awaiting input':(t<DRAFT_END?'fast · draft':(t<DEEP_END?'dual track':(t<REPLACE_END?'deep · final':'done')));
