@@ -63,7 +63,10 @@ body.embed canvas#scene{height:auto}
 }
 /* HUD 列数跟随版式 */
 body[data-mode="portrait"] .hud{grid-template-columns:repeat(2,1fr)}
-body[data-mode="landscape"] .hud{grid-template-columns:repeat(4,1fr)}
+/* 横版 4 列：第二格是「物理特征（电压读数）/ Physical characteristic
+     (voltage reading)」，等宽四列时英文会折成两行、把 HUD 顶高 9px 挤出屏。
+     按内容加权给第二列更多宽度，中英文都保持一行。 */
+body[data-mode="landscape"] .hud{grid-template-columns:1.35fr 2.1fr 1.7fr 1.45fr}
 /* 嵌入形态压薄按钮与数据格，把纵向空间让给画布 */
 body.embed .bar{margin-bottom:4px}
 body.embed .bar button{padding:6px 9px;font-size:10px}
@@ -204,6 +207,16 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   if(qs.has('speed'))speed=parseFloat(qs.get('speed'))||1;
 
   var MODE='wide',DW=1000,DH=660;
+  /* 横屏嵌入时按钮栏必须收成一行：英文标签比中文长一倍（"0 / Contact"、"Detail:
+     reset to zero"），一整行放不下就会顶成两行，多出的 31px 把 HUD 挤出屏幕。
+     横屏嵌入只留序号（阶段名画布顶栏已经写了），全尺寸页仍保留完整标签。 */
+  var __stepLabels=null;
+  function compactSteps(){
+    var bs=document.querySelectorAll('button[data-t]');
+    if(!__stepLabels){__stepLabels=[];for(var i=0;i<bs.length;i++)__stepLabels.push(bs[i].textContent);}
+    var compact=(MODE==='landscape'&&document.body.classList.contains('embed'));
+    for(var j=0;j<bs.length;j++)bs[j].textContent=compact?String(j):__stepLabels[j];
+  }
   function fit(){
     var cssW=cv.clientWidth||W;
     /* 方向判定必须读「真正承载页面的视口」：首页把 demo 嵌在 iframe 里，
@@ -229,6 +242,7 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
     cv.style.height=cssH+'px';
     ctx.setTransform(dpr*cssW/DW,0,0,dpr*cssW/DW,0,0);
     document.body.setAttribute('data-mode',MODE);
+    compactSteps();
   }
   /* 只上报 body 自身的内容高度。
    * 坑：iframe 里 documentElement.scrollHeight 等于"当前视口高度"，一旦用
@@ -562,9 +576,12 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   function cycleBand(x,y,w,h,ms){
     var segs=[[0,110,'待机'],[110,125,'静默'],[125,305,'1/2/3 段'],[305,415,'终裁']];
     var cols=['rgba(120,112,96,.10)','rgba(181,52,42,.45)','rgba(181,52,42,.14)','rgba(11,61,36,.22)'];
+    ctx.font='600 9.5px ui-monospace,SFMono-Regular,Consolas,monospace';
     for(var i=0;i<segs.length;i++){
       var sx=x+w*(segs[i][0]/470), sw=w*((segs[i][1]-segs[i][0])/470);
       ctx.fillStyle=cols[i]; ctx.fillRect(sx,y,sw,h);
+      /* 15ms 的静默段只有 7–11px 宽，标签一律放不下：宁可不标，也不让字压字 */
+      if(ctx.measureText(segs[i][2]).width+6>sw) continue;
       iTxt(segs[i][2],sx+sw/2,y+h+12,9.5,600,MK.mute,'center');
     }
     var px=x+w*(Math.min(ms,TOTAL)/470);

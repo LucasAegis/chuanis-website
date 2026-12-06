@@ -52,7 +52,10 @@ canvas#scene{display:block;width:100%;height:auto}
 }
 /* HUD 列数跟随版式：竖屏两列（省高度，实测每格 163px 也放得下裁决词），横屏四列 */
 body[data-mode="portrait"] .hud{grid-template-columns:repeat(2,1fr)}
-body[data-mode="landscape"] .hud{grid-template-columns:repeat(4,1fr)}
+/* 横版 4 列：第二格是「物理特征（电压读数）/ Physical characteristic
+     (voltage reading)」，等宽四列时英文会折成两行、把 HUD 顶高 9px 挤出屏。
+     按内容加权给第二列更多宽度，中英文都保持一行。 */
+body[data-mode="landscape"] .hud{grid-template-columns:1.35fr 2.1fr 1.7fr 1.45fr}
 /* 嵌入形态：按钮与数据格压薄，把纵向空间全部让给画布 */
 body.embed .bar{margin-bottom:4px}
 body.embed .bar button{padding:6px 9px;font-size:10px}
@@ -163,6 +166,16 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
    *  landscape 窄且横持（手机横）→ 844×290 横稿，一屏装下
    * 三种模式共用同一时间线与状态机 state(t)，任何设备看到的进度完全一致。 */
   var MODE='wide', DW=1000, DH=500;
+  /* 横屏嵌入时按钮栏必须收成一行：英文标签比中文长一倍（"0 / Contact"、"Switch to:
+     unexpected detachment"），一整行放不下就会顶成两行，多出的 31px 把 HUD 挤出屏幕。
+     横屏嵌入只留序号（阶段名画布顶栏已经写了），全尺寸页仍保留完整标签。 */
+  var __stepLabels=null;
+  function compactSteps(){
+    var bs=document.querySelectorAll('button[data-t]');
+    if(!__stepLabels){__stepLabels=[];for(var i=0;i<bs.length;i++)__stepLabels.push(bs[i].textContent);}
+    var compact=(MODE==='landscape'&&document.body.classList.contains('embed'));
+    for(var j=0;j<bs.length;j++)bs[j].textContent=compact?String(j):__stepLabels[j];
+  }
   function fit(){
     var cssW=cv.clientWidth||W;
     /* 判定用「真正承载页面的那个视口」的方向：
@@ -195,6 +208,7 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
     ctx.setTransform(dpr*cssW/DW,0,0,dpr*cssW/DW,0,0);
     document.body.classList.toggle('m-narrow', MODE!=='wide');
     document.body.setAttribute('data-mode', MODE);
+    compactSteps();
   }
   // Report true content height to parent; parent sets iframe height exactly.
   // No ResizeObserver: resizing the iframe reflows inner content -> feedback loop.
@@ -630,7 +644,10 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
       var mx=bx+bw*(marks[m][0]/DUR);
       ctx.fillStyle='rgba(120,112,96,.55)';
       ctx.beginPath(); ctx.arc(mx,by,2.4,0,6.29); ctx.fill();
-      pTxt(marks[m][1],mx,by+18,10,600,t>=marks[m][0]?PC.ink:PC.mute,'center');
+      /* 首尾两个刻度标签改左/右对齐：英文 'STANDBY' 居中会被画布左缘切掉 */
+      var lb=marks[m][1], al=(m===0?'left':(m===marks.length-1?'right':'center'));
+      var lx=(m===0?bx:(m===marks.length-1?bx+bw:mx));
+      pTxt(lb,lx,by+18,10,600,t>=marks[m][0]?PC.ink:PC.mute,al);
     }
   }
 
@@ -734,7 +751,9 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
       var mx=bx+bw*(marks[m][0]/DUR);
       ctx.fillStyle='rgba(120,112,96,.55)';
       ctx.beginPath(); ctx.arc(mx,by,2.4,0,6.29); ctx.fill();
-      pTxt(marks[m][1],mx,by+15,9,600,t>=marks[m][0]?PC.ink:PC.mute,'center');
+      var lb=marks[m][1], al=(m===0?'left':(m===marks.length-1?'right':'center'));
+      var lx=(m===0?bx:(m===marks.length-1?bx+bw:mx));
+      pTxt(lb,lx,by+15,9,600,t>=marks[m][0]?PC.ink:PC.mute,al);
     }
 
     // 右区：双计时环 / COUNT
