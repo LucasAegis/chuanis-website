@@ -69,6 +69,9 @@ body.embed canvas#scene{height:auto}
 <meta name="twitter:title" content="离线连续语音 · 双轨无感替换 · 专利演示">
 <meta name="twitter:description" content="离线连续语音 · 双轨无感替换 · 专利演示">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/voice.html">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/voice.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/voice.html">
 </head>
 <body>
 <div class="wrap">
@@ -172,7 +175,21 @@ body.embed canvas#scene{height:auto}
     cv.style.width='100%';cv.style.height=cssH+'px';
     ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
   }
-  fit();window.addEventListener('resize',fit);
+  /* 只上报 body 自身的内容高度。
+   * 坑：iframe 里 documentElement.scrollHeight 等于"当前视口高度"，一旦用
+   * max(body, documentElement) 上报，父页会把 iframe 撑到视口那么高；撑高后内层
+   * 视口再变大、再上报更大值，形成每次 +2px 的自激循环（实测被撑到 4800px，
+   * 页面上出现几整屏空白）。这里只取 body 盒子高度，并做数值去抖。 */
+  var __lastH = -1;
+  function reportHeight(){
+    var h = Math.floor(document.body ? document.body.getBoundingClientRect().height : 0);
+    if (h > 0 && Math.abs(h - __lastH) < 1) return;
+    __lastH = h;
+    try{window.parent.postMessage({type:'chuanis-frame-height',h:h,id:'voice'},'*');}catch(e){}
+  }
+  // Report true content height so the parent can size the iframe precisely.
+  fit();reportHeight();
+  window.addEventListener('resize',function(){fit();reportHeight();});
 
   function box(x,y,w,h,title,active,accent){
     ctx.fillStyle=active?'rgba(181,52,42,.045)':'rgba(27,26,23,.018)';
@@ -389,5 +406,7 @@ body.embed canvas#scene{height:auto}
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="../assets/i18n-dict.js"></script>
+<script src="../assets/i18n-runtime.js" defer></script>
 </body>
 </html>

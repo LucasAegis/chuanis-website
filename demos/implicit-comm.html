@@ -70,6 +70,9 @@ body.embed canvas#scene{height:auto}
 <meta name="twitter:title" content="隐式信息传递 · 核心架构演示">
 <meta name="twitter:description" content="隐式信息传递 · 核心架构演示">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/implicit-comm.html">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/implicit-comm.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/implicit-comm.html">
 </head>
 <body>
 <div class="wrap">
@@ -197,7 +200,20 @@ body.embed canvas#scene{height:auto}
     cv.style.width='100%';cv.style.height=cssH+'px';
     ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
   }
-  fit();window.addEventListener('resize',fit);
+  /* 只上报 body 自身的内容高度。
+   * 坑：iframe 里 documentElement.scrollHeight 等于"当前视口高度"，一旦用
+   * max(body, documentElement) 上报，父页会把 iframe 撑到视口那么高；撑高后内层
+   * 视口再变大、再上报更大值，形成每次 +2px 的自激循环（实测被撑到 4800px，
+   * 页面上出现几整屏空白）。这里只取 body 盒子高度，并做数值去抖。 */
+  var __lastH = -1;
+  function reportHeight(){
+    var h = Math.floor(document.body ? document.body.getBoundingClientRect().height : 0);
+    if (h > 0 && Math.abs(h - __lastH) < 1) return;
+    __lastH = h;
+    try{window.parent.postMessage({type:'chuanis-frame-height',h:h,id:'implicit'},'*');}catch(e){}
+  }
+  fit();reportHeight();
+  window.addEventListener('resize',function(){fit();reportHeight();});
 
   // ===== 由模拟时间推导状态（可跳帧）=====
   function voltageAt(ms){
@@ -276,8 +292,8 @@ body.embed canvas#scene{height:auto}
     var anchored=ms>=T_ANCHOR;
     if(anchored){ctx.fillStyle='rgba(11,61,36,.14)';ctx.fillRect(X0,my(5.0),X1-X0,my(4.90)-my(5.0));}
     ctx.fillStyle='#B5342A';ctx.font='10px ui-monospace,Consolas,monospace';
-    ctx.fillText('标准合法验证区间 [4.75, 5.25]',X0+6,YTOP-28);
-    if(anchored){ctx.fillStyle='#0B3D24';ctx.fillText('锚定锁定 [4.90, 5.00] · 恒定读数 4.95V',X0+300,YTOP-28);}
+    ctx.fillText('标准合法验证区间 [4.75, 5.25]',X0+6,YTOP-30);
+    if(anchored){ctx.fillStyle='#0B3D24';ctx.fillText('锚定锁定 [4.90, 5.00] · 恒定读数 4.95V',X0+330,YTOP-30);}
 
     // 坐标轴
     ctx.strokeStyle='#B9B3A4';ctx.lineWidth=1;
@@ -285,7 +301,7 @@ body.embed canvas#scene{height:auto}
     ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
     ctx.fillText('5V',26,my(5)+4);ctx.fillText('0V',26,my(0)+4);
     for(var tk=0;tk<=TOTAL;tk+=100){ctx.fillText(tk+'',mx(tk)-9,YBOT+17);}
-    ctx.fillText('ms',X1+10,YBOT+17);
+    ctx.textAlign='right';ctx.fillText('ms',X1+6,YBOT+17);ctx.textAlign='left';  // 单位贴住时间轴末端，不压右侧面板边框
 
     // 波形（未发生部分淡虚线，已发生部分实线）
     function wave(upto,dashed,color,lw){
@@ -342,13 +358,13 @@ body.embed canvas#scene{height:auto}
     // 双轨裁决标注
     if(ms>=T_HW_EVT&&ms<T_VERDICT){
       ctx.fillStyle='#405F70';ctx.font='600 11px ui-monospace,Consolas,monospace';
-      ctx.fillText('T=405ms 硬件停工事件 → 已被逻辑层捕获',mx(T_HW_EVT)+8,YTOP+16);
+      ctx.fillText('T=405ms 硬件停工事件 → 已被逻辑层捕获',X0+8,YBOT-16);
     }
     if(ms>=T_VERDICT){
       ctx.strokeStyle='#0B3D24';ctx.setLineDash([6,4]);
       ctx.beginPath();ctx.moveTo(mx(T_VERDICT),YTOP-10);ctx.lineTo(mx(T_VERDICT),YBOT);ctx.stroke();ctx.setLineDash([]);
       ctx.fillStyle='#0B3D24';ctx.font='700 11px ui-monospace,Consolas,monospace';
-      ctx.fillText('T=415ms 周期结束裁决',mx(T_VERDICT)+8,YTOP-14);
+      ctx.textAlign='right';ctx.fillText('T=415ms 周期结束裁决',mx(T_VERDICT)-8,YBOT-16);ctx.textAlign='left';
     }
 
     // ===== 右侧 C2 内部 =====
@@ -422,7 +438,7 @@ body.embed canvas#scene{height:auto}
 
     // ===== 底部：周期归属带 —— 把"1/2/3 为何同一周期"画出来 =====
     ctx.fillStyle='#1B1A17';ctx.font='700 11px sans-serif';
-    ctx.fillText('周期归属带 · 信号消失→计时启动　信号重现→清零重采',X0,574);
+    ctx.fillText('周期归属带 · 信号消失→计时启动　信号重现→清零重采',X0,570);
 
     // 计时锯齿：静默期计时值增长，重现瞬间归零
     var TB_Y=578,TB_H=16;
@@ -446,7 +462,7 @@ body.embed canvas#scene{height:auto}
         ctx.strokeStyle='#0B3D24';ctx.lineWidth=1;
         ctx.beginPath();ctx.moveTo(rx,TB_Y-3);ctx.lineTo(rx,TB_Y+TB_H+3);ctx.stroke();
         ctx.fillStyle='#0B3D24';ctx.font='700 10px ui-monospace,Consolas,monospace';
-        ctx.fillText('事件'+(i+1)+'·清零',rx-16,605);
+        ctx.fillText('事件'+(i+1)+'·清零',rx-16,607);
       }
     }
     // 连续周期大括号：边界始终未闭合
@@ -509,5 +525,7 @@ body.embed canvas#scene{height:auto}
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="../assets/i18n-dict.js"></script>
+<script src="../assets/i18n-runtime.js" defer></script>
 </body>
 </html>

@@ -64,6 +64,9 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
 <meta name="twitter:title" content="安全序列化 · 核心架构演示">
 <meta name="twitter:description" content="安全序列化 · 核心架构演示">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/serialization.html">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/serialization.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/serialization.html">
 </head>
 <body>
 <div class="wrap">
@@ -142,8 +145,22 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
     cv.style.height=cssH+'px';
     ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
   }
-  fit();
-  window.addEventListener('resize',fit);
+  // Report true content height to parent; parent sets iframe height exactly.
+  // No ResizeObserver: resizing the iframe reflows inner content -> feedback loop.
+  /* 只上报 body 自身的内容高度。
+   * 坑：iframe 里 documentElement.scrollHeight 等于"当前视口高度"，一旦用
+   * max(body, documentElement) 上报，父页会把 iframe 撑到视口那么高；撑高后内层
+   * 视口再变大、再上报更大值，形成每次 +2px 的自激循环（实测被撑到 4800px，
+   * 页面上出现几整屏空白）。这里只取 body 盒子高度，并做数值去抖。 */
+  var __lastH = -1;
+  function reportHeight(){
+    var h = Math.floor(document.body ? document.body.getBoundingClientRect().height : 0);
+    if (h > 0 && Math.abs(h - __lastH) < 1) return;
+    __lastH = h;
+    try{window.parent.postMessage({type:'chuanis-frame-height',h:h,id:'serialization'},'*');}catch(e){}
+  }
+  fit();reportHeight();
+  window.addEventListener('resize',function(){fit();reportHeight();});
 
   var DUR=11.6;                 // 动画总长（秒）
   // URL 参数：?t=9.5 直接跳到某秒；?fail=1 从意外脱离分支开始；?pause=1 打开即暂停
@@ -306,8 +323,10 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
       ctx.strokeStyle='rgba(181,52,42,.45)';ctx.setLineDash([4,4]);
       ctx.beginPath();ctx.moveTo(gx,gy-30);ctx.lineTo(gx,gy+30);ctx.stroke();ctx.setLineDash([]);
     }
+    // 接触界面编号：加浅底并上移，避免被接触光晕/导体框盖住末位
+    ctx.fillStyle='rgba(248,246,240,.9)';ctx.fillRect(gx-16,gy-56,34,15);
     ctx.fillStyle=s.contact?C1:'#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
-    ctx.fillText('301',gx-12,gy-38);
+    ctx.fillText('301',gx-12,gy-45);
 
     // 主回路
     var path=pathOf(s);
@@ -448,5 +467,7 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
   });
 })();
 </script>
+<script src="../assets/i18n-dict.js"></script>
+<script src="../assets/i18n-runtime.js" defer></script>
 </body>
 </html>
