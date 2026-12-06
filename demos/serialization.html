@@ -32,13 +32,34 @@ button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 button.warn.on{background:var(--red);color:#fff;border-color:var(--red)}
 .sep{width:1px;height:22px;background:var(--rule);margin:0 4px}
 .stage{position:relative;border:1px solid var(--rule);background:var(--panel);overflow:hidden}
-canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
+canvas#scene{display:block;width:100%;height:auto}
 .badge{position:absolute;left:16px;top:14px;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
 .badge b{color:var(--red)}
 .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0}
 .cell{background:var(--panel);padding:12px 14px}
 .cell .k{font:600 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
-.cell .v{font-size:15px;font-weight:700;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 绝不裁字：长裁决词允许换行，宁可撑高一行，也不悄悄切掉一个汉字 */
+.cell .v{font-size:15px;font-weight:700;margin-top:7px;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;min-width:0}
+/* 窄屏（手机竖/横、平板竖）：HUD 改单列，每格满宽，任何字都放得下 */
+@media(max-width:900px){
+  .wrap{padding:12px 0 16px}
+  body.embed .wrap{padding:12px 0 16px}
+  /* 画布自带顶栏（信号名 + 时间），HTML 的 SCENE 角标会压在上面，窄屏隐藏 */
+  .badge{display:none}
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .cell{padding:10px 12px}
+  .legend{grid-template-columns:1fr}
+}
+/* HUD 列数跟随版式：竖屏两列（省高度，实测每格 163px 也放得下裁决词），横屏四列 */
+body[data-mode="portrait"] .hud{grid-template-columns:repeat(2,1fr)}
+body[data-mode="landscape"] .hud{grid-template-columns:repeat(4,1fr)}
+/* 嵌入形态：按钮与数据格压薄，把纵向空间全部让给画布 */
+body.embed .bar{margin-bottom:4px}
+body.embed .bar button{padding:6px 9px;font-size:10px}
+body.embed .hud .cell{padding:5px 10px}
+body.embed .hud .cell .k{font-size:9px;letter-spacing:.1em}
+body.embed .hud .cell .v{font-size:13px;margin-top:3px}
+@media(max-width:359px){ body[data-mode="portrait"] .hud{grid-template-columns:1fr} }
 .cell .v.red{color:var(--red)}.cell .v.green{color:var(--green)}
 .progress{height:3px;background:var(--rule);position:relative}
 .progress i{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0}
@@ -136,14 +157,35 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
   var cv=document.getElementById('scene'),ctx=cv.getContext('2d');
   var W=1000,H=500,DPR=Math.min(window.devicePixelRatio||1,2);
 
+  /* 三模式自适应（同一 URL、同一份内容，按容器与持握方向选版式）：
+   *  wide      宽 ≥ 900（电脑、平板横）→ 原 1000×500 稿，坐标不变
+   *  portrait  窄且竖持（手机竖、平板竖）→ 390×560 竖稿，1:1 绘制，字号即屏幕像素
+   *  landscape 窄且横持（手机横）→ 844×290 横稿，一屏装下
+   * 三种模式共用同一时间线与状态机 state(t)，任何设备看到的进度完全一致。 */
+  var MODE='wide', DW=1000, DH=500;
   function fit(){
     var cssW=cv.clientWidth||W;
-    var cssH=cssW*H/W;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var portrait = cssW<900 && (window.innerHeight||0)>=(window.innerWidth||0);
+    MODE = cssW>=900 ? 'wide' : (portrait?'portrait':'landscape');
+    if(MODE==='portrait'){DW=390;DH=560;}
+    else if(MODE==='landscape'){DW=844;DH=290;}
+    else {DW=1000;DH=500;}
+    // 平板竖：画布限宽 560 居中，字号随 1.44 倍放大，整页仍一屏（撑满会高到必须滚动）
+    if(MODE==='portrait' && cssW>560){
+      cv.style.width='560px'; cv.style.marginLeft='auto'; cv.style.marginRight='auto';
+      cssW=560;
+    }else{
+      cv.style.width=''; cv.style.marginLeft=''; cv.style.marginRight='';
+    }
+    var cssH=cssW*DH/DW;
+    var dpr=Math.min(window.devicePixelRatio||1, MODE==='wide'?2:3);
     cv.width=Math.round(cssW*dpr);
     cv.height=Math.round(cssH*dpr);
     cv.style.height=cssH+'px';
-    ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
+    // 统一比例：设计单位 → CSS px，dpr 只作用于位图
+    ctx.setTransform(dpr*cssW/DW,0,0,dpr*cssW/DW,0,0);
+    document.body.classList.toggle('m-narrow', MODE!=='wide');
+    document.body.setAttribute('data-mode', MODE);
   }
   // Report true content height to parent; parent sets iframe height exactly.
   // No ResizeObserver: resizing the iframe reflows inner content -> feedback loop.
@@ -298,7 +340,7 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
     return path[path.length-1];
   }
 
-  function draw(){
+  function drawWide(){
     grid();
     var s=curState(t);
     var C1='#B5342A',C2='#0B3D24';
@@ -418,7 +460,249 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
       ctx.fillText('S2 先于 S1：主电源此时才被施加',232,72);
     }
   }
-  function chY(s){return 34;}
+  /* ===== 竖版 / 横版共用：状态映射（与原 state() 同一时间线，绝不另起一套） ===== */
+  function pState(x){
+    var st=state(x);
+    var count=st.count, matched=(count>=3);
+    var verdict;
+    if(st.fail){
+      verdict = st.detected ? (st.mech<1?'意外脱离 · 先断电':'失效安全 · 已分离') : '已通电 · 监测中';
+    }else if(x>=9.2){verdict='正品识别 · 安全通电';}
+    else if(x>=3.4){verdict='验证中 · Count '+count;}
+    else {verdict='待命';}
+    return {count:count,matched:matched,s1:st.s1,s2:st.s2,current:st.current,
+            contact:st.contact,verdict:verdict,hw:st.hw,lg:st.lg,
+            fail:st.fail,detected:st.detected,mech:st.mech};
+  }
+  var PF='ui-monospace,SFMono-Regular,Consolas,monospace';
+  var PC={paper:'#F8F6F0',ink:'#1B1A17',mute:'#6B665C',red:'#B5342A',green:'#0B3D24',blue:'#405F70',rule:'#D7D1C1'};
+  function pTxt(s,x,y,size,weight,color,align,font){
+    ctx.font=weight+' '+size+'px '+(font||PF);
+    ctx.fillStyle=color; ctx.textAlign=align||'left';
+    ctx.fillText(s,x,y); ctx.textAlign='left';
+  }
+  function pRR(x,y,w,h,r){
+    ctx.beginPath();ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  }
+  function pGrid(w,h,step){
+    ctx.fillStyle=PC.paper; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='rgba(120,112,96,.10)'; ctx.lineWidth=1;
+    for(var x=0;x<=w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(var y=0;y<=h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  }
+  function pCond(x,y,w,h,label,sub,closed,color){
+    ctx.fillStyle=closed?'rgba(11,61,36,.055)':'rgba(181,52,42,.055)';
+    pRR(x,y,w,h,7); ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=1.3; pRR(x+.6,y+.6,w-1.3,h-1.3,7); ctx.stroke();
+    pTxt(label,x+12,y+31,15,800,color);
+    pTxt(sub,x+12,y+48,10.5,600,PC.mute);
+    pTxt(closed?'CLOSED':'OPEN',x+12,y+h-14,11,700,closed?PC.green:PC.red);
+    pTxt(closed?'闭合':'断开',x+w-12,y+h-14,10.5,600,closed?PC.green:PC.red,'right');
+  }
+  function pSw(x,y,closed,color){
+    ctx.strokeStyle=color; ctx.lineWidth=2; ctx.lineCap='round';
+    ctx.beginPath(); ctx.arc(x-11,y,2.6,0,6.29); ctx.fillStyle=color; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x+11,y,2.6,0,6.29); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x-11,y);
+    if(closed) ctx.lineTo(x+11,y); else ctx.lineTo(x+8,y-12);
+    ctx.stroke();
+  }
+  function pRing(cx,cy,r,p,color,label){
+    ctx.strokeStyle='rgba(120,112,96,.20)'; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,6.29); ctx.stroke();
+    ctx.strokeStyle=color; ctx.lineCap='round';
+    ctx.beginPath(); ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+6.283*Math.max(p,.001)); ctx.stroke();
+    pTxt(label,cx,cy+5,14,800,PC.ink,'center');
+  }
+
+  /* ===== 竖版 390×560（1:1 绘制，字号=屏幕像素） ===== */
+  function drawPortrait(){
+    var S=pState(t), Wp=390, Hp=560;
+    pGrid(Wp,Hp,26);
+
+    pTxt('低压测试信号 / TEST SIGNAL',16,19,10.5,600,PC.mute);
+    pTxt('t = '+(t*10).toFixed(1)+' ms',374,19,10.5,700,PC.red,'right');
+
+    pCond(16,30,164,104,'C1','供电端 FIRST',S.s1,PC.red);
+    pCond(210,30,164,104,'C2','受电端 SECOND',S.s2,PC.green);
+    pTxt('S1',168,61,11,700,PC.red,'right');
+    pTxt('S2',362,61,11,700,PC.green,'right');
+
+    var y0=100;
+    ctx.strokeStyle=S.current?'rgba(11,61,36,.38)':'rgba(120,112,96,.28)';
+    ctx.lineWidth=4; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.moveTo(24,y0); ctx.lineTo(366,y0); ctx.stroke();
+    if(S.current){
+      for(var k=0;k<14;k++){
+        var u=((k/14)+(t*0.30))%1, px=24+u*342;
+        if(px>180&&px<210) continue;
+        ctx.fillStyle='rgba(11,61,36,.85)';
+        ctx.beginPath(); ctx.arc(px,y0,2.6,0,6.29); ctx.fill();
+      }
+    }
+    var cx=195;
+    ctx.fillStyle=S.current?PC.green:'#fff';
+    ctx.strokeStyle=S.current?PC.green:PC.red; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(cx,y0,7,0,6.29); ctx.fill(); ctx.stroke();
+    pTxt('301',cx,120,10.5,700,S.current?PC.green:PC.mute,'center');
+
+    pSw(74,y0,S.s1,PC.red);
+    pSw(316,y0,S.s2,PC.green);
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1; ctx.lineCap='butt';
+    ctx.beginPath(); ctx.moveTo(16,150); ctx.lineTo(374,150); ctx.stroke();
+
+    pRing(84,196,32,S.hw,PC.blue,'10');
+    pRing(186,196,32,S.lg,PC.red,'20');
+    pTxt('硬件计时',84,248,10.5,600,PC.mute,'center');
+    pTxt('逻辑计时',186,248,10.5,600,PC.mute,'center');
+    pTxt('指纹 COUNT',300,158,10.5,600,PC.mute,'center');
+    pTxt(String(S.count),300,212,44,800,S.count>=3?PC.green:PC.ink,'center','"PingFang SC","Microsoft YaHei",sans-serif');
+    pTxt(S.count>=3?'匹配':'校验中',300,236,10.5,600,S.count>=3?PC.green:PC.mute,'center');
+
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1; ctx.lineCap='butt';
+    ctx.beginPath(); ctx.moveTo(16,266); ctx.lineTo(374,266); ctx.stroke();
+
+    var ox=16,oy=276,ow=358,oh=104;
+    ctx.strokeStyle='rgba(120,112,96,.55)'; ctx.lineWidth=1;
+    ctx.strokeRect(ox+.5,oy+.5,ow-1,oh-1);
+    pTxt('SIGNAL SCOPE / 信号波形',ox+8,oy+16,10.5,600,PC.mute);
+    ctx.strokeStyle='rgba(120,112,96,.18)';
+    ctx.beginPath(); ctx.moveTo(ox+8,oy+oh/2+6); ctx.lineTo(ox+ow-8,oy+oh/2+6); ctx.stroke();
+    ctx.strokeStyle=PC.red; ctx.lineWidth=1.8; ctx.beginPath();
+    for(var q=0;q<=ow-16;q+=2){
+      var ph=(t*1.1+q*0.030)%1;
+      var amp=S.current?1:0.18;
+      var v=(Math.sin(ph*6.283)*0.62+Math.sin(ph*12.566)*0.18)*amp;
+      var yy=oy+oh/2+6-v*(oh-52);
+      if(q===0)ctx.moveTo(ox+8+q,yy); else ctx.lineTo(ox+8+q,yy);
+    }
+    ctx.stroke();
+
+    pTxt('裁决 / VERDICT',16,404,10.5,600,PC.mute);
+    var ok=t>=9.2;
+    pTxt(S.verdict,16,432,18,800,ok?PC.green:(S.matched?PC.ink:PC.mute));
+    pTxt(S.count+'/3',374,432,12,700,S.count>=3?PC.green:PC.mute,'right');
+
+    var y3=456;
+    pTxt('S1 主电源  '+(S.s1?'CLOSED':'OPEN'),16,y3,10.5,600,S.s1?PC.green:PC.red);
+    pTxt('S2 输出  '+(S.s2?'CLOSED':'OPEN'),140,y3,10.5,600,S.s2?PC.green:PC.red);
+    pTxt(S.current?'电流 12.4 mA':'电流 0 mA',266,y3,10.5,600,S.current?PC.green:PC.mute);
+
+    var bx=16,bw=358,by=514;
+    ctx.strokeStyle='rgba(120,112,96,.22)'; ctx.lineWidth=3; ctx.lineCap='butt';
+    ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+bw,by); ctx.stroke();
+    ctx.strokeStyle=PC.red; ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+bw*(t/DUR),by); ctx.stroke();
+    var marks=[[0,'待命'],[3.4,'验证'],[7.6,'匹配'],[9.2,'通电']];
+    for(var m=0;m<marks.length;m++){
+      var mx=bx+bw*(marks[m][0]/DUR);
+      ctx.fillStyle='rgba(120,112,96,.55)';
+      ctx.beginPath(); ctx.arc(mx,by,2.4,0,6.29); ctx.fill();
+      pTxt(marks[m][1],mx,by+18,10,600,t>=marks[m][0]?PC.ink:PC.mute,'center');
+    }
+  }
+
+  /* ===== 横版 844×290（一屏装下，左右分区）
+   * 纵轴预算：15 顶栏 / 24–94 导体 / 104 回路带 / 132–194 示波器 / 206–228 裁决 / 250 状态 / 268 时间轴
+   * 导体框只放 3 行（编号、名称、通断），回路单独成带，避免横线穿过文字。 */
+  function pCondShort(x,y,w,h,label,sub,closed,color){
+    ctx.fillStyle=closed?'rgba(11,61,36,.055)':'rgba(181,52,42,.055)';
+    pRR(x,y,w,h,7); ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=1.3; pRR(x+.6,y+.6,w-1.3,h-1.3,7); ctx.stroke();
+    pTxt(label,x+12,y+27,15,800,color);
+    pTxt(sub,x+12,y+45,10.5,600,PC.mute);
+    pTxt(closed?'闭合':'断开',x+w-12,y+45,10.5,600,closed?PC.green:PC.red,'right');
+    pTxt(closed?'CLOSED':'OPEN',x+w-12,y+27,10,700,closed?PC.green:PC.red,'right');
+  }
+  function drawLandscape(){
+    var S=pState(t), Wl=844, Hl=290;
+    pGrid(Wl,Hl,26);
+
+    pTxt('低压测试信号 / TEST SIGNAL',16,14,10,600,PC.mute);
+    pTxt('t = '+(t*10).toFixed(1)+' ms',828,14,10,700,PC.red,'right');
+
+    // 导体：左右并排，中间留 40px 接触界面
+    pCondShort(16,24,280,70,'C1','供电端 FIRST',S.s1,PC.red);
+    pCondShort(336,24,280,70,'C2','受电端 SECOND',S.s2,PC.green);
+
+    // 回路带：导体框下方独走一条，不与任何文字相交
+    var y0=108;
+    ctx.strokeStyle=S.current?'rgba(11,61,36,.45)':'rgba(120,112,96,.30)';
+    ctx.lineWidth=3; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.moveTo(30,y0); ctx.lineTo(602,y0); ctx.stroke();
+    if(S.current){
+      for(var k=0;k<20;k++){
+        var u=((k/20)+(t*0.30))%1, px=30+u*572;
+        if(px>304&&px<328) continue;
+        ctx.fillStyle='rgba(11,61,36,.85)';
+        ctx.beginPath(); ctx.arc(px,y0,2.4,0,6.29); ctx.fill();
+      }
+    }
+    pSw(120,y0,S.s1,PC.red);
+    pSw(510,y0,S.s2,PC.green);
+    pTxt('S1',120,y0+20,10,700,PC.red,'center');
+    pTxt('S2',510,y0+20,10,700,PC.green,'center');
+
+    ctx.fillStyle=S.current?PC.green:'#fff';
+    ctx.strokeStyle=S.current?PC.green:PC.red; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(316,y0,6,0,6.29); ctx.fill(); ctx.stroke();
+    pTxt('301',332,y0+20,10.5,700,S.current?PC.green:PC.mute);
+
+    // 示波器
+    var ox=16,oy=136,ow=600,oh=62;
+    ctx.strokeStyle='rgba(120,112,96,.55)'; ctx.lineWidth=1;
+    ctx.strokeRect(ox+.5,oy+.5,ow-1,oh-1);
+    pTxt('SIGNAL SCOPE / 信号波形',ox+8,oy+13,9.5,600,PC.mute);
+    var baseY=oy+oh*0.66, ampY=oh*0.28;
+    ctx.strokeStyle='rgba(120,112,96,.18)';
+    ctx.beginPath(); ctx.moveTo(ox+8,baseY); ctx.lineTo(ox+ow-8,baseY); ctx.stroke();
+    ctx.strokeStyle=PC.red; ctx.lineWidth=1.6; ctx.beginPath();
+    for(var q=0;q<=ow-16;q+=2){
+      var ph=(t*1.1+q*0.024)%1;
+      var amp=S.current?1:0.18;
+      var v=(Math.sin(ph*6.283)*0.62+Math.sin(ph*12.566)*0.18)*amp;
+      var yy=baseY-v*ampY;
+      if(q===0)ctx.moveTo(ox+8+q,yy); else ctx.lineTo(ox+8+q,yy);
+    }
+    ctx.stroke();
+
+    // 裁决 + 状态
+    pTxt('裁决 / VERDICT',16,210,9.5,600,PC.mute);
+    var ok=t>=9.2;
+    pTxt(S.verdict,16,234,17,800,ok?PC.green:(S.matched?PC.ink:PC.mute));
+    pTxt('S1 '+(S.s1?'CLOSED':'OPEN'),16,256,10,600,S.s1?PC.green:PC.red);
+    pTxt('S2 '+(S.s2?'CLOSED':'OPEN'),140,256,10,600,S.s2?PC.green:PC.red);
+    pTxt(S.current?'电流 12.4 mA':'电流 0 mA',264,256,10,600,S.current?PC.green:PC.mute);
+
+    // 时间轴
+    var bx=16,bw=600,by=272;
+    ctx.strokeStyle='rgba(120,112,96,.22)'; ctx.lineWidth=3; ctx.lineCap='butt';
+    ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+bw,by); ctx.stroke();
+    ctx.strokeStyle=PC.red; ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+bw*(t/DUR),by); ctx.stroke();
+    var marks=[[0,'待命'],[3.4,'验证'],[7.6,'匹配'],[9.2,'通电']];
+    for(var m=0;m<marks.length;m++){
+      var mx=bx+bw*(marks[m][0]/DUR);
+      ctx.fillStyle='rgba(120,112,96,.55)';
+      ctx.beginPath(); ctx.arc(mx,by,2.4,0,6.29); ctx.fill();
+      pTxt(marks[m][1],mx,by+15,9,600,t>=marks[m][0]?PC.ink:PC.mute,'center');
+    }
+
+    // 右区：双计时环 / COUNT
+    ctx.strokeStyle='rgba(120,112,96,.18)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(636,24); ctx.lineTo(636,262); ctx.stroke();
+
+    pRing(688,72,30,S.hw,PC.blue,'10');
+    pRing(788,72,30,S.lg,PC.red,'20');
+    pTxt('硬件计时',688,118,10,600,PC.mute,'center');
+    pTxt('逻辑计时',788,118,10,600,PC.mute,'center');
+
+    pTxt('指纹 COUNT',636,148,9.5,600,PC.mute);
+    pTxt(String(S.count),700,204,46,800,S.count>=3?PC.green:PC.ink,'center','"PingFang SC","Microsoft YaHei",sans-serif');
+    pTxt(S.count>=3?'匹配':'校验中',636,248,10,600,S.count>=3?PC.green:PC.mute);
+    pTxt(S.count+'/3',828,248,11,700,S.count>=3?PC.green:PC.mute,'right');
+  }
 
   function updateHud(){
     var s=curState(t),p=curPhase(t);
@@ -445,7 +729,10 @@ canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/500}
     if(!last)last=ts;
     var dt=Math.min(0.05,(ts-last)/1000);last=ts;
     if(playing){t+=dt*speed;if(t>DUR)t=0;}
-    draw();updateHud();requestAnimationFrame(loop);
+    if(MODE==='portrait')drawPortrait();
+    else if(MODE==='landscape')drawLandscape();
+    else drawWide();
+    updateHud();requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
