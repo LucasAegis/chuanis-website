@@ -165,7 +165,16 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   var MODE='wide', DW=1000, DH=500;
   function fit(){
     var cssW=cv.clientWidth||W;
-    var portrait = cssW<900 && (window.innerHeight||0)>=(window.innerWidth||0);
+    /* 判定用「真正承载页面的那个视口」的方向：
+     * 首页把 demo 嵌在 iframe 里，iframe 的高由内容决定、宽只有 349，
+     * 拿它自己的 innerHeight 或 orientation 比，竖屏手机必然被误判成横屏。
+     * 同源时读父页；跨域读不到就退回自己（此时至少不会来回翻转）。 */
+    var dirWin = window;
+    try{
+      if(window.parent && window.parent!==window && window.parent.innerWidth) dirWin = window.parent;
+    }catch(e){}
+    var dirPortrait = dirWin.innerHeight >= dirWin.innerWidth;
+    var portrait = cssW<900 && dirPortrait;
     MODE = cssW>=900 ? 'wide' : (portrait?'portrait':'landscape');
     if(MODE==='portrait'){DW=390;DH=560;}
     else if(MODE==='landscape'){DW=844;DH=290;}
