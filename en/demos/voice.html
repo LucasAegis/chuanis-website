@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F1E8">
+<title>Offline continuous speech · Dual-track seamless replacement · Patent demo</title>
+<style>
+:root{
+  --paper:#F4F1E8;--panel:#F8F6F0;--ink:#1B1A17;--mute:#6B665C;
+  --red:#B5342A;--green:#0B3D24;--blue:#405F70;--rule:#D7D1C1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 24px 56px}
+.topline{display:flex;align-items:center;gap:10px;color:var(--red);font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.16em}
+.topline i{display:block;width:34px;height:1px;background:var(--red)}
+h1{font-size:clamp(24px,4vw,38px);margin:12px 0 6px;letter-spacing:-.02em;font-weight:800}
+.lead{margin:0 0 20px;color:var(--mute);font-size:13px;line-height:1.8;max-width:900px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button{
+  font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;
+  color:var(--ink);background:transparent;border:1px solid var(--rule);
+  padding:9px 13px;cursor:pointer;transition:.2s;
+}
+button:hover{border-color:var(--red);color:var(--red)}
+button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sep{width:1px;height:22px;background:var(--rule);margin:0 4px}
+.stage{position:relative;border:1px solid var(--rule);background:var(--panel);overflow:hidden}
+canvas#scene{display:block;width:100%;height:auto;aspect-ratio:1000/720}
+body.embed .wrap{padding:14px 16px 18px}
+body.embed .topline,body.embed h1,body.embed .lead,body.embed .legend,body.embed .logic,body.embed .note{display:none}
+body.embed canvas#scene{height:auto}
+.badge{position:absolute;left:16px;top:14px;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
+.badge b{color:var(--red)}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0}
+.cell{background:var(--panel);padding:12px 14px}
+.cell .k{font:600 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
+.cell .v{font-size:15px;font-weight:700;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .v.red{color:var(--red)}.cell .v.green{color:var(--green)}.cell .v.blue{color:var(--blue)}
+.progress{height:3px;background:var(--rule);position:relative}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;font-size:12px;line-height:1.8;color:var(--mute)}
+.legend h3{font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--ink);margin:0 0 8px}
+.legend b{color:var(--ink)}
+.logic{margin-top:22px;padding:16px 18px;border:1px solid var(--rule);background:var(--panel)}
+.logic>h3{font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--red);margin:0 0 14px}
+.logic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:12px;line-height:1.85;color:var(--mute)}
+.logic-grid h4{font:700 12px/1.4 sans-serif;color:var(--ink);margin:0 0 8px}
+.logic-grid b{color:var(--ink)}
+.note{margin-top:18px;padding:12px 14px;border-left:3px solid var(--red);background:rgba(181,52,42,.045);font-size:12px;line-height:1.8;color:var(--mute)}
+@media(max-width:760px){
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .legend{grid-template-columns:1fr}
+  .logic-grid{grid-template-columns:1fr}
+  .badge{display:none}
+  canvas#scene{height:auto}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CHUANIS">
+<meta property="og:title" content="Offline continuous speech · Dual-track seamless replacement · Patent demo">
+<meta property="og:description" content="Offline continuous speech · Dual-track seamless replacement · Patent demo">
+<meta property="og:url" content="https://chuanis.com/demos/voice.html">
+<meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Offline continuous speech · Dual-track seamless replacement · Patent demo">
+<meta name="twitter:description" content="Offline continuous speech · Dual-track seamless replacement · Patent demo">
+<meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="canonical" href="https://chuanis.com/en/demos/voice.html">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/voice.html">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/voice.html">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/voice.html">
+</head>
+<body>
+<div class="wrap">
+  <div class="topline"><i></i><span>PATENT MOTION STUDY · VOICE / Offline continuous speech transcription</span></div>
+  <h1>Offline continuous speech · Dual-track seamless replacement</h1>
+  <p class="lead">Fully offline. Speech is sliced and sent to two tracks: a fast track uses a small model to put a draft on screen, while a slow track refines it in the background with a large model; the final text is anchored to the draft by timestamp and only the differing characters are replaced.</p>
+
+  <div class="bar">
+    <button id="play" class="on">⏸ Pause</button>
+    <button id="replay">↺ Replay</button>
+    <button id="speed">Speed ×1</button>
+    <span class="sep"></span>
+    <button data-t="0.8">0 / Sampling</button>
+    <button data-t="2.4">1 / Slice</button>
+    <button data-t="4.2">2 / Dual track</button>
+    <button data-t="6.2">3 / Draft on screen</button>
+    <button data-t="8.6">4 / Background refinement</button>
+    <button data-t="10.5">5 / Seamless replacement</button>
+    <button data-t="12.1">6 DONE</button>
+  </div>
+
+  <div class="stage">
+    <div class="badge">SCENE <b id="sceneId">00 / Audio capture</b></div>
+    <canvas id="scene" width="1000" height="720"></canvas>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+
+  <div class="hud">
+    <div class="cell"><div class="k">Simulated time</div><div class="v" id="hTime">0.0 s</div></div>
+    <div class="cell"><div class="k">Network status</div><div class="v red" id="hNet">OFFLINE / Physical isolation</div></div>
+    <div class="cell"><div class="k">Current path</div><div class="v" id="hTrack">Waiting for input</div></div>
+    <div class="cell"><div class="k">Display</div><div class="v" id="hScreen">Empty</div></div>
+  </div>
+
+  <div class="legend">
+    <div>
+      <h3>On-screen elements</h3>
+      Top = audio stream sliced (500–800 ms pause cut, forced hard cut at 8–10 s)<br>
+      Middle two tracks:<b>Fast track CPU</b> draft out,<b>Slow track NPU</b> final text out<br>
+      Display area = what the user sees: the draft word streams in → the wrong word is swapped in place, everything else untouched<br>
+      Bottom = compute dashboard (queue backlog to zero) and the always-offline marker
+    </div>
+    <div>
+      <h3>What is happening</h3>
+      You say: "Set the brake pressure to 3 bar."<b>Fast track</b>The small model emits a draft at once: "Set the break pressure to 3 bar". "Break" is not a spelling slip — it sounds exactly like "brake", and the sound alone cannot tell the two apart, so the fast model picks the word that is far more common in everyday English.<b>Slow track</b>The larger model re-reads the whole utterance against a domain lexicon in which "brake pressure" is a listed term, and commits "brake"; duplicate syllables across adjacent slices are stitched away at the same time. When the final text lands, the timestamp and screen coordinates anchor to that one token, and only that token changes.
+    </div>
+    <div>
+      <h3>Key patent points</h3>
+      <b>Slice</b>: pause-threshold cut and timeout hard cut prevent memory blow-up<br>
+      <b>Dual track</b>: first response latency &lt; second response latency, draft fast and final text slow<br>
+      <b>Replace</b>: full overwrite or difference erasure (this page demonstrates difference erasure)<br>
+      <b>Wrap-up</b>: backlog indicator → processing progress → all done DONE
+    </div>
+  </div>
+
+  <div class="logic">
+    <h3>How the patents work</h3>
+    <div class="logic-grid">
+      <div>
+        <h4>① Why slice first</h4>
+        A 500–800 ms pause triggers a cut, avoiding broken sentences; if one utterance runs too long (8–10 s) a forced hard cut prevents memory blow-up. Segments are destroyed after use, so even hours of continuous speech use constant memory.
+      </div>
+      <div>
+        <h4>② Why two tracks</h4>
+        On-device compute and accuracy conflict: small models are fast but make mistakes, large models are accurate but slow. So don't make them wait for each other —<b>Fast track (CPU)</b>It streams the draft to the screen first,<b>Slow track (NPU)</b>It refines the text in the background. The two tracks run asynchronously in parallel, each on the hardware best suited to it.
+      </div>
+      <div>
+        <h4>③ What "seamless replacement" means</h4>
+        Once the final text is ready, the rest of the line on screen is left alone: the timestamp locates the draft position and only the differing character is erased and replaced (difference erasure), though full-block overwrite is also possible. A compute dashboard turns background waiting into visible progress, so there is no blind waiting and no accidental misoperation.
+      </div>
+    </div>
+  </div>
+
+  <div class="note">Illustrative animation: text, durations and slicing thresholds are taken from the specification of patent CN 122201305 A (preferred 500–800 ms pause cut and 8–10 s hard cut, fast track CPU / slow track NPU); parameters are examples.</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+  var cv=document.getElementById('scene'),ctx=cv.getContext('2d');
+  var W=1000,H=720,DPR=Math.min(window.devicePixelRatio||1,2);
+
+  // ===== 时间轴（秒）=====
+  var AUDIO_END=1.6, SLICE_END=3.2, DUAL_END=5.0, DRAFT_END=7.0,
+      DEEP_END=9.5, REPLACE_END=11.5, DONE_END=12.5;
+  var DUR=12.5;
+  var t=0,playing=true,speed=1,last=0;
+
+  var qs=new URLSearchParams(location.search);
+  if(qs.has('t')){t=Math.max(0,Math.min(DUR-0.01,parseFloat(qs.get('t'))||0));playing=false;}
+  if(qs.has('pause'))playing=false;
+  if(qs.has('speed'))speed=parseFloat(qs.get('speed'))||1;
+
+  function fit(){
+    var cssW=cv.clientWidth||W;
+    var cssH=cssW*H/W;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(cssW*dpr);
+    cv.height=Math.round(cssH*dpr);
+    cv.style.width='100%';cv.style.height=cssH+'px';
+    ctx.setTransform(dpr*cssW/W,0,0,dpr*cssH/H,0,0);
+  }
+  /* 只上报 body 自身的内容高度。
+   * 坑：iframe 里 documentElement.scrollHeight 等于"当前视口高度"，一旦用
+   * max(body, documentElement) 上报，父页会把 iframe 撑到视口那么高；撑高后内层
+   * 视口再变大、再上报更大值，形成每次 +2px 的自激循环（实测被撑到 4800px，
+   * 页面上出现几整屏空白）。这里只取 body 盒子高度，并做数值去抖。 */
+  var __lastH = -1;
+  function reportHeight(){
+    var h = Math.floor(document.body ? document.body.getBoundingClientRect().height : 0);
+    if (h > 0 && Math.abs(h - __lastH) < 1) return;
+    __lastH = h;
+    try{window.parent.postMessage({type:'chuanis-frame-height',h:h,id:'voice'},'*');}catch(e){}
+  }
+  // Report true content height so the parent can size the iframe precisely.
+  fit();reportHeight();
+  window.addEventListener('resize',function(){fit();reportHeight();});
+
+  function box(x,y,w,h,title,active,accent){
+    ctx.fillStyle=active?'rgba(181,52,42,.045)':'rgba(27,26,23,.018)';
+    ctx.fillRect(x,y,w,h);
+    var c=accent||'#B5342A';
+    ctx.strokeStyle=active?c.replace(')',',.5)').replace('rgb(','rgba('):'#D7D1C1';
+    if(c.charAt(0)==='#'){ctx.strokeStyle=active?'rgba(181,52,42,.5)':'#D7D1C1';}
+    ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+    ctx.fillStyle=active?'#B5342A':'#6B665C';
+    ctx.font='600 10px ui-monospace,Consolas,monospace';
+    ctx.fillText(title,x+10,y+17);
+  }
+  function ring(cx,cy,r,p,label,color,sub){
+    ctx.lineWidth=6;ctx.strokeStyle='#E2DDD0';
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+    if(p>0){ctx.strokeStyle=color;ctx.lineCap='round';
+      ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*p);ctx.stroke();ctx.lineCap='butt';}
+    ctx.fillStyle='#1B1A17';ctx.textAlign='center';
+    ctx.font='700 15px ui-monospace,Consolas,monospace';ctx.fillText(label,cx,cy+2);
+    ctx.fillStyle='#6B665C';ctx.font='9px ui-monospace,Consolas,monospace';ctx.fillText(sub,cx,cy+r+15);
+    ctx.textAlign='left';
+  }
+  function bar(x,y,w,h,p,color){
+    ctx.fillStyle='#D7D1C1';ctx.fillRect(x,y,w,h);
+    ctx.fillStyle=color;ctx.fillRect(x,y,w*Math.max(0,Math.min(1,p)),h);
+  }
+  function stageOf(s){
+    if(s<AUDIO_END)return '00 / Audio capture';
+    if(s<SLICE_END)return '01 / Dynamic slicing';
+    if(s<DUAL_END)return '02 / Dual-track dispatch';
+    if(s<DRAFT_END)return '03 / Draft streaming';
+    if(s<DEEP_END)return '04 / Background refinement';
+    if(s<REPLACE_END)return '05 / Seamless replacement';
+    return '06 / DONE';
+  }
+
+  function draw(s){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(27,26,23,.045)';ctx.lineWidth=1;
+    for(var g=40;g<W;g+=40){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,H);ctx.stroke();}
+    for(var g2=40;g2<H;g2+=40){ctx.beginPath();ctx.moveTo(0,g2);ctx.lineTo(W,g2);ctx.stroke();}
+
+    // ===== 区域1：音频流与切片 y=44-150 =====
+    var aAct=s<AUDIO_END||(s>=AUDIO_END&&s<SLICE_END);
+    box(24,44,952,110,'① AUDIO STREAM / capture + slicing',aAct);
+    var cuts=[300,560,820];
+    var waveActive=s<AUDIO_END;
+    ctx.strokeStyle=waveActive?'rgba(181,52,42,.8)':'rgba(27,26,23,.18)';
+    ctx.lineWidth=1.6;
+    ctx.beginPath();
+    for(var x=44;x<968;x+=4){
+      var amp=waveActive?(10+16*Math.abs(Math.sin(x*0.06)+Math.sin(x*0.017)*0.7)):6;
+      var y=98-Math.sin(x*0.11)*amp*0.5;
+      if(x===44)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    // 切点
+    var cutLabels=['pause cut','pause cut','hard cut 8-10s'];
+    for(var i=0;i<cuts.length;i++){
+      var shown=s>=SLICE_END||(s>=AUDIO_END&&s<SLICE_END&&(i+1)*1.0<=s-AUDIO_END+0.6);
+      ctx.strokeStyle=shown?'rgba(181,52,42,.55)':'rgba(181,52,42,.18)';
+      ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cuts[i],66);ctx.lineTo(cuts[i],132);ctx.stroke();ctx.setLineDash([]);
+      if(shown){ctx.fillStyle='#B5342A';ctx.font='600 10px ui-monospace,Consolas,monospace';
+        ctx.fillText(cutLabels[i],cuts[i]-24,60);}
+    }
+    ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
+    ctx.fillText('pause 500-800ms -> cut',44,142);
+    ctx.fillText('speech > 8-10s -> forced hard cut',330,142);
+    ctx.fillText('slices freed after use',700,142);
+
+    // ===== 区域2：异步双轨 y=160-330 =====
+    var fastAct=s>=DUAL_END&&s<DEEP_END;
+    box(24,160,460,170,'② FAST TRACK / CPU · small model · streaming draft',fastAct);
+    var fp=s<DUAL_END?0:(s<DRAFT_END?(s-DUAL_END)/(DRAFT_END-DUAL_END):1);
+    ring(96,246,38,fp,'CPU','#0B3D24','low latency');
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';
+    ctx.fillText('small-model streaming decode',150,222);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('draft first, instant display',150,246);
+    if(s>=DUAL_END){
+      ctx.fillStyle='#B5342A';ctx.font='700 12px sans-serif';
+      ctx.fillText('Draft: Set the break pressure to 3 bar',150,278);
+      ctx.fillStyle='#6B665C';ctx.font='10px ui-monospace,Consolas,monospace';
+      ctx.fillText('same sound - wrong word',150,300);
+    }else{
+      ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('waiting for slices...',150,278);
+    }
+
+    var deepAct=s>=DEEP_END&&s<REPLACE_END;
+    box(504,160,472,170,'③ DEEP TRACK / NPU · deep model · refinement',deepAct);
+    var dp=s<DUAL_END?0:(s<DEEP_END?(s-DUAL_END)/(DEEP_END-DUAL_END):(s<REPLACE_END?(s-DEEP_END)/(REPLACE_END-DEEP_END):1));
+    ring(576,246,38,dp,'NPU','#405F70','high latency');
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';
+    ctx.fillText('deep semantic refinement',630,222);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('lexicon mapping + boundary dedup',630,246);
+    if(s>=DEEP_END){
+      ctx.fillStyle='#0B3D24';ctx.font='700 12px sans-serif';
+      ctx.fillText('Final: Set the brake pressure to 3 bar',630,278);
+      ctx.fillStyle='#405F70';ctx.font='10px ui-monospace,Consolas,monospace';
+      ctx.fillText('lexicon hit: break -> brake',630,300);
+    }else if(s>=DUAL_END){
+      ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('background inference...',630,278);
+    }else{
+      ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';ctx.fillText('waiting for slices...',630,278);
+    }
+
+    // ===== 区域3：显示区域 y=342-560 =====
+    // 显示区起画点对齐 stageOf 的 DUAL_END（与"草稿上屏"阶段起点一致）
+    var dispAct=s>=DUAL_END;
+    box(24,342,952,218,'④ DISPLAY / draft streaming -> in-place correction',dispAct);
+    // 屏幕
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(60,378,880,126);
+    ctx.strokeStyle='#D7D1C1';ctx.lineWidth=1;ctx.strokeRect(60.5,378.5,879,125);
+    // 状态徽章
+    if(s>=DUAL_END){
+      var badge=s<DEEP_END?'DRAFTING':(s<REPLACE_END?'REFINING':'DONE');
+      var bcol=s<DEEP_END?'#B5342A':(s<REPLACE_END?'#405F70':'#0B3D24');
+      ctx.fillStyle=bcol;ctx.font='700 10px ui-monospace,Consolas,monospace';
+      ctx.fillText(badge,900,400);
+    }
+    var draft=['Set','the','break','pressure','to','3','bar'];
+    var fin=['Set','the','brake','pressure','to','3','bar'];
+    var DIFF=2,x0=90,gap=16,y=452;
+    ctx.font='700 22px sans-serif';
+    var xs=[],acc=x0;
+    for(var q=0;q<draft.length;q++){
+      xs.push(acc);
+      acc+=Math.max(ctx.measureText(draft[q]).width,ctx.measureText(fin[q]).width)+gap;
+    }
+    if(s>=DUAL_END){
+      var shown=0;
+      if(s<DUAL_END+1.6) shown=Math.min(draft.length,Math.floor((s-DUAL_END)/1.6*draft.length)+1);
+      else shown=draft.length;
+      var rp=s<DEEP_END?0:(s<REPLACE_END?(s-DEEP_END)/(REPLACE_END-DEEP_END):1);
+      ctx.font='700 22px sans-serif';
+      for(var k=0;k<shown;k++){
+        var cx=xs[k];
+        if(k===DIFF){
+          var r=Math.round(181+(11-181)*rp),gg=Math.round(52+(61-52)*rp),b=Math.round(42+(36-42)*rp);
+          var tw=Math.max(ctx.measureText(draft[k]).width,ctx.measureText(fin[k]).width);
+          ctx.fillStyle='rgba('+r+','+gg+','+b+',.14)';ctx.fillRect(cx-7,y-32,tw+14,46);
+          ctx.fillStyle='rgb('+r+','+gg+','+b+')';
+          ctx.fillText(rp>=0.5?fin[k]:draft[k],cx,y);
+        }else{
+          ctx.fillStyle='#1B1A17';ctx.fillText(draft[k],cx,y);
+        }
+      }
+      // 锚点标注
+      if(s>=DEEP_END){
+        var ax=xs[DIFF]+12;   // 英文逐词按实测宽度排布，不再有固定 step；
+                             // 留着 step 会让 s>=9.5 时整帧抛异常，底部仪表盘直接消失
+        ctx.strokeStyle='rgba(181,52,42,.6)';ctx.setLineDash([3,3]);
+        ctx.beginPath();ctx.moveTo(ax,y-36);ctx.lineTo(ax,y-64);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle='#B5342A';ctx.font='600 10px ui-monospace,Consolas,monospace';
+        ctx.fillText('timestamp + screen-coordinate anchor',ax-58,y-70);
+      }
+    }else{
+      ctx.fillStyle='#6B665C';ctx.font='13px sans-serif';ctx.fillText('waiting for draft...',x0,y);
+    }
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('in-place: replace only the wrong word, keep everything else',60,522);
+    ctx.fillStyle='#405F70';ctx.font='10px ui-monospace,Consolas,monospace';
+    ctx.fillText('DONE after replacement, no perceived wait',60,544);
+
+    // ===== 区域4：算力仪表盘 + 断网 y=572-700 =====
+    box(24,572,460,128,'⑤ COMPUTE / dashboard',s>=DUAL_END&&s<DONE_END);
+    var q=s<DUAL_END?0:(s<DEEP_END?3:(s<REPLACE_END?2:1));
+    ctx.fillStyle='#1B1A17';ctx.font='600 12px sans-serif';
+    ctx.fillText('pending slices: '+q,44,616);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    if(s<DONE_END){ctx.fillText('background refining -> show progress',44,642);}
+    else{ctx.fillStyle='#0B3D24';ctx.fillText('all done, backlog cleared',44,642);}
+    var cp=s<DUAL_END?0:(s<DONE_END?(s-DUAL_END)/(DONE_END-DUAL_END):1);
+    bar(44,662,420,10,cp,'#0B3D24');
+    ctx.fillStyle='#6B665C';ctx.font='9px ui-monospace,Consolas,monospace';
+    ctx.fillText('backlog -> progress -> DONE',44,690);
+
+    box(504,572,472,128,'⑥ NETWORK / fully offline · air-gapped',true);
+    // 打叉的网络图标
+    ctx.strokeStyle='#B5342A';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(548,626,16,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(537,615);ctx.lineTo(559,637);ctx.moveTo(559,615);ctx.lineTo(537,637);ctx.stroke();
+    ctx.fillStyle='#B5342A';ctx.font='700 12px ui-monospace,Consolas,monospace';
+    ctx.fillText('NETWORK PORT: CLOSED',580,620);
+    ctx.fillStyle='#6B665C';ctx.font='11px sans-serif';
+    ctx.fillText('no WiFi · no Bluetooth · no cloud upload',580,644);
+    ctx.fillText('audio and text never leave the device',580,666);
+    if(s>=DONE_END){
+      ctx.fillStyle='#0B3D24';ctx.font='700 26px ui-monospace,Consolas,monospace';
+      ctx.fillText('DONE',900,660);
+    }
+  }
+
+  var elPlay=document.getElementById('play'),elReplay=document.getElementById('replay'),
+      elSpeed=document.getElementById('speed'),elProg=document.getElementById('prog'),
+      elScene=document.getElementById('sceneId'),elTime=document.getElementById('hTime'),
+      elNet=document.getElementById('hNet'),elTrack=document.getElementById('hTrack'),
+      elScreen=document.getElementById('hScreen');
+  elPlay.onclick=function(){playing=!playing;elPlay.textContent=playing?'⏸ Pause':'▶ Play';elPlay.className=playing?'on':'';};
+  elReplay.onclick=function(){t=0;playing=true;elPlay.textContent='⏸ Pause';elPlay.className='on';};
+  var speeds=[1,0.5,2],si=0;
+  elSpeed.onclick=function(){si=(si+1)%3;speed=speeds[si];elSpeed.textContent='Speed x'+speed;};
+  document.querySelectorAll('button[data-t]').forEach(function(b){
+    b.onclick=function(){t=Math.max(0,Math.min(DUR-0.01,parseFloat(b.dataset.t)));playing=false;elPlay.textContent='▶ Play';elPlay.className='';};
+  });
+
+  function frame(now){
+    if(!last)last=now;
+    var dt=Math.min(0.05,(now-last)/1000);last=now;
+    if(playing){t+=dt*speed;if(t>=DUR){t=DUR;playing=false;elPlay.textContent='▶ Play';elPlay.className='';}}
+    draw(t);
+    elScene.textContent=stageOf(t);elProg.style.width=(t/DUR*100)+'%';
+    elTime.textContent=t.toFixed(1)+' s';
+    elTrack.textContent=t<DUAL_END?'awaiting input':(t<DRAFT_END?'fast · draft':(t<DEEP_END?'dual track':(t<REPLACE_END?'deep · final':'done')));
+    elTrack.className='v'+(t>=DUAL_END?(t<DEEP_END?' red':(t<REPLACE_END?' blue':' green')):'');
+    elScreen.textContent=t<DUAL_END?'empty':(t<DEEP_END?'draft: ...break...':(t<REPLACE_END?'replacing...':'final: ...brake...'));
+    elScreen.className='v'+(t>=REPLACE_END?' green':(t>=DUAL_END?' red':''));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="../../assets/i18n-dict.js"></script>
+<script src="../../assets/i18n-runtime.js" defer></script>
+</body>
+</html>
