@@ -40,6 +40,9 @@
 <meta name="twitter:title" content="CHUANIS · 原创专利公开档案｜专利说明书、摘要与全文">
 <meta name="twitter:description" content="CHUANIS 公开原创专利说明书全文：一种基于多智能体协同的自动化软件开发方法及设备（申请号 2026111307340）、一种安全序列化电连接系统及方法（CN 122225590 A）、一种离线连续语音转写与动态替换方法及电子设备（CN 122201305 A）。">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/">
 </head>
 <body>
 
@@ -137,7 +140,8 @@
       </div>
       <div class="stage-frame">
         <iframe class="arch-frame" src="demos/serialization.html?embed=1" title="安全序列化核心架构动态示意" loading="lazy" scrolling="no"></iframe>
-      </div>
+      
+        <a class="arch-zoom" href="demos/serialization.html">看原尺寸 ↗</a></div>
     </div>
 
     <div class="arch-block">
@@ -150,7 +154,8 @@
       </div>
       <div class="stage-frame">
         <iframe class="arch-frame arch-frame-tall" src="demos/implicit-comm.html?embed=1" title="隐式信息传递核心架构动态示意" loading="lazy" scrolling="no"></iframe>
-      </div>
+      
+        <a class="arch-zoom" href="demos/implicit-comm.html">看原尺寸 ↗</a></div>
     </div>
 
     <a class="list-row" href="blueprints/physical-layer-auth.html">
@@ -186,7 +191,8 @@
       </div>
       <div class="stage-frame">
         <iframe class="arch-frame arch-frame-voice" src="demos/voice.html?embed=1" title="离线语音双轨无感替换核心架构动态示意" loading="lazy" scrolling="no"></iframe>
-      </div>
+      
+        <a class="arch-zoom" href="demos/voice.html">看原尺寸 ↗</a></div>
     </div>
 
     <a class="list-row" href="blueprints/voice-core.html">
@@ -216,39 +222,32 @@
 </footer>
 
 <script src="assets/cursor-glow.js" defer></script>
-<!-- 让嵌入的动画 iframe 自动匹配内部内容高度，避免底部 HUD 被裁切 -->
+<!-- 让嵌入的动画 iframe 精确匹配内部内容高度，避免底部 HUD 被裁切 -->
 <script>
 (function(){
-  // 按 iframe 内部真实 scrollHeight 精确撑高；lazy-load 与 canvas 首帧可能晚于 load，
-  // 故做多次重试 + 内部尺寸监听，确保底部周期带/对照卡不被裁切。
-  function fitFrames(){
-    Array.prototype.forEach.call(document.querySelectorAll('iframe.arch-frame'),function(f){
-      try{
-        var d=f.contentDocument;
-        if(!d||!d.documentElement)return;
-        var h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);
-        if(h>200){
-          var target=(h+4)+'px';
-          if(f.style.height!==target)f.style.height=target;
-        }
-      }catch(e){}
-    });
+  // iframe 内部 fit() 后主动 postMessage 上报真实内容高度；父页只接收并应用，
+  // 不再用 ResizeObserver 观察内部文档（那会形成"改高度→触发观察→再改高度"的反馈循环，
+  // 把 iframe 越撑越高），也不再轮询 scrollHeight（该值会被 iframe 视口反向撑大）。
+  var frames=Array.prototype.slice.call(document.querySelectorAll('iframe.arch-frame'));
+  function applyHeight(f,h){
+    if(!h||h<100)return;
+    // 兜底：动画宽高比不会超过 2.2:1。超过这个数说明内层在自激上报，
+    // 直接丢弃，宁可少一像素也绝不把 iframe 撑成几屏空白。
+    if(h > f.clientWidth*2.2 + 240) return;
+    var target=(h+2)+'px';
+    if(f.style.height!==target)f.style.height=target;
   }
-  Array.prototype.forEach.call(document.querySelectorAll('iframe.arch-frame'),function(f){
-    f.addEventListener('load',function(){
-      fitFrames();
-      [120,400,900].forEach(function(ms){setTimeout(fitFrames,ms);});
-      try{
-        var d=f.contentDocument;
-        if(d&&window.ResizeObserver){
-          var ro=new ResizeObserver(fitFrames);
-          if(d.documentElement)ro.observe(d.documentElement);
-        }
-      }catch(e){}
-    });
+  window.addEventListener('message',function(e){
+    var d=e&&e.data;
+    if(!d||d.type!=='chuanis-frame-height')return;
+    var src=e.source;
+    for(var i=0;i<frames.length;i++){
+      if(frames[i].contentWindow===src){applyHeight(frames[i],d.h);break;}
+    }
   });
-  window.addEventListener('load',function(){setTimeout(fitFrames,400);});
 })();
 </script>
+<script src="assets/i18n-dict.js"></script>
+<script src="assets/i18n-runtime.js" defer></script>
 </body>
 </html>
