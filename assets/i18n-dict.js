@@ -626,7 +626,7 @@ window.CHUANIS_I18N = {
  "返回首页": "Back to home",
  "看原尺寸 ↗": "View full size ↗",
  "看原尺寸": "View full size",
- "基于此专利协议已完成 Android / HarmonyOS 原生编译与应用商店上架（两端均免费提供），并在量产机型上完成压测。": "Native builds for Android and HarmonyOS are released in their app stores, both free of charge, and stress-tested on production devices.",
- "Google Play 上架的英文版本（免费），搭载本地英文词库，纯英文离线转写。需骁龙 8 Gen 3 及以上机型。": "The English edition on Google Play is free, ships with a local English lexicon and performs offline English transcription. Requires Snapdragon 8 Gen 3 or above.",
+ "基于此专利协议已完成 Android / HarmonyOS 原生编译与应用商店上架，并在量产机型上完成压测。": "Native builds for Android and HarmonyOS are released in their app stores and stress-tested on production devices.",
+ "Google Play 上架的英文版本，搭载本地英文词库，纯英文离线转写。需骁龙 8 Gen 3 及以上机型。": "The English edition on Google Play ships with a local English lexicon and performs offline English transcription. Requires Snapdragon 8 Gen 3 or above.",
  "华为应用市场（AppGallery）上架的鸿蒙应用，针对中文音节做 OOV 热词调优，离线中文转写。不设硬件门槛：纯血鸿蒙的最低机型 Mate 60 已完成实测。": "The HarmonyOS app on Huawei AppGallery is tuned for Chinese out-of-vocabulary hot words and performs offline Chinese transcription. No hardware gate: the Mate 60, the lowest device that runs HarmonyOS NEXT, has been tested."
 };
