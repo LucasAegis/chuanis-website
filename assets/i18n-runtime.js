@@ -157,6 +157,10 @@
     // them is both useless (the parent page owns navigation) and harmful:
     // on English pages it renders the Chinese label "中文" inside the frame.
     if (new URLSearchParams(location.search).has('embed')) return;
+    // 页面已带静态语言链接（.lang-sw）时不再注入按钮。
+    // 静态链接本身就是 URL 切换，且位置固定在导航右侧最左；再注入一个按钮
+    // 会出现两个语言控件、一个在左一个在右，正是“中英切换位置不一致”的原因。
+    if (document.querySelector('.lang-sw')) return;
     var host = document.querySelector('.nav-right') || document.querySelector('.nav-in') || document.body;
     button = document.createElement('button');
     button.type = 'button';

@@ -501,6 +501,11 @@ main{position:relative;overflow-x:clip}
 .dl-live{background:var(--ink);color:var(--paper)}
 .dl-live:hover{background:var(--red)}
 .dl-locked{color:var(--ink-mute);border:1px solid var(--rule);cursor:not-allowed}
+.dl-card.dl-wide{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:clamp(16px,2.4vw,32px)}
+.dl-card.dl-wide .dl-name{margin-top:0;font-size:clamp(22px,2.6vw,32px)}
+.dl-card.dl-wide .dl-note{margin-top:0;flex:1 1 240px}
+.dl-card.dl-wide .dl-btn{margin-top:0;margin-left:auto}
+@media(max-width:760px){.dl-card.dl-wide{gap:10px}.dl-card.dl-wide .dl-note{flex:1 1 100%}.dl-card.dl-wide .dl-btn{margin-left:0}}
 .dl-foot{margin:14px 0 26px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-mute)}
 .dl-foot span{color:var(--ink-soft);margin-right:8px}
 .dl-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);margin-top:26px}
