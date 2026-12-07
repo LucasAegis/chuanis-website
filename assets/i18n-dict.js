@@ -49,7 +49,6 @@ window.CHUANIS_I18N = {
  "CN 122201305 A · 离线语音": "CN 122201305 A · Offline voice",
  "CN 122225590 A · 安全电连接": "CN 122225590 A · Secure electrical connection",
  "CPU 运行微型声学模型，以毫秒级延迟向屏幕输出“临时草稿”。": "A CPU runs a compact acoustic model, pushing a provisional draft to the screen with millisecond-level latency.",
- "Google Play 上架的英文版本（$299 USD），搭载本地英文词库，纯英文离线转写。": "The English edition on Google Play ($299 USD) ships with a local English lexicon for fully offline English transcription.",
  "MIT 协议": "MIT license",
  "NPU 运行端侧大模型，在后台执行深层推理。算力解耦降低芯片发热，并生成“算力仪表盘（Compute Dashboard）”：旗舰机（如骁龙 8Gen3）实时上屏；中低端机型任务在后台排队，硬件配置决定处理速度。": "An NPU runs an on-device large model for deep background inference. Decoupling compute reduces chip heat and produces a Compute Dashboard: on flagships such as Snapdragon 8 Gen 3 it updates in real time; on mid-range and entry devices jobs queue in the background and hardware determines throughput.",
  "OFFLINE / 物理隔离": "OFFLINE / Physical isolation",
@@ -174,7 +173,6 @@ window.CHUANIS_I18N = {
  "动作 5": "Action 5",
  "区间准入": "Range admission",
  "医疗分析仪与一次性试剂盒": "Medical analyzers and disposable reagent kits",
- "华为应用市场（AppGallery）上架的鸿蒙应用，针对中文音节做 OOV 热词调优，离线中文转写。": "The HarmonyOS app on Huawei AppGallery is tuned for Chinese out-of-vocabulary hot words and performs offline Chinese transcription.",
  "原创专利": "Original patents",
  "原创专利公开档案": "Original patent archive",
  "双侧主回路开关，失电即断开": "Dual main-loop switches, open on power loss",
@@ -399,7 +397,6 @@ window.CHUANIS_I18N = {
  "在无专用通信信道、无高频载波的条件下，通过物理特征变化实现跨系统的指令传输与状态同步。": "With no dedicated communication channel and no high-frequency carrier, instructions and state synchronization cross systems through changes in physical characteristics.",
  "在检测到数据流中断时同步启动。由于其时长大于硬件超时，控制单元能在其生命周期内从容接收“终止确认事件”，从而得出确定的逻辑裁决，宣告信号周期结束。": "It starts synchronously when a data-stream interruption is detected. Because its duration exceeds the hardware timeout, the control unit has time within its lifetime to receive an end-confirmation event and issue a definite logical ruling that the signal cycle has ended.",
  "在没有专用时钟线的条件下，通过重新定义“信号周期”确立信息帧的边界。": "With no dedicated clock line, the boundaries of an information frame are established by redefining the signal cycle.",
- "基于此专利协议已完成 Android / HarmonyOS 原生编译与应用商店上架，并在量产机型上完成压测。": "Based on this patented protocol, native builds for Android and HarmonyOS have been released in app stores and stress-tested on production devices.",
  "基准锁定": "Reference locked",
  "墨盒把信号断掉，电压掉到 0。打印机发现信号脱离了刚才记下的样子，就在这一刻记下起点 T=0，两条计时同时启动：底层数到 10 毫秒，上层数到 20 毫秒。": "The cartridge cuts the signal and voltage falls to zero. The printer sees the signal depart from the stored pattern, marks T=0 at that instant and starts both timers: the hardware timer counts to 10 ms, the logic timer to 20 ms.",
  "墨盒按要求连着亮上面那组脉冲，持续 10 毫秒。打印机一边测一边核，六项参数都对、而且稳稳维持了 10 毫秒，才把这一组特征记下来当参照——先确认对方确实在按自己的规矩说话，同时锁定后面判断\"信号有没有消失\"的标准。": "The cartridge emits the specified pulse pattern for 10 ms. The printer measures and checks continuously; only when all six parameters match and hold for 10 ms does it store the pattern as a reference — confirming the counterpart is speaking the expected language and fixing the standard for judging whether the signal has disappeared.",
@@ -628,5 +625,8 @@ window.CHUANIS_I18N = {
  "返回首页 ↑": "Back to home ↑",
  "返回首页": "Back to home",
  "看原尺寸 ↗": "View full size ↗",
- "看原尺寸": "View full size"
+ "看原尺寸": "View full size",
+ "基于此专利协议已完成 Android / HarmonyOS 原生编译与应用商店上架（两端均免费提供），并在量产机型上完成压测。": "Native builds for Android and HarmonyOS are released in their app stores, both free of charge, and stress-tested on production devices.",
+ "Google Play 上架的英文版本（免费），搭载本地英文词库，纯英文离线转写。需骁龙 8 Gen 3 及以上机型。": "The English edition on Google Play is free, ships with a local English lexicon and performs offline English transcription. Requires Snapdragon 8 Gen 3 or above.",
+ "华为应用市场（AppGallery）上架的鸿蒙应用，针对中文音节做 OOV 热词调优，离线中文转写。不设硬件门槛：纯血鸿蒙的最低机型 Mate 60 已完成实测。": "The HarmonyOS app on Huawei AppGallery is tuned for Chinese out-of-vocabulary hot words and performs offline Chinese transcription. No hardware gate: the Mate 60, the lowest device that runs HarmonyOS NEXT, has been tested."
 };
