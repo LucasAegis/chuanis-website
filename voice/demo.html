@@ -35,7 +35,7 @@
       <a href="https://www.youtube.com/@aegisvoiceai" target="_blank" rel="noopener">YOUTUBE</a>
       <a href="https://github.com/chuanis/offline-voice-android" target="_blank" rel="noopener">GITHUB</a>
     </nav>
-    <div class="nav-right"><a href="../index.html">CHUANIS ↗</a></div>
+    <div class="nav-right"><a class="lang-sw" href="../en/voice/demo.html" hreflang="en" lang="en" aria-label="English version">EN</a><a href="../index.html">CHUANIS ↗</a></div>
   </div>
 </header>
 
@@ -105,26 +105,46 @@
     <section class="demo-block">
       <h2>模糊匹配测试</h2>
       <p>用 C++ 向量化模糊匹配对齐专业词库，注入 16 个领域目标词。原始输出与纠正后输出，两者均未经编辑。</p>
-      <div class="demo-frame" style="max-width:760px"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/xs0iQSyBoDE" loading="lazy" allowfullscreen></iframe></div>
-      <a class="demo-dl" href="files/transcript_007.md" download>↓ 原始输出（.MD）</a>
-      <a class="demo-dl" href="files/transcript_008.md" download style="margin-left:22px">↓ 纠正后输出（.MD）</a>
+
+      <div class="demo-two">
+        <div class="phone-shell">
+          <div class="phone-title">Aegis Voice</div>
+          <div class="phone-sub">你的离线速记员</div>
+          <div class="phone-row"><span>键盘已启用</span><span class="phone-btn">启用</span></div>
+          <div class="phone-row"><span>已选中 Aegis</span><span class="phone-btn">选择</span></div>
+          <div class="phone-row"><span>麦克风权限</span><span class="phone-btn">允许</span></div>
+          <div class="phone-row"><span>语言协议</span><span class="phone-btn">校验</span></div>
+          <p class="phone-tip">飞行模式照样工作。把专有名词与行话加进热词表，识别会更准。</p>
+        </div>
+
+        <div class="demo-two-main">
+          <div class="demo-frame"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/xs0iQSyBoDE" loading="lazy" allowfullscreen></iframe></div>
+
+          <a class="demo-dl" href="files/transcript_007.md" download>↓ 下载原始输出（.MD）</a>
+          <p class="demo-note">* 使用 [ 法律 ] 领域协议转写。未加载任何热词。</p>
+
+          <a class="demo-dl demo-dl-accent" href="files/transcript_008.md" download>↓ 下载纠正后输出（.MD）</a>
+          <p class="demo-note">* 使用 [ 法律 ] + [ 自定义 ] 领域协议转写。以下 16 个目标词注入以消除声学幻觉：</p>
+
+          <div class="term-box">
+            Ray Kurzweil · John Searle · Daniel Katz · Garry Kasparov<br>
+            Philip Capper · Lex Machina · Sermo · Legal OnRamp<br>
+            Neota Logic · Accenture · Deloitte · Khan Academy<br>
+            Embedded Knowledge Model · Latent Damage Act<br>
+            Imprimatur · Hypochondriacs
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="demo-block">
       <h2>通用输入</h2>
       <p>系统级输入法。只要屏幕上有一个闪烁的光标，Aegis 就直接把文本注入进去，不需要复制粘贴。</p>
-      <div class="stage-features" style="justify-content:flex-start;margin-top:18px">
-        <span>OBSIDIAN</span><span>WHATSAPP</span><span>GMAIL</span><span>SIGNAL</span><span>TERMINAL</span><span>WORD</span>
+      <div class="app-tags">
+        <span>OBSIDIAN</span><span>WHATSAPP</span><span>GMAIL</span>
+        <span>SIGNAL</span><span>TERMINAL</span><span>WORD</span>
       </div>
-      <div class="phone-shell">
-        <div class="phone-title">Aegis Voice</div>
-        <div class="phone-sub">你的离线速记员</div>
-        <div class="phone-row"><span>键盘已启用</span><span class="phone-btn">启用</span></div>
-        <div class="phone-row"><span>已选中 Aegis</span><span class="phone-btn">选择</span></div>
-        <div class="phone-row"><span>麦克风权限</span><span class="phone-btn">允许</span></div>
-        <div class="phone-row"><span>语言协议</span><span class="phone-btn">校验</span></div>
-        <p style="font-size:11px;line-height:1.7;color:var(--ink-soft);text-align:center;margin-top:18px">把专有名词和行话加进热词表，识别会更准。</p>
-      </div>
+      <p class="demo-note" style="margin-top:22px">* 已在 Android 14 上验证。飞行模式下可用。零数据外泄。</p>
     </section>
 
     <section class="demo-block">
