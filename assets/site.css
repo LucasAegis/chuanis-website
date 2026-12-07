@@ -501,7 +501,7 @@ main{position:relative;overflow-x:clip}
 .dl-live{background:var(--ink);color:var(--paper)}
 .dl-live:hover{background:var(--red)}
 .dl-locked{color:var(--ink-mute);border:1px solid var(--rule);cursor:not-allowed}
-.dl-foot{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-mute)}
+.dl-foot{margin:14px 0 26px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-mute)}
 .dl-foot span{color:var(--ink-soft);margin-right:8px}
 .dl-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);margin-top:26px}
 .dl-specs>div{padding:18px 16px 0 0;border-right:1px solid var(--rule)}
