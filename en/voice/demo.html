@@ -35,7 +35,7 @@
       <a href="https://www.youtube.com/@aegisvoiceai" target="_blank" rel="noopener">YOUTUBE</a>
       <a href="https://github.com/chuanis/offline-voice-android" target="_blank" rel="noopener">GITHUB</a>
     </nav>
-    <div class="nav-right"><a href="../../en/index.html">CHUANIS LAB ↗</a></div>
+    <div class="nav-right"><a class="lang-sw" href="../../voice/demo.html" hreflang="zh-CN" lang="zh-CN" aria-label="Chinese version">中文</a><a href="../../en/index.html">CHUANIS LAB ↗</a></div>
   </div>
 </header>
 
@@ -105,26 +105,46 @@
     <section class="demo-block">
       <h2>Fuzzy-Match Test</h2>
       <p>C++ fuzzy matching against domain-specific vocabulary, with 16 injected domain targets. Raw and corrected outputs, both unedited.</p>
-      <div class="demo-frame" style="max-width:760px"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/xs0iQSyBoDE" loading="lazy" allowfullscreen></iframe></div>
-      <a class="demo-dl" href="../../voice/files/transcript_007.md" download>↓ RAW OUTPUT (.MD)</a>
-      <a class="demo-dl" href="../../voice/files/transcript_008.md" download style="margin-left:22px">↓ CORRECTED OUTPUT (.MD)</a>
+
+      <div class="demo-two">
+        <div class="phone-shell">
+          <div class="phone-title">Aegis Voice</div>
+          <div class="phone-sub">YOUR OFFLINE DIGITAL STENOGRAPHER</div>
+          <div class="phone-row"><span>Keyboard Enabled</span><span class="phone-btn">ENABLE</span></div>
+          <div class="phone-row"><span>Aegis Selected</span><span class="phone-btn">SELECT</span></div>
+          <div class="phone-row"><span>Mic Permission</span><span class="phone-btn">ALLOW</span></div>
+          <div class="phone-row"><span>Language Protocol</span><span class="phone-btn">VERIFY</span></div>
+          <p class="phone-tip">Works in airplane mode. Add names and jargon to the hot-word list for higher accuracy.</p>
+        </div>
+
+        <div class="demo-two-main">
+          <div class="demo-frame"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/xs0iQSyBoDE" loading="lazy" allowfullscreen></iframe></div>
+
+          <a class="demo-dl" href="../../voice/files/transcript_007.md" download>↓ DOWNLOAD RAW OUTPUT (.MD)</a>
+          <p class="demo-note">* Transcribed with the [ LAW ] domain protocol. Zero hot words loaded.</p>
+
+          <a class="demo-dl demo-dl-accent" href="../../voice/files/transcript_008.md" download>↓ DOWNLOAD CORRECTED OUTPUT (.MD)</a>
+          <p class="demo-note">* Transcribed with [ LAW ] + [ CUSTOM ] domains. These 16 targets were injected to erase acoustic hallucinations:</p>
+
+          <div class="term-box">
+            Ray Kurzweil · John Searle · Daniel Katz · Garry Kasparov<br>
+            Philip Capper · Lex Machina · Sermo · Legal OnRamp<br>
+            Neota Logic · Accenture · Deloitte · Khan Academy<br>
+            Embedded Knowledge Model · Latent Damage Act<br>
+            Imprimatur · Hypochondriacs
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="demo-block">
       <h2>Universal Input</h2>
       <p>A system-level input method. Wherever there is a blinking cursor, Aegis injects plain text directly — no copy and paste.</p>
-      <div class="stage-features" style="justify-content:flex-start;margin-top:18px">
-        <span>OBSIDIAN</span><span>WHATSAPP</span><span>GMAIL</span><span>SIGNAL</span><span>TERMINAL</span><span>WORD</span>
+      <div class="app-tags">
+        <span>OBSIDIAN</span><span>WHATSAPP</span><span>GMAIL</span>
+        <span>SIGNAL</span><span>TERMINAL</span><span>WORD</span>
       </div>
-      <div class="phone-shell">
-        <div class="phone-title">Aegis Voice</div>
-        <div class="phone-sub">YOUR OFFLINE DIGITAL STENOGRAPHER</div>
-        <div class="phone-row"><span>Keyboard Enabled</span><span class="phone-btn">ENABLE</span></div>
-        <div class="phone-row"><span>Aegis Selected</span><span class="phone-btn">SELECT</span></div>
-        <div class="phone-row"><span>Mic Permission</span><span class="phone-btn">ALLOW</span></div>
-        <div class="phone-row"><span>Language Protocol</span><span class="phone-btn">VERIFY</span></div>
-        <p style="font-size:11px;line-height:1.7;color:var(--ink-soft);text-align:center;margin-top:18px">Add names and jargon to the hot-word list for higher accuracy.</p>
-      </div>
+      <p class="demo-note" style="margin-top:22px">* Validated on Android 14. Works in airplane mode. Zero data leaks.</p>
     </section>
 
     <section class="demo-block">
