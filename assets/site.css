@@ -490,7 +490,7 @@ main{position:relative;overflow-x:clip}
 }
 
 /* ===== 下载页：平台卡片与规格 ===== */
-.dl-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.dl-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 30px}
 .dl-card{position:relative;border:1px solid var(--rule);padding:clamp(20px,2.6vw,30px);background:rgba(255,255,255,.32)}
 .dl-card.dl-primary{border-color:var(--red);background:rgba(181,52,42,.05)}
 .dl-tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--paper);background:var(--red);padding:4px 9px}
