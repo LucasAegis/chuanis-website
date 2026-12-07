@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://chuanis.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/portfolio.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio.html"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/Contact.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/Contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/Contact.html"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/portfolio/agentic/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/agentic/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/agentic/index.html"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/portfolio/safelink/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/safelink/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/safelink/index.html"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/portfolio/voice/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/voice/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/voice/index.html"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/blueprints/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/index.html"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/blueprints/voice-core.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/voice-core.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/voice-core.html"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/blueprints/physical-layer-auth.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/physical-layer-auth.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/physical-layer-auth.html"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/blueprints/stealth-comm.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/stealth-comm.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/stealth-comm.html"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/portfolio/stealth/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/stealth/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/stealth/index.html"/>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/demos/implicit-comm.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/implicit-comm.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/implicit-comm.html"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/demos/serialization.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/serialization.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/serialization.html"/>
@@ -106,119 +106,7 @@
   </url>
   <url>
     <loc>https://chuanis.com/demos/voice.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/voice.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/voice.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/voice.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/portfolio.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/Contact.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/Contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/Contact.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/Contact.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/portfolio/agentic/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/agentic/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/agentic/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/agentic/index.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/portfolio/safelink/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/safelink/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/safelink/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/safelink/index.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/portfolio/voice/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/voice/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/voice/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/voice/index.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/blueprints/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/index.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/blueprints/voice-core.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/voice-core.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/voice-core.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/voice-core.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/blueprints/physical-layer-auth.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/physical-layer-auth.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/physical-layer-auth.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/physical-layer-auth.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/blueprints/stealth-comm.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/stealth-comm.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/stealth-comm.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/stealth-comm.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/portfolio/stealth/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/stealth/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/stealth/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/stealth/index.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/demos/implicit-comm.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/implicit-comm.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/implicit-comm.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/implicit-comm.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/demos/serialization.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/serialization.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/serialization.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/serialization.html"/>
-  </url>
-  <url>
-    <loc>https://chuanis.com/en/demos/voice.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/voice.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/voice.html"/>
@@ -226,22 +114,178 @@
   </url>
   <url>
     <loc>https://chuanis.com/voice/index.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://chuanis.com/voice/demo.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/index.html"/>
   </url>
   <url>
     <loc>https://chuanis.com/voice/download.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/download.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/download.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/download.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/voice/demo.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/demo.html"/>
   </url>
   <url>
     <loc>https://chuanis.com/voice/privacy.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/portfolio.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/Contact.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/Contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/Contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/Contact.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/portfolio/agentic/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/agentic/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/agentic/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/agentic/index.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/portfolio/safelink/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/safelink/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/safelink/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/safelink/index.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/portfolio/voice/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/voice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/voice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/voice/index.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/blueprints/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/index.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/blueprints/voice-core.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/voice-core.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/voice-core.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/voice-core.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/blueprints/physical-layer-auth.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/physical-layer-auth.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/physical-layer-auth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/physical-layer-auth.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/blueprints/stealth-comm.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/stealth-comm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/stealth-comm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/stealth-comm.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/portfolio/stealth/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/stealth/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/stealth/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/stealth/index.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/demos/implicit-comm.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/implicit-comm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/implicit-comm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/implicit-comm.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/demos/serialization.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/serialization.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/serialization.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/serialization.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/demos/voice.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/voice.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/voice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/voice.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/voice/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/index.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/voice/download.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/download.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/download.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/download.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/voice/demo.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/demo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/demo.html"/>
+  </url>
+  <url>
+    <loc>https://chuanis.com/en/voice/privacy.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/voice/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/privacy.html"/>
   </url>
 </urlset>
