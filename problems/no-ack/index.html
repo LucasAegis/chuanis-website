@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F1E8">
 <title>跨系统负载确认问题 | CHUANIS</title>
-<meta name="description" content="两个彼此电气隔离、各自独立供电的系统，在物理接触之前没有任何通信手段，也没有可供共同参照的时钟，接触界面上不增加任何额外导体。第一系统要送电的负载藏在第二系统主回路开关的下游——第一系统如何确认这个负载合法，并在确认之后闭合自己的主回路开关。">
+<meta name="description" content="两个彼此电气隔离、各自独立供电的系统，在物理接触发生之前没有任何通信手段，也没有可供共同参照的时钟。第一系统要送电的负载藏在第二系统主回路开关的下游——物理接触以后，第一系统如何确认这个负载合法？">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="canonical" href="https://chuanis.com/problems/no-ack/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CHUANIS">
 <meta property="og:title" content="跨系统负载确认问题 | CHUANIS">
-<meta property="og:description" content="没有任何通信手段，没有共同时钟，接触界面上只有两根电源导体。第一系统如何确认第二系统开关下游的负载合法，再闭合自己的主回路？">
+<meta property="og:description" content="物理接触之前没有任何通信手段，也没有共同时钟。物理接触以后，第一系统如何确认第二系统主回路开关下游的负载合法？">
 <meta property="og:url" content="https://chuanis.com/problems/no-ack/">
 <meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="跨系统负载确认问题 | CHUANIS">
-<meta name="twitter:description" content="没有任何通信手段，没有共同时钟，接触界面上只有两根电源导体。第一系统如何确认第二系统开关下游的负载合法，再闭合自己的主回路？">
+<meta name="twitter:description" content="物理接触之前没有任何通信手段，也没有共同时钟。物理接触以后，第一系统如何确认第二系统主回路开关下游的负载合法？">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
 <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
    "publisher": {
     "@id": "https://chuanis.com/#org"
    },
-   "abstract": "两个彼此电气隔离、各自独立供电的系统之间，在物理接触发生之前没有任何通信手段，也没有可供双方共同参照的时钟，接触界面上不增加任何额外导体。第一系统要送电的负载位于第二系统主回路开关的下游。问题：第一系统如何确认这个负载合法，并在确认之后闭合自己的主回路开关。"
+   "abstract": "两个彼此电气隔离、各自独立供电的系统之间，在物理接触发生之前没有任何通信手段，也没有可供双方共同参照的时钟。第一系统要送电的负载位于第二系统主回路开关的下游。问题：物理接触以后，第一系统如何确认这个负载合法。补充问：若在两个系统各增加一个非主回路，第二系统如何在正确的时间点撤回它。"
   },
   {
    "@type": "BreadcrumbList",
@@ -88,19 +88,21 @@
     </div>
     <div class="doc-body" data-no-i18n>
 
-      <p>有两个彼此电气隔离、各自独立供电的系统。在物理接触发生之前，两者之间没有任何通信手段：没有 <span style="white-space:nowrap">Wi-Fi</span>，没有蓝牙，没有任何射频方式，没有数据线，没有总线协议。两者之间也没有可供共同参照的时钟。接触发生之前，双方的主回路导电通路全部断开。接触界面上只有两根电源导体，除此之外不增加任何额外导体。</p>
+      <p>有两个彼此电气隔离、各自独立供电的系统。在物理接触发生之前，两者之间没有任何通信手段：没有 <span style="white-space:nowrap">Wi-Fi</span>，没有蓝牙，没有任何射频方式，没有数据线，没有总线协议。两者之间也没有可供共同参照的时钟。接触发生之前，双方的主回路导电通路全部断开。</p>
 
       <p>第一系统要送电的那个负载，藏在第二系统主回路开关的下游。</p>
 
-      <p>问题是：第一系统如何确认这个负载合法，并在确认之后闭合自己的主回路开关。</p>
+      <p>问题是：物理接触以后，第一系统如何确认这个负载合法？</p>
 
       <h2>补充问</h2>
 
-      <p>如果第一系统为此增加了跨接在接触界面上的非主回路：</p>
+      <p>如果要解决上述问题，假设在第一系统和第二系统上分别增加一个非主回路。那么问题是：第二系统如何在正确的时间点撤回它的这个非主回路？</p>
 
-      <p>第一系统主回路的闭合必然要发生一次。它可能发生在 10 点，也可能发生在 14 点。一旦闭合，800V 就在那一刻出现在接触界面上。第二系统如何得知这一刻？如果它不知道，它跨接在界面上的非主回路怎么避免被这个电压摧毁？</p>
+      <p>第一系统主回路的闭合总要发生一次。它闭合的那一刻，主回路电压就出现在接触界面上。撤晚了会发生什么？撤早了会发生什么？</p>
 
-      <p>要让第二系统撤回这条非主回路，它如何知道正该在那一刻撤？撤晚了会发生什么？撤早了会发生什么？</p>
+      <h2>讨论</h2>
+
+      <p>本站发明人已通过专利文本对上述问题给出自己的一种解答，但这不构成对问题的限定，也不代表问题只有这一种走法。这个问题本身是开放的：任何人都可以用自己认为合适的方式回答、实现、发表或批评。本站欢迎开放性的解答，也欢迎对问题本身的质疑。</p>
 
       <div class="doc-tail">
         <a href="../../index.html">← 返回首页</a>
