@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4F1E8">
     <title>Voice Core 端侧全离线连续语音转写引擎 · 技术蓝图 | CHUANIS</title>
-    <meta name="description" content="端侧全离线连续语音转写引擎：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A。">
+    <meta name="description" content="端侧全离线连续语音转写引擎技术蓝图：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A 的配套架构说明。">
     
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     
@@ -13,12 +14,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CHUANIS">
 <meta property="og:title" content="Voice Core 端侧全离线连续语音转写引擎 · 技术蓝图 | CHUANIS">
-<meta property="og:description" content="端侧全离线连续语音转写引擎：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A。">
+<meta property="og:description" content="端侧全离线连续语音转写引擎技术蓝图：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A 的配套架构说明。">
 <meta property="og:url" content="https://chuanis.com/blueprints/voice-core.html">
 <meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Voice Core 端侧全离线连续语音转写引擎 · 技术蓝图 | CHUANIS">
-<meta name="twitter:description" content="端侧全离线连续语音转写引擎：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A。">
+<meta name="twitter:description" content="端侧全离线连续语音转写引擎技术蓝图：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A 的配套架构说明。">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/voice-core.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/voice-core.html">
@@ -30,17 +31,25 @@
   {
    "@type": "TechArticle",
    "@id": "https://chuanis.com/blueprints/voice-core.html#article",
-   "headline": "Voice Core 端侧全离线连续语音转写引擎",
    "url": "https://chuanis.com/blueprints/voice-core.html",
+   "name": "Voice Core 端侧全离线连续语音转写引擎 · 技术蓝图 | CHUANIS",
+   "description": "端侧全离线连续语音转写引擎技术蓝图：异步双轨并发、动态切片、时间戳锚定与 UI 原位替换。专利 CN 122201305 A 的配套架构说明。",
    "inLanguage": "zh-CN",
+   "isPartOf": {
+    "@id": "https://chuanis.com/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://chuanis.com/blueprints/voice-core.html#breadcrumb"
+   },
+   "about": {
+    "@id": "https://chuanis.com/#patent-voice"
+   },
+   "headline": "Voice Core 端侧全离线连续语音转写引擎",
    "author": {
     "@id": "https://chuanis.com/#person"
    },
    "publisher": {
     "@id": "https://chuanis.com/#org"
-   },
-   "about": {
-    "@id": "https://chuanis.com/#patent-voice"
    }
   },
   {
@@ -130,9 +139,9 @@
             <p class="app-desc">
                 Google Play 上架的英文版本，搭载本地英文词库，纯英文离线转写。需骁龙 8 Gen 3 及以上机型。
             </p>
-            <img src="02.png" alt="Android Offline Voice App">
+            <img width="820" height="712" src="02.png" alt="Android Offline Voice App">
             <br>
-            <a href="https://play.google.com/store/apps/details?id=com.aegis.voice" target="_blank" class="store-btn">GET IT ON GOOGLE PLAY</a>
+            <a href="https://play.google.com/store/apps/details?id=com.aegis.voice" target="_blank" rel="noopener" class="store-btn">GET IT ON GOOGLE PLAY</a>
         </div>
 
         <div class="app-card">
@@ -141,9 +150,9 @@
             <p class="app-desc">
                 华为应用市场（AppGallery）上架的鸿蒙应用，针对中文音节做 OOV 热词调优，离线中文转写。不设硬件门槛：纯血鸿蒙的最低机型 Mate 60 已完成实测。
             </p>
-            <img src="01.png" alt="HarmonyOS Offline Voice App">
+            <img width="820" height="712" src="01.png" alt="HarmonyOS Offline Voice App">
             <br>
-            <a href="https://appgallery.huawei.com/app/detail?id=com.fanxing.voice&channelId=SHARE&source=appshare" target="_blank" class="store-btn">EXPLORE IN APPGALLERY</a>
+            <a href="https://appgallery.huawei.com/app/detail?id=com.fanxing.voice&channelId=SHARE&source=appshare" target="_blank" rel="noopener" class="store-btn">EXPLORE IN APPGALLERY</a>
         </div>
     </div>
 
@@ -151,7 +160,7 @@
         <h4>04. 开源</h4>
         <p>Voice Core 的底层工程调度源码（Titan V13 Core）基于 <strong>MIT 协议</strong>开源。</p>
 
-        <a href="https://github.com/chuanis/offline-voice-android" target="_blank" class="github-badge">
+        <a href="https://github.com/chuanis/offline-voice-android" target="_blank" rel="noopener" class="github-badge">
             <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
             VIEW SOURCE ON GITHUB
         </a>
@@ -167,7 +176,5 @@
 </footer>
 
 <script src="../assets/cursor-glow.js" defer></script>
-<script src="../assets/i18n-dict.js"></script>
-<script src="../assets/i18n-runtime.js" defer></script>
 </body>
 </html>
