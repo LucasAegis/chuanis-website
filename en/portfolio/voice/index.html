@@ -21,22 +21,42 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "Patent",
- "@id": "https://chuanis.com/#patent-voice",
- "name": "Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device",
- "patentNumber": "CN 122201305 A",
- "inventor": {
-  "@id": "https://chuanis.com/#person"
- },
- "url": "https://chuanis.com/en/portfolio/voice/index.html",
- "abstract": "The invention discloses an offline continuous speech transcription and dynamic replacement method and electronic device. In a purely local environment, the audio stream is sliced and dispatched to two asynchronous tracks: a fast track emits a draft to eliminate visual latency, a slow track performs deep inference to produce the final text, which then replaces the draft seamlessly by timestamp.",
- "inLanguage": "en",
- "copyrightHolder": {
-  "@id": "https://chuanis.com/#org"
- },
- "isPartOf": {
-  "@id": "https://chuanis.com/en/portfolio.html#page"
- }
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://chuanis.com/en/portfolio/voice/index.html#page",
+   "url": "https://chuanis.com/en/portfolio/voice/index.html",
+   "inLanguage": "en",
+   "mainEntity": {
+    "@id": "https://chuanis.com/#patent-voice"
+   },
+   "about": {
+    "@id": "https://chuanis.com/#patent-voice"
+   },
+   "isPartOf": {
+    "@id": "https://chuanis.com/en/portfolio.html#page"
+   }
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-voice",
+   "name": "Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device",
+   "alternateName": "一种离线连续语音转写与动态替换方法及电子设备",
+   "abstract": "The invention discloses an offline continuous speech transcription and dynamic replacement method and electronic device. In a purely local environment, the audio stream is sliced and dispatched to two asynchronous tracks: a fast track emits a draft to eliminate visual latency, a slow track performs deep inference to produce the final text, which then replaces the draft seamlessly by timestamp.",
+   "url": "https://chuanis.com/en/portfolio/voice/index.html",
+   "inLanguage": "en",
+   "patentNumber": "CN 122201305 A",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "copyrightHolder": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://chuanis.com/en/portfolio.html#page"
+   }
+  }
+ ]
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/en/portfolio/voice/index.html">
@@ -79,6 +99,7 @@
       <a href="../../index.html#patents">Patents</a>
       <a href="../../blueprints/index.html">Blueprints</a>
       <a href="../../index.html#products">Products</a>
+      <a href="../../problems/no-ack/index.html">Problems</a>
       <a href="../../Contact.html">Contact</a>
     </nav>
     <div class="nav-right"><a class="lang-sw" href="../../../portfolio/voice/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="Chinese version">ZH</a><a href="../../voice/index.html">VOICE ↗</a></div>
@@ -131,11 +152,11 @@
         </nav>
       </aside>
       <div class="doc-body" data-no-i18n>
-      <section id="abstract">
+      <section id="abstract" lang="zh-CN">
         <h2>摘要</h2>
 <p>本发明公开了一种离线连续语音转写与动态替换方法及电子设备，旨在解决端侧语音识别无法兼顾低延迟与高精度的物理死锁。该方法在纯本地环境下运行，将音频流动态切片后分发至异步双轨：极速快轨率先生成初始草稿并输出至显示区域，消除视觉延迟；精准慢轨并行执行深度推理，结合权限分级的内存词库后处理与相邻切片边界去重，生成高精度定稿文本。随后，系统利用时间戳与屏幕坐标锚定，调用底层指令将显示区域的草稿瞬间无感、全量替换为定稿，并辅以动态算力UI联动。本发明突破了端侧算力瓶颈，实现了感知零延迟、结果极高精度的交互体验。</p>
       </section>
-      <section id="claims">
+      <section id="claims" lang="zh-CN">
         <h2>权利要求</h2>
 <p>1.一种离线连续语音转写与动态替换方法，应用于具有本地计算能力的终端，所述方法在无需与外部服务器进行数据通信交互的本地环境下独立运行，其特征在于，所述方法包括以下步骤：</p>
 <p>a.音频获取：响应于语音输入指令，在所述终端本地获取音频流数据；</p>
@@ -169,7 +190,7 @@
 <p>与所述至少一个处理器通信连接的存储器；</p>
 <p>其中，所述存储器存储有可被所述至少一个处理器执行的计算机指令，所述计算机指令被所述至少一个处理器执行时，使得所述电子设备能够实现上述权利要求1至9中任一项所述的方法。</p>
       </section>
-      <section id="spec">
+      <section id="spec" lang="zh-CN">
         <h2>说明书</h2>
 <h3>一种离线连续语音转写与动态替换方法及电子设备</h3>
 <h2>技术领域</h2>
@@ -423,11 +444,11 @@
 <p>综上，为了最大限度降低“误删真实有效标点”的工程风险，并保障整体UI替换框架的极简与鲁棒性，本实施例客观呈现了该现象。建议实施者在具体商业部署时，需结合特定语种习惯与模型标点预测倾向进行全局考量与深度测试，以妥善解决此类因物理切片引发的微小视觉瑕疵。</p>
 <p>以上所描述的实施例仅为本发明技术构思的若干示例性实现，其提供具体而详细的描述，旨在充分公开本发明，而非以任何方式对本发明的保护范围构成限定。本发明的核心构思具有广泛的适用性。本领域普通技术人员在理解本发明核心构思与基本原理的基础上，能够对本文所述的技术方案进行各种形式的等效替换、修改、组合、改进或功能性扩展。凡是包含本发明核心技术特征，且在不脱离本发明精神与保护范围内的任何修改、变形或等效实现，均应被视为落入本发明所请求保护的范围之内。因此，本发明专利的实际保护范围最终将以所附的权利要求书及其等同物所界定。</p>
       </section>
-      <section id="figures">
+      <section id="figures" lang="zh-CN">
         <h2>附图</h2>
 <figure><img src="../../../portfolio/voice/异步双轨转写与动态视觉替换-架构图.png" alt="异步双轨转写与动态视觉替换架构图"><figcaption>图 1 · 异步双轨转写与动态视觉替换架构</figcaption></figure>
       </section>
-        <div class="doc-tail">
+        <div class="doc-tail" lang="en">
           <a href="../../index.html#patents">← 返回专利档案</a>
           <span>CHUANIS · 原创专利公开档案</span>
         </div>
