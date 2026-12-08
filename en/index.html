@@ -10,23 +10,125 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "CHUANIS",
-  "url": "https://chuanis.com",
-  "description": "Full original patent specifications and technical blueprints, published in the open."
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "CHUANIS original patent archive",
-  "itemListElement": [
-    {"@type":"ListItem","position":1,"item":{"@type":"Patent","name":"Multi-Agent Automated Software Development Method and Device","applicationNumber":"2026111307340","filingDate":"2026-07-28","url":"https://chuanis.com/en/portfolio/agentic/index.html"}},
-    {"@type":"ListItem","position":2,"item":{"@type":"Patent","name":"Secure Serialized Electrical Connection System and Method","patentNumber":"CN 122225590 A","url":"https://chuanis.com/en/portfolio/safelink/index.html"}},
-    {"@type":"ListItem","position":3,"item":{"@type":"Patent","name":"Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device","patentNumber":"CN 122201305 A","url":"https://chuanis.com/en/portfolio/voice/index.html"}}
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://chuanis.com/#org",
+   "name": "CHUANIS",
+   "url": "https://chuanis.com/",
+   "description": "Full original patent specifications and technical blueprints, published in the open.",
+   "founder": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "sameAs": [
+    "https://github.com/chuanis",
+    "https://github.com/LucasAegis"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://chuanis.com/#person",
+   "name": "Chuanis",
+   "jobTitle": "Inventor",
+   "worksFor": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "sameAs": [
+    "https://github.com/LucasAegis"
+   ]
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-agentic",
+   "name": "Multi-Agent Automated Software Development Method and Device",
+   "applicationNumber": "2026111307340",
+   "filingDate": "2026-07-28",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "url": "https://chuanis.com/en/portfolio/agentic/index.html"
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-safelink",
+   "name": "Secure Serialized Electrical Connection System and Method",
+   "patentNumber": "CN 122225590 A",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "url": "https://chuanis.com/en/portfolio/safelink/index.html"
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-voice",
+   "name": "Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device",
+   "patentNumber": "CN 122201305 A",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "url": "https://chuanis.com/en/portfolio/voice/index.html"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://chuanis.com/#aegis-voice-android",
+   "name": "AEGIS Offline Voice Keyboard",
+   "alternateName": "Aegis Voice",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Android 14 or later",
+   "softwareRequirements": "Snapdragon 8 Gen 3 or later, 12 GB LPDDR5X",
+   "inLanguage": "en",
+   "description": "Continuous offline speech transcription on a streaming pipeline: audio enters at speaking speed and the queue is empty by the time recording stops, with final text rendered within one to two seconds. Built on patent CN 122201305 A.",
+   "creator": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "isBasedOn": {
+    "@id": "https://chuanis.com/#patent-voice"
+   },
+   "installUrl": "https://play.google.com/store/apps/details?id=com.aegis.voice"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://chuanis.com/#fanxing-buyu-harmonyos",
+   "name": "Fanxing Buyu Input Method",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "HarmonyOS NEXT",
+   "inLanguage": "zh-CN",
+   "description": "Chinese input method on HarmonyOS NEXT with no hardware gate: the lowest device that runs the platform is the Mate 60, and it has been tested.",
+   "creator": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "installUrl": "https://appgallery.huawei.com/app/detail?id=com.fanxing.voice&channelId=SHARE&source=appshare"
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://chuanis.com/#patent-archive",
+   "name": "CHUANIS original patent archive",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://chuanis.com/#patent-agentic"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://chuanis.com/#patent-safelink"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@id": "https://chuanis.com/#patent-voice"
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <meta property="og:type" content="website">
