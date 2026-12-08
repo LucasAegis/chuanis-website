@@ -9,6 +9,9 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="canonical" href="https://chuanis.com/problems/no-ack/">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/problems/no-ack/">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/problems/no-ack/">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/problems/no-ack/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CHUANIS">
 <meta property="og:title" content="跨系统负载确认问题 | CHUANIS">
@@ -36,6 +39,14 @@
    "publisher": {
     "@id": "https://chuanis.com/#org"
    },
+   "about": [
+    {
+     "@id": "https://chuanis.com/#patent-safelink"
+    },
+    {
+     "@id": "https://chuanis.com/#patent-stealth"
+    }
+   ],
    "abstract": "两个彼此电气隔离、各自独立供电的系统之间，在物理接触发生之前没有任何通信手段，也没有可供双方共同参照的时钟。第一系统要送电的负载位于第二系统主回路开关的下游。问题：物理接触以后，第一系统如何确认这个负载合法。补充问：若在两个系统各增加一个非主回路，第二系统如何在正确的时间点撤回它。"
   },
   {
@@ -71,7 +82,7 @@
       <a href="index.html">问题</a>
       <a href="../../Contact.html">联系</a>
     </nav>
-    <div class="nav-right"><a href="../../voice/index.html">VOICE ↗</a></div>
+    <div class="nav-right"><a class="lang-sw" href="../../en/problems/no-ack/index.html" hreflang="en" lang="en" aria-label="English version">EN</a><a href="../../voice/index.html">VOICE ↗</a></div>
   </div>
 </header>
 <main id="top">
