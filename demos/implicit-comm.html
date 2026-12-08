@@ -73,6 +73,18 @@ body.embed .bar button{padding:6px 9px;font-size:10px}
 body.embed .hud .cell{padding:5px 10px}
 body.embed .hud .cell .k{font-size:9px;letter-spacing:.1em}
 body.embed .hud .cell .v{font-size:13px;margin-top:3px}
+
+/* === SEO/GEO：面包屑 + 文字摘要（嵌入态隐藏，不占 iframe 高度） === */
+.demo-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 10px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:18px}
+.demo-path a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+.demo-path a:hover{color:var(--red);border-bottom-color:var(--red)}
+.demo-path .sep2{opacity:.4}
+.demo-path [aria-current]{color:var(--ink)}
+.summary{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);max-width:840px}
+.summary h2{font:700 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--red);margin:0 0 14px}
+.summary p{margin:0 0 13px;font-size:13px;line-height:1.95;color:var(--mute)}
+.summary p b{color:var(--ink);font-weight:700}
+body.embed .demo-path,body.embed .summary{display:none}
 </style>
 <link rel="canonical" href="https://chuanis.com/demos/implicit-comm.html">
 <meta property="og:type" content="website">
@@ -88,9 +100,43 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/implicit-comm.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/implicit-comm.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/implicit-comm.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "蓝图",
+   "item": "https://chuanis.com/blueprints/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "物理层隐式通信白皮书",
+   "item": "https://chuanis.com/blueprints/stealth-comm.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "隐式信息传递演示",
+   "item": "https://chuanis.com/demos/implicit-comm.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
+<nav class="demo-path" aria-label="面包屑"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../blueprints/index.html">蓝图</a><span class="sep2">/</span><a href="../blueprints/stealth-comm.html">物理层隐式通信白皮书</a><span class="sep2">/</span><span aria-current="page">隐式信息传递演示</span></nav>
+
   <div class="topline"><i></i><span>CORE ARCHITECTURE · IMPLICIT COMM</span></div>
   <h1>隐式信息传递 · 逻辑过程</h1>
   <p class="lead">无协议、无同步时钟。接收方 C2 自己界定一个「信号周期」：物理接触 → 上电锚定 → 脱离起始（T=0）→ 断续通断计数 → 静默双轨终裁 → 查信息映射库 → 解码瞬间执行。两组动画分别从「连接时序」与「信息传递」呈现同一套核心架构。</p>
@@ -174,6 +220,13 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 
 
   <div class="note">示意动画：电压曲线与参数为示例值，只画逻辑过程。</div>
+  <section class="summary">
+    <h2>这段动画在说明什么</h2>
+  <p><b>物理层隐式通信</b>指在没有专用通信信道、没有高频载波的条件下，复用已有的物理连接（供电触点或物理感应面）传递指令：把信息编码进通断、电压斜率、参数偏移的变化里。</p>
+  <p>收发双方不共享时钟，所以接收方 C2 自己界定信号周期：<b>物理接触 → 上电锚定 → 脱离起始（T=0）→ 断续通断计数 → 静默双轨终裁 → 查信息映射库 → 解码瞬间执行</b>。</p>
+  <p>关键在于「信号什么时候结束」。没有时钟线时，帧边界只能由静默时长裁定：短静默算帧内间隔，长静默算帧结束。双轨计时器的作用是让电源抖动不触发误判。</p>
+  <p>两组动画画的是同一套逻辑：一组看连接时序，一组看信息传递。</p>
+  </section>
 </div>
 
 <script>
@@ -755,7 +808,5 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="../assets/i18n-dict.js"></script>
-<script src="../assets/i18n-runtime.js" defer></script>
 </body>
 </html>

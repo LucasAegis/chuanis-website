@@ -76,6 +76,18 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   .badge{display:none}
   canvas#scene{height:auto}
 }
+
+/* === SEO/GEO：面包屑 + 文字摘要（嵌入态隐藏，不占 iframe 高度） === */
+.demo-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 10px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:18px}
+.demo-path a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+.demo-path a:hover{color:var(--red);border-bottom-color:var(--red)}
+.demo-path .sep2{opacity:.4}
+.demo-path [aria-current]{color:var(--ink)}
+.summary{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);max-width:840px}
+.summary h2{font:700 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--red);margin:0 0 14px}
+.summary p{margin:0 0 13px;font-size:13px;line-height:1.95;color:var(--mute)}
+.summary p b{color:var(--ink);font-weight:700}
+body.embed .demo-path,body.embed .summary{display:none}
 </style>
 <link rel="canonical" href="https://chuanis.com/demos/serialization.html">
 <meta property="og:type" content="website">
@@ -91,9 +103,43 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/serialization.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/serialization.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/serialization.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "专利档案",
+   "item": "https://chuanis.com/portfolio.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "SafeLink Protocol",
+   "item": "https://chuanis.com/portfolio/safelink/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "安全序列化演示",
+   "item": "https://chuanis.com/demos/serialization.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
+<nav class="demo-path" aria-label="面包屑"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../portfolio.html">专利档案</a><span class="sep2">/</span><a href="../portfolio/safelink/index.html">SafeLink Protocol</a><span class="sep2">/</span><span aria-current="page">安全序列化演示</span></nav>
+
   <div class="topline"><i></i><span>CORE ARCHITECTURE · SAFE SEQUENCING</span></div>
   <h1>安全序列化 · 100ms 慢放</h1>
   <p class="lead">把物理接触建立到主回路导通的 100 毫秒放慢约 120 倍。看两件事：<b>信号怎么被验证</b>，以及<b>为什么 S2 必须先于 S1 闭合</b>。可切换到「意外脱离」分支看失效安全。</p>
@@ -151,6 +197,13 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   </div>
 
   <div class="note">示意动画：电流、信号、计时器为可视化表达，慢放约 ×120，参数不代表真实物理尺度。</div>
+  <section class="summary">
+    <h2>这段动画在说明什么</h2>
+  <p><b>安全序列化</b>是指两个导体系统接触时先互验身份与意图、再允许主回路通电：C2（受电端）验证 C1（供电端）是否真要建立连接，C1 验证接触界面是否真实完整，<b>双方都通过才闭合主回路</b>，整个过程在 100 毫秒内完成。</p>
+  <p>时序上有一条硬约束：受电侧开关 <b>S2 必须先于供电侧主回路开关 S1 闭合</b>。顺序颠倒等于让未经验证的导体直接带电。</p>
+  <p>判定不依赖专用时钟线。接收方用 <b>10 ms 硬件计时器</b>与 <b>20 ms 逻辑计时器</b>双轨计时，静默结束才裁定信号周期边界；单一计时器会被电源抖动带偏。</p>
+  <p>任何异常——意外脱离、指纹计数不匹配、静默超时——两个开关都回到断开。这是<b>失效安全</b>：失效时断电，而不是维持通电。</p>
+  </section>
 </div>
 
 <script>
@@ -821,7 +874,5 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   });
 })();
 </script>
-<script src="../assets/i18n-dict.js"></script>
-<script src="../assets/i18n-runtime.js" defer></script>
 </body>
 </html>
