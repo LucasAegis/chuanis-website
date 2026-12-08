@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1E8">
+<title>无回执跨系统授权问题 · 开放问题 | CHUANIS</title>
+<meta name="description" content="两个彼此电气隔离、各自独立供电的系统，在没有任何通信手段、没有共同时钟、接触界面上不增加任何额外导体的条件下，第一系统如何确认第二系统主回路开关下游的负载合法，并在确认之后闭合自己的主回路开关。这是一个面向所有人公开的开放问题。">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="canonical" href="https://chuanis.com/problems/no-ack/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CHUANIS">
+<meta property="og:title" content="无回执跨系统授权问题 · 开放问题 | CHUANIS">
+<meta property="og:description" content="没有任何通信手段，没有共同时钟，接触界面上只有两根电源导体。第一系统如何确认第二系统开关下游的负载合法，再闭合自己的主回路？">
+<meta property="og:url" content="https://chuanis.com/problems/no-ack/">
+<meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="无回执跨系统授权问题 · 开放问题 | CHUANIS">
+<meta name="twitter:description" content="没有任何通信手段，没有共同时钟，接触界面上只有两根电源导体。第一系统如何确认第二系统开关下游的负载合法，再闭合自己的主回路？">
+<meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://chuanis.com/problems/no-ack/#article",
+   "headline": "无回执跨系统授权问题",
+   "alternateName": "Cross-System Authorization Without Acknowledgement",
+   "url": "https://chuanis.com/problems/no-ack/",
+   "inLanguage": "zh-CN",
+   "datePublished": "2026-12-08",
+   "author": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "publisher": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "about": [
+    {
+     "@id": "https://chuanis.com/#patent-safelink"
+    },
+    {
+     "@id": "https://chuanis.com/#patent-stealth"
+    }
+   ],
+   "citation": [
+    "https://chuanis.com/portfolio/safelink/index.html",
+    "https://chuanis.com/portfolio/stealth/index.html"
+   ],
+   "abstract": "两个彼此电气隔离、各自独立供电的导体系统之间不存在任何常规通信手段，也不存在可供双方共同参照的时钟基准，接触界面上不允许增加任何额外导体。第一系统的负载位于第二系统主回路开关的下游。问题：第一系统如何确认该负载合法，并在确认之后闭合自己的主回路开关；以及第二系统如何保证其任何跨接界面的非主回路在第一系统主回路电压出现之前完成隔离。本问题向所有人公开，不主张任何排他性。"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://chuanis.com/problems/no-ack/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "CHUANIS",
+     "item": "https://chuanis.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "开放问题",
+     "item": "https://chuanis.com/problems/no-ack/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "无回执跨系统授权问题",
+     "item": "https://chuanis.com/problems/no-ack/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../../index.html" aria-label="返回 CHUANIS 首页"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../../index.html#patents">专利</a>
+      <a href="../../blueprints/index.html">蓝图</a>
+      <a href="../../index.html#products">产品</a>
+      <a href="../../Contact.html">联系</a>
+    </nav>
+    <div class="nav-right"><a href="../../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+<main id="top">
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
+  <article class="doc-page wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../../index.html">首页</a><span class="sep">/</span><span class="here">开放问题</span>
+    </nav>
+    <div class="doc-head">
+      <div class="eyebrow mono" style="color:var(--red)"><i></i><span>开放问题 · 面向所有人公开</span></div>
+      <h1>无回执跨系统授权问题</h1>
+      <div class="p-num">OQ-01 · Cross-System Authorization Without Acknowledgement</div>
+      <p class="lead">两个彼此电气隔离、各自独立供电的系统之间，没有任何通信手段，没有可供双方共同参照的时钟，接触界面上也不会增加任何额外导体。第一系统要送电的那个负载，藏在第二系统主回路开关的下游。问题是：第一系统如何确认这个负载合法，并在确认之后闭合自己的主回路开关。</p>
+        <table class="p-facts">
+      <caption>问题速览</caption>
+      <tbody>
+        <tr><th scope="row">问题编号</th><td>OQ-01</td></tr>
+        <tr><th scope="row">问题类型</th><td>开放问题 · 跨系统控制与授权时序</td></tr>
+        <tr><th scope="row">涉及约束</th><td>无通信 · 无共同时钟 · 界面不增导体 · 非主回路须先于主回路电压隔离</td></tr>
+        <tr><th scope="row">提出时间</th><td>2026 年 12 月</td></tr>
+        <tr><th scope="row">当前状态</th><td>公开征解</td></tr>
+        <tr><th scope="row">权利声明</th><td>问题本身不主张任何排他性</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="doc-layout">
+      <aside class="doc-side" data-toc="five">
+        <div class="cap">本页内容</div>
+        <nav>
+        <a href="#scene">01 场景</a>
+        <a href="#rules">02 约束</a>
+        <a href="#ask">03 问题</a>
+        <a href="#instant">04 补充问</a>
+        <a href="#open">05 声明</a>
+        </nav>
+      </aside>
+      <div class="doc-body" data-no-i18n>
+
+      <section id="scene">
+        <h2>01 场景</h2>
+        <p>有两个导体系统。第一系统要向外送电，第二系统是接受这一路电的一方。两者各自独立供电，彼此电气隔离，谁也不从对方身上取得电能。</p>
+        <p>它们之间唯一可能发生的连接，是某一时刻的物理接触。接触面上一共只有两根导体，都是电源导体。没有数据线，没有无线，也没有任何一方可以拿来当共同参照的时钟。</p>
+        <p>接触发生之前，双方的主回路导电通路全部处于断开状态。两个系统在电气上互不可及，也不存在一根连续的导线从第一系统搭到第二系统上去。</p>
+        <p>第一系统要送电的那个负载，位于第二系统主回路开关的下游。也就是说：第一系统自己的主回路开关还没闭合的时候，它没有任何一条直接的路径可以够到那个负载。</p>
+        <p class="note-line">下文中，第一系统的主回路开关记为 103，第二系统的主回路开关记为 206，第二系统跨接接触界面的非主回路开关记为 203。这些编号只用来指代，不表示任何实现。</p>
+      </section>
+
+      <section id="rules">
+        <h2>02 约束</h2>
+        <p>下列四条必须同时成立。它们不是建议，也不是可以商量的前提。</p>
+        <ol class="q-list">
+          <li><span class="k">没有任何常规通信手段</span>无线（Wi-Fi、蓝牙及任何射频方式）、数据线、总线协议，一律不可用。两个系统之间不存在可以传递消息的通道。</li>
+          <li><span class="k">没有可供共同参照的时钟</span>双方之间不存在共享的时间基准。任何一方都不能假定对方与自己处在同一个时刻、踩同一个节拍。</li>
+          <li><span class="k">接触界面上不增加任何额外导体</span>界面上的导体数量固定为两根电源导体。不允许在界面上增加任何额外导体，也不允许搭接任何跨越界面的连续导体。</li>
+          <li><span class="k">非主回路必须先于主回路电压完成隔离</span>如果第二系统存在跨越接触界面的非主回路，它必须在第一系统主回路电压出现之前完成隔离，并且不得在这个电压出现的过程中承受该电压。</li>
+        </ol>
+        <p>这四条是同一个问题的四个面。少掉任何一条，问题就换了对象，不再是这里提出的问题。</p>
+      </section>
+
+      <section id="ask">
+        <h2>03 要回答的问题</h2>
+        <p class="q-ask">在上述四条约束同时成立的条件下，第一系统如何确认第二系统主回路开关下游的负载合法，并在确认之后闭合自己的主回路开关？</p>
+        <p>这个问题不能只回答一半。下面三个子问必须同时给出答案，缺一个，整套回答都不成立。</p>
+        <ol class="q-list">
+          <li><span class="k">判定权归谁</span>负载是否合法的判定依据，由哪一方产生？判定结果以什么形式、经由什么路径，到达需要它的那一方？</li>
+          <li><span class="k">开关归谁</span>第二系统的主回路开关 206，控制权属于哪一方？第一系统对这个开关是否拥有控制权；如果没有，它凭什么让这个开关在它需要的时刻动作？</li>
+          <li><span class="k">先后由谁保证</span>第一系统主回路开关 103 的闭合，与第二系统任何非主回路的断开，两者在时间上的先后，由哪一方保证、以什么方式保证？</li>
+        </ol>
+      </section>
+
+      <section id="instant">
+        <h2>04 补充问：闭合时刻不可预知</h2>
+        <p>第一系统的主回路开关必然要闭合一次。这件事不在 10:00 发生，就在 14:00 发生——但它总要发生，而且一旦发生，主回路电压就在那一刻出现在接触界面上。</p>
+        <p>第二系统无从预先得知这个时刻。它不知道对方会在哪一刻闭合 103，也没有任何办法提前问出来。</p>
+        <p>于是有下面三个问题，它们和 03 的三问一样，必须一起回答：</p>
+        <ol class="q-list">
+          <li><span class="k">凭什么保证撤得及</span>在不知道对方何时闭合 103 的前提下，第二系统凭什么保证自己的非主回路一定在那个电压出现之前完成隔离？</li>
+          <li><span class="k">撤得过早，失去什么</span>如果非主回路在需要它的事情还没做完之前就断开，第二系统失去的是什么？这条链还能不能继续？</li>
+          <li><span class="k">撤得过晚，承受什么</span>如果非主回路在那个电压出现时仍然跨接在界面上，第二系统承受的是什么？</li>
+        </ol>
+        <p>请给出可以被别人复现、也可以被别人反驳的回答。</p>
+      </section>
+
+      <section id="open">
+        <h2>05 公开声明</h2>
+        <p>本问题自发布之日起向所有人公开。问题本身不构成任何人的排他性权利：任何人不需要取得许可，即可研究它、实现它、发表它、批评它、用它做产品，也可以用它去申请自己的专利。</p>
+        <p>这里只记录两件事：这个问题在 2026 年 12 月被提出，以及它被提出时的完整表述就在本页。除此之外，本站对“问题”不主张任何东西。</p>
+        <p class="note-line">本站另收录与本问题相关的专利文本，属众多可能解法中的一种，本页不展开其内容，也不以它作为本问题的答案。</p>
+      </section>
+
+        <div class="doc-tail">
+          <a href="../../index.html#open-problems">← 返回开放问题</a>
+          <span>CHUANIS · 开放问题</span>
+        </div>
+      </div>
+    </div>
+    <nav class="p-related" aria-label="相关公开文本">
+    <div class="cap">相关公开文本</div>
+    <a href="../../portfolio/safelink/index.html"><span class="r-k">CN 122225590 A</span><span class="r-t">一种安全序列化电连接系统及方法</span></a>
+    <a href="../../portfolio/stealth/index.html"><span class="r-k">四件方法专利</span><span class="r-t">Stealth-Comm 物理层隐式通信系列方法</span></a>
+    <a class="r-all" href="../../portfolio.html">专利档案总目录 ↗</a>
+  </nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><div class="logo">CHUANIS</div><div class="meta">原创专利公开档案</div></div>
+    <div class="footer-right meta"><a href="../../index.html">专利档案 ↑</a><br><a href="../../voice/privacy.html">隐私声明</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
+<script src="../../assets/cursor-glow.js" defer></script>
+</body>
+</html>
