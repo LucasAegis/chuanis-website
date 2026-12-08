@@ -36,7 +36,15 @@
  "inventor": {
   "@id": "https://chuanis.com/#person"
  },
- "url": "https://chuanis.com/portfolio/stealth/index.html"
+ "url": "https://chuanis.com/portfolio/stealth/index.html",
+ "abstract": "物理层隐式通信相关的四件方法专利全文：信号结束边界的判定与双轨裁决、接收方对信号周期的自主界定、异步信息交互与信息解码。",
+ "inLanguage": "zh-CN",
+ "copyrightHolder": {
+  "@id": "https://chuanis.com/#org"
+ },
+ "isPartOf": {
+  "@id": "https://chuanis.com/portfolio.html#page"
+ }
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/portfolio/stealth/index.html">
@@ -53,6 +61,33 @@
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/stealth/index.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/stealth/index.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/stealth/index.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "@id": "https://chuanis.com/portfolio/stealth/index.html#breadcrumb",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "专利档案",
+   "item": "https://chuanis.com/portfolio.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Stealth-Comm 系列",
+   "item": "https://chuanis.com/portfolio/stealth/index.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="nav">
@@ -72,11 +107,34 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <canvas class="cursor-glow" aria-hidden="true"></canvas>
   <article class="doc-page wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../../index.html">首页</a><span class="sep">/</span><a href="../../portfolio.html">专利档案</a><span class="sep">/</span><span class="here">Stealth-Comm 系列</span>
+    </nav>
     <div class="doc-head">
       <div class="eyebrow mono" style="color:var(--red)"><i></i><span>原创专利公开档案</span></div>
       <h1>Stealth-Comm 物理层隐式通信系列方法</h1>
       <div class="p-num">四件方法专利 · 信号边界 / 接收 / 交互 / 解码</div>
       <p class="lead">物理层隐式通信相关的四件方法专利全文：信号结束边界的判定与双轨裁决、接收方对信号周期的自主界定、异步信息交互与信息解码。</p>
+        <table class="p-facts">
+      <caption>专利速览</caption>
+      <tbody>
+        <tr><th scope="row">专利类型</th><td>四件方法专利（发明专利）</td></tr>
+        <tr><th scope="row">公开号</th><td>本档未标注</td></tr>
+        <tr><th scope="row">技术领域</th><td>物理层隐式通信 · 信号边界判定 · 信息解码</td></tr>
+        <tr><th scope="row">组成</th><td>信号结束边界的判定 · 第二系统的信号接收 · 异步信息交互 · 信息解码</td></tr>
+        <tr><th scope="row">本档收录</th><td>四件方法专利全文</td></tr>
+      </tbody>
+    </table>
+    <div class="p-three">
+      <dl>
+        <dt>要解决的问题</dt>
+        <dd>在既没有专用通信信道、也没有同步时钟的物理触点上，如何判定一个信号何时结束，并从中解出确定的信息。</dd>
+        <dt>给出的方案</dt>
+        <dd>用硬件超时与逻辑最终确认的双轨计时裁决信号结束边界；接收方自主锚定初始稳态，把断续的物理变化聚合进同一个信号周期，再从映射库解出唯一信息并执行。</dd>
+        <dt>与相邻专利的分界</dt>
+        <dd>本系列管「触点接通之后怎么通信」。触点本身的建立、维持与断开时序，属「一种安全序列化电连接系统及方法」（CN 122225590 A）。</dd>
+      </dl>
+    </div>
     </div>
     <div class="doc-layout">
       <aside class="doc-side">
@@ -147,7 +205,14 @@
         </div>
       </div>
     </div>
-  </article>
+    <nav class="p-related" aria-label="同系列专利">
+    <div class="cap">同系列专利</div>
+    <a href="../agentic/index.html"><span class="r-k">申请号 2026111307340</span><span class="r-t">一种基于多智能体协同的自动化软件开发方法及设备</span></a>
+    <a href="../safelink/index.html"><span class="r-k">CN 122225590 A</span><span class="r-t">一种安全序列化电连接系统及方法</span></a>
+    <a href="../voice/index.html"><span class="r-k">CN 122201305 A</span><span class="r-t">一种离线连续语音转写与动态替换方法及电子设备</span></a>
+    <a class="r-all" href="../../portfolio.html">专利档案总目录 ↗</a>
+  </nav>
+</article>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
