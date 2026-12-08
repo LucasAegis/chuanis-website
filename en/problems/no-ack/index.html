@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1E8">
+<title>Cross-System Load Verification Problem | CHUANIS</title>
+<meta name="description" content="Two electrically isolated, independently powered systems have no means of communication before physical contact and no shared clock reference. The load the first system must energise sits downstream of the second system's main-circuit switch — after contact is made, how does the first system verify that the load is legitimate?">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="canonical" href="https://chuanis.com/en/problems/no-ack/">
+<link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/problems/no-ack/">
+<link rel="alternate" hreflang="en" href="https://chuanis.com/en/problems/no-ack/">
+<link rel="alternate" hreflang="x-default" href="https://chuanis.com/problems/no-ack/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CHUANIS">
+<meta property="og:title" content="Cross-System Load Verification Problem | CHUANIS">
+<meta property="og:description" content="No communication means and no shared clock before physical contact. After contact is made, how does the first system verify the load downstream of the second system's main-circuit switch?">
+<meta property="og:url" content="https://chuanis.com/en/problems/no-ack/">
+<meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cross-System Load Verification Problem | CHUANIS">
+<meta name="twitter:description" content="No communication means and no shared clock before physical contact. After contact is made, how does the first system verify the load downstream of the second system's main-circuit switch?">
+<meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://chuanis.com/en/problems/no-ack/#article",
+   "headline": "Cross-System Load Verification Problem",
+   "url": "https://chuanis.com/en/problems/no-ack/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-08",
+   "author": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "publisher": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "about": [
+    {
+     "@id": "https://chuanis.com/#patent-safelink"
+    },
+    {
+     "@id": "https://chuanis.com/#patent-stealth"
+    }
+   ],
+   "abstract": "Two electrically isolated, independently powered systems. Before physical contact is made, there is no means of communication between them and no clock reference they can share. The load the first system must energise sits downstream of the second system's main-circuit switch. Question: after physical contact is made, how does the first system verify that this load is legitimate. Supplementary question: if one non-main circuit is added on each of the two systems, how does the second system withdraw its non-main circuit at the correct moment."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://chuanis.com/en/problems/no-ack/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "CHUANIS",
+     "item": "https://chuanis.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Problems",
+     "item": "https://chuanis.com/en/problems/no-ack/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../../index.html" aria-label="CHUANIS home"><span class="en">CHUANIS</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../../index.html#patents">Patents</a>
+      <a href="../../blueprints/index.html">Blueprints</a>
+      <a href="../../index.html#products">Products</a>
+      <a href="index.html">Problems</a>
+      <a href="../../Contact.html">Contact</a>
+    </nav>
+    <div class="nav-right"><a class="lang-sw" href="../../../problems/no-ack/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="Chinese version">ZH</a><a href="../../voice/index.html">VOICE ↗</a></div>
+  </div>
+</header>
+<main id="top">
+  <div class="site-grid" aria-hidden="true"><div class="grid"></div></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="cursor-glow" aria-hidden="true"></canvas>
+  <article class="doc-page wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a><span class="sep">/</span><span class="here">Problems</span>
+    </nav>
+    <div class="doc-head">
+      <div class="eyebrow mono" style="color:var(--red)"><i></i><span>Problem</span></div>
+      <h1>Cross-System Load Verification Problem</h1>
+    </div>
+    <div class="doc-body" data-no-i18n>
+
+      <p>There are two systems, each electrically isolated and independently powered. Before physical contact is made, there is no means of communication between them: no <span style="white-space:nowrap">Wi-Fi</span>, no Bluetooth, no radio of any kind, no data line, no bus protocol. There is also no clock reference the two systems can share. Before contact is made, the main-circuit conductive paths on both sides are open.</p>
+
+      <p>The load that the first system is to energise sits downstream of the second system's main-circuit switch.</p>
+
+      <p>The question is: after physical contact is made, how does the first system verify that this load is legitimate?</p>
+
+      <h2>Supplementary question</h2>
+
+      <p>To solve the problem above, suppose one non-main circuit is added on the first system and one on the second system.</p>
+
+      <p>The main circuit of the first system must close at some point. It may happen at 10:00, it may happen at 14:00; once it closes, 800V is delivered to the contact interface at that moment.</p>
+
+      <p>So the question is: how does the second system withdraw its non-main circuit at the correct moment? How can it know that moment? What happens if it withdraws too late? What happens if it withdraws too early?</p>
+
+      <h2>Discussion</h2>
+
+      <p>The inventor of this site has given one answer to the problem above in the patent texts held here, but that does not define the problem and does not mean there is only one way to answer it. The problem itself is open: anyone may answer it, implement it, publish it or criticise it in whatever way they see fit. This site welcomes open answers, and welcomes challenges to the problem itself.</p>
+
+      <div class="doc-tail">
+        <a href="../../index.html">← Back to home</a>
+        <span>CHUANIS</span>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><div class="logo">CHUANIS</div><div class="meta">Original patent archive</div></div>
+    <div class="footer-right meta"><a href="../../index.html">Patent archive ↑</a><br><a href="../../voice/privacy.html">Privacy notice</a><br>© 2026 CHUANIS</div>
+  </div>
+</footer>
+<script src="../../../assets/cursor-glow.js" defer></script>
+</body>
+</html>
