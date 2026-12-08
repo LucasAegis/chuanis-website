@@ -18,7 +18,15 @@
  "inventor": {
   "@id": "https://chuanis.com/#person"
  },
- "url": "https://chuanis.com/portfolio/voice/index.html"
+ "url": "https://chuanis.com/portfolio/voice/index.html",
+ "abstract": "本发明公开一种离线连续语音转写与动态替换方法及电子设备，在纯本地环境下将音频流切片后分发至异步双轨：快轨先出草稿消除视觉延迟，慢轨深度推理生成定稿，再按时间戳无感替换。",
+ "inLanguage": "zh-CN",
+ "copyrightHolder": {
+  "@id": "https://chuanis.com/#org"
+ },
+ "isPartOf": {
+  "@id": "https://chuanis.com/portfolio.html#page"
+ }
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/portfolio/voice/index.html">
@@ -35,6 +43,33 @@
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/voice/index.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/voice/index.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/voice/index.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "@id": "https://chuanis.com/portfolio/voice/index.html#breadcrumb",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "专利档案",
+   "item": "https://chuanis.com/portfolio.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "离线语音",
+   "item": "https://chuanis.com/portfolio/voice/index.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="nav">
@@ -54,12 +89,36 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <canvas class="cursor-glow" aria-hidden="true"></canvas>
   <article class="doc-page wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../../index.html">首页</a><span class="sep">/</span><a href="../../portfolio.html">专利档案</a><span class="sep">/</span><span class="here">离线语音</span>
+    </nav>
     <div class="doc-head">
       <div class="eyebrow mono" style="color:var(--red)"><i></i><span>原创专利公开档案</span></div>
       <h1>一种离线连续语音转写与动态替换方法及电子设备</h1>
       <div class="p-num">Patent CN 122201305 A · 离线连续语音转写</div>
       <p class="lead">本发明公开一种离线连续语音转写与动态替换方法及电子设备，在纯本地环境下将音频流切片后分发至异步双轨：快轨先出草稿消除视觉延迟，慢轨深度推理生成定稿，再按时间戳无感替换。</p>
         <a class="dl" href="一种离线连续语音转写与动态替换方法及电子设备.pdf" download>↓ 下载官方原始文献 (PDF)</a>
+        <table class="p-facts">
+      <caption>专利速览</caption>
+      <tbody>
+        <tr><th scope="row">公开号</th><td>CN 122201305 A</td></tr>
+        <tr><th scope="row">专利类型</th><td>发明专利申请 · A 号公开文本（已公布，未授权）</td></tr>
+        <tr><th scope="row">技术领域</th><td>端侧语音识别 · 离线连续语音转写</td></tr>
+        <tr><th scope="row">权利要求</th><td>10 项</td></tr>
+        <tr><th scope="row">公开文本语言</th><td>中文（国家知识产权局公开文本）</td></tr>
+        <tr><th scope="row">本档收录</th><td>摘要 · 权利要求 · 说明书 · 附图 · 官方 PDF</td></tr>
+      </tbody>
+    </table>
+    <div class="p-three">
+      <dl>
+        <dt>要解决的问题</dt>
+        <dd>端侧离线语音识别无法同时兼顾低延迟与高精度：先把字打上屏，精度就受损；等精度达标再出字，屏幕就卡住。</dd>
+        <dt>给出的方案</dt>
+        <dd>音频流动态切片后分发至异步双轨。第一语音处理模块以第一响应延迟生成草稿，直接输出到显示区域；第二语音处理模块以更长的第二响应延迟并行深度推理，生成定稿。随后按时间戳与屏幕坐标锚定，把显示区域的草稿原位替换为定稿，全程不与外部服务器通信。</dd>
+        <dt>与相邻专利的分界</dt>
+        <dd>本专利只覆盖终端本地的转写与显示替换。物理接触界面上的电连接时序，属「一种安全序列化电连接系统及方法」（CN 122225590 A）；长周期软件开发的流程控制，属「一种基于多智能体协同的自动化软件开发方法及设备」。</dd>
+      </dl>
+    </div>
     </div>
     <div class="doc-layout">
       <aside class="doc-side">
@@ -374,7 +433,14 @@
         </div>
       </div>
     </div>
-  </article>
+    <nav class="p-related" aria-label="同系列专利">
+    <div class="cap">同系列专利</div>
+    <a href="../agentic/index.html"><span class="r-k">申请号 2026111307340</span><span class="r-t">一种基于多智能体协同的自动化软件开发方法及设备</span></a>
+    <a href="../safelink/index.html"><span class="r-k">CN 122225590 A</span><span class="r-t">一种安全序列化电连接系统及方法</span></a>
+    <a href="../stealth/index.html"><span class="r-k">四件方法专利</span><span class="r-t">Stealth-Comm 物理层隐式通信系列方法</span></a>
+    <a class="r-all" href="../../portfolio.html">专利档案总目录 ↗</a>
+  </nav>
+</article>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
