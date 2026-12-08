@@ -10,23 +10,127 @@
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "CHUANIS",
-  "url": "https://chuanis.com",
-  "description": "公开原创专利全文与技术蓝图。"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "CHUANIS 原创专利公开档案",
-  "itemListElement": [
-    {"@type":"ListItem","position":1,"item":{"@type":"Patent","name":"一种基于多智能体协同的自动化软件开发方法及设备","applicationNumber":"2026111307340","filingDate":"2026-07-28","url":"https://chuanis.com/portfolio/agentic/index.html"}},
-    {"@type":"ListItem","position":2,"item":{"@type":"Patent","name":"一种安全序列化电连接系统及方法","patentNumber":"CN 122225590 A","url":"https://chuanis.com/portfolio/safelink/index.html"}},
-    {"@type":"ListItem","position":3,"item":{"@type":"Patent","name":"一种离线连续语音转写与动态替换方法及电子设备","patentNumber":"CN 122201305 A","url":"https://chuanis.com/portfolio/voice/index.html"}}
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://chuanis.com/#org",
+   "name": "CHUANIS",
+   "url": "https://chuanis.com/",
+   "description": "公开原创专利全文与技术蓝图。",
+   "founder": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "sameAs": [
+    "https://github.com/chuanis",
+    "https://github.com/LucasAegis"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://chuanis.com/#person",
+   "name": "一川",
+   "alternateName": "Chuanis",
+   "jobTitle": "发明人",
+   "worksFor": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "sameAs": [
+    "https://github.com/LucasAegis"
+   ]
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-agentic",
+   "name": "一种基于多智能体协同的自动化软件开发方法及设备",
+   "applicationNumber": "2026111307340",
+   "filingDate": "2026-07-28",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "url": "https://chuanis.com/portfolio/agentic/index.html"
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-safelink",
+   "name": "一种安全序列化电连接系统及方法",
+   "patentNumber": "CN 122225590 A",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "url": "https://chuanis.com/portfolio/safelink/index.html"
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-voice",
+   "name": "一种离线连续语音转写与动态替换方法及电子设备",
+   "patentNumber": "CN 122201305 A",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "url": "https://chuanis.com/portfolio/voice/index.html"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://chuanis.com/#aegis-voice-android",
+   "name": "AEGIS 离线语音键盘",
+   "alternateName": "Aegis Voice",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Android 14 及以上",
+   "softwareRequirements": "骁龙 8 Gen 3 及以上、12GB LPDDR5X",
+   "inLanguage": "en",
+   "description": "离线连续语音转写：音频按说话速度进入流式管道，停止录音时队列已经排空，最终文字在一两秒内渲染完成。建立在专利 CN 122201305 A 之上。",
+   "creator": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "isBasedOn": {
+    "@id": "https://chuanis.com/#patent-voice"
+   },
+   "installUrl": "https://play.google.com/store/apps/details?id=com.aegis.voice"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://chuanis.com/#fanxing-buyu-harmonyos",
+   "name": "繁星不语输入法",
+   "alternateName": "Fanxing Buyu",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "HarmonyOS NEXT",
+   "inLanguage": "zh",
+   "description": "纯血鸿蒙中文输入法，不设硬件门槛：能装鸿蒙 NEXT 的最低机型 Mate 60 已完成实测。",
+   "creator": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "installUrl": "https://appgallery.huawei.com/app/detail?id=com.fanxing.voice&channelId=SHARE&source=appshare"
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://chuanis.com/#patent-archive",
+   "name": "CHUANIS 原创专利公开档案",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://chuanis.com/#patent-agentic"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://chuanis.com/#patent-safelink"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@id": "https://chuanis.com/#patent-voice"
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/">
