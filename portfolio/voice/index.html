@@ -11,22 +11,42 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "Patent",
- "@id": "https://chuanis.com/#patent-voice",
- "name": "一种离线连续语音转写与动态替换方法及电子设备",
- "patentNumber": "CN 122201305 A",
- "inventor": {
-  "@id": "https://chuanis.com/#person"
- },
- "url": "https://chuanis.com/portfolio/voice/index.html",
- "abstract": "本发明公开一种离线连续语音转写与动态替换方法及电子设备，在纯本地环境下将音频流切片后分发至异步双轨：快轨先出草稿消除视觉延迟，慢轨深度推理生成定稿，再按时间戳无感替换。",
- "inLanguage": "zh-CN",
- "copyrightHolder": {
-  "@id": "https://chuanis.com/#org"
- },
- "isPartOf": {
-  "@id": "https://chuanis.com/portfolio.html#page"
- }
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://chuanis.com/portfolio/voice/index.html#page",
+   "url": "https://chuanis.com/portfolio/voice/index.html",
+   "inLanguage": "zh",
+   "mainEntity": {
+    "@id": "https://chuanis.com/#patent-voice"
+   },
+   "about": {
+    "@id": "https://chuanis.com/#patent-voice"
+   },
+   "isPartOf": {
+    "@id": "https://chuanis.com/portfolio.html#page"
+   }
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-voice",
+   "name": "一种离线连续语音转写与动态替换方法及电子设备",
+   "alternateName": "Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device",
+   "abstract": "本发明公开一种离线连续语音转写与动态替换方法及电子设备，在纯本地环境下将音频流切片后分发至异步双轨：快轨先出草稿消除视觉延迟，慢轨深度推理生成定稿，再按时间戳无感替换。",
+   "url": "https://chuanis.com/portfolio/voice/index.html",
+   "inLanguage": "zh-CN",
+   "patentNumber": "CN 122201305 A",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "copyrightHolder": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://chuanis.com/portfolio.html#page"
+   }
+  }
+ ]
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/portfolio/voice/index.html">
