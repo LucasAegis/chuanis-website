@@ -24,6 +24,44 @@
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/index.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/index.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/index.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://chuanis.com/en/blueprints/index.html#page",
+   "url": "https://chuanis.com/en/blueprints/index.html",
+   "about": [
+    {
+     "@id": "https://chuanis.com/#patent-voice"
+    },
+    {
+     "@id": "https://chuanis.com/#patent-safelink"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://chuanis.com/en/blueprints/index.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "CHUANIS",
+     "item": "https://chuanis.com/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blueprints",
+     "item": "https://chuanis.com/en/blueprints/index.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="nav">
@@ -53,7 +91,7 @@
                 <span class="tag">ANTI-OOM</span>
                 <span class="tag">OPEN-SOURCE</span>
             </div>
-            <h2 class="card-title">Voice Core · Fully offline on-device continuous speech transcription engine</h2>
+            <h2 class="card-title"><a href="voice-core.html">Voice Core · Fully offline on-device continuous speech transcription engine</a></h2>
             <div class="card-subtitle">CN 122201305 A</div>
             <p class="card-desc">
                 Asynchronous dual-track concurrency, dynamic slicing, timestamp anchoring and in-place UI replacement, fully offline. Patent CN 122201305 A.
@@ -66,10 +104,23 @@
                 <span class="tag">ANTI-COUNTERFEIT</span>
                 <span class="tag">ZERO NETWORK</span>
             </div>
-            <h2 class="card-title">Technical whitepaper on instant physical-layer genuine-part verification</h2>
+            <h2 class="card-title"><a href="physical-layer-auth.html">Technical whitepaper on instant physical-layer genuine-part verification</a></h2>
             <div class="card-subtitle">CN 122225590 A</div>
             <p class="card-desc">
                 With no secure chip or standard data protocol, event counting and identity verification are performed through voltage changes at the contact interface. It applies to printer consumables, safe accessories, medical disposables, battery packs and complete devices.
+            </p>
+        </div>
+
+        <div class="blueprint-card" onclick="window.location.href='stealth-comm.html'">
+            <div class="tags-row">
+                <span class="tag">COVERT CHANNEL</span>
+                <span class="tag">NO CARRIER</span>
+                <span class="tag">NO SHARED CLOCK</span>
+            </div>
+            <h2 class="card-title"><a href="stealth-comm.html">Physical-layer implicit communication architecture whitepaper</a></h2>
+            <div class="card-subtitle">CN 122225590 A</div>
+            <p class="card-desc">
+                With no dedicated channel and no high-frequency carrier, existing physical connections such as power contacts or sensing surfaces are reused to encode information in on/off states, voltage slopes and parameter offsets, establishing a one-way command channel between the controlling and controlled system.
             </p>
         </div>
     <div class="footer-right meta"><a href="../index.html">Patent archive ↑</a><br><a href="../voice/privacy.html">Privacy notice</a><br>© 2026 CHUANIS</div>
