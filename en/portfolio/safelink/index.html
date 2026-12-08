@@ -21,22 +21,42 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "Patent",
- "@id": "https://chuanis.com/#patent-safelink",
- "name": "Secure Serialized Electrical Connection System and Method",
- "patentNumber": "CN 122225590 A",
- "inventor": {
-  "@id": "https://chuanis.com/#person"
- },
- "url": "https://chuanis.com/en/portfolio/safelink/index.html",
- "abstract": "The invention relates to a secure serialized electrical connection system and method. Through sequenced control — non-main-circuit verification first, then load confirmation, then main-circuit enablement — it achieves reliable establishment, maintenance and disconnection of physical contact electrical connections in complex or high-risk environments.",
- "inLanguage": "en",
- "copyrightHolder": {
-  "@id": "https://chuanis.com/#org"
- },
- "isPartOf": {
-  "@id": "https://chuanis.com/en/portfolio.html#page"
- }
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://chuanis.com/en/portfolio/safelink/index.html#page",
+   "url": "https://chuanis.com/en/portfolio/safelink/index.html",
+   "inLanguage": "en",
+   "mainEntity": {
+    "@id": "https://chuanis.com/#patent-safelink"
+   },
+   "about": {
+    "@id": "https://chuanis.com/#patent-safelink"
+   },
+   "isPartOf": {
+    "@id": "https://chuanis.com/en/portfolio.html#page"
+   }
+  },
+  {
+   "@type": "Patent",
+   "@id": "https://chuanis.com/#patent-safelink",
+   "name": "Secure Serialized Electrical Connection System and Method",
+   "alternateName": "一种安全序列化电连接系统及方法",
+   "abstract": "The invention relates to a secure serialized electrical connection system and method. Through sequenced control — non-main-circuit verification first, then load confirmation, then main-circuit enablement — it achieves reliable establishment, maintenance and disconnection of physical contact electrical connections in complex or high-risk environments.",
+   "url": "https://chuanis.com/en/portfolio/safelink/index.html",
+   "inLanguage": "en",
+   "patentNumber": "CN 122225590 A",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "copyrightHolder": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://chuanis.com/en/portfolio.html#page"
+   }
+  }
+ ]
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/en/portfolio/safelink/index.html">
@@ -79,6 +99,7 @@
       <a href="../../index.html#patents">Patents</a>
       <a href="../../blueprints/index.html">Blueprints</a>
       <a href="../../index.html#products">Products</a>
+      <a href="../../problems/no-ack/index.html">Problems</a>
       <a href="../../Contact.html">Contact</a>
     </nav>
     <div class="nav-right"><a class="lang-sw" href="../../../portfolio/safelink/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="Chinese version">ZH</a><a href="../../voice/index.html">VOICE ↗</a></div>
@@ -131,11 +152,11 @@
         </nav>
       </aside>
       <div class="doc-body" data-no-i18n>
-      <section id="abstract">
+      <section id="abstract" lang="zh-CN">
         <h2>摘要</h2>
 <p>本发明提供一种安全序列化电连接方法及系统，应用于第一和第二导体系统。旨在解决高功率物理接触电连接普遍存在的建立和断开时的安全与可靠性问题。本方法通过有序、跨系统协调的安全验证与控制步骤建立连接。包括：相对运动、物理接触检测、非主回路通路使能、初步安全判断、负载验证、非主回路通路隔离，及最终主回路通路使能。在主回路工作时，系统具备最高优先级安全响应机制，始终确保安全。本技术方案不依赖复杂预先通信，通过信号链触发与隐式指令确认实现跨系统协调；并利用安全电连接进行基于电信号的信息传输，有效解决高复杂高危险环境等通信难题。本发明具有高安全性、高可靠性、鲁棒性和广泛环境适应性。</p>
       </section>
-      <section id="claims">
+      <section id="claims" lang="zh-CN">
         <h2>权利要求</h2>
 <p>1.一种用于在一第一导体系统与一第二导体系统之间建立安全序列化电连接的方法，在所述第一导体系统的对接面与所述第二导体系统的对接面已发生物理接触以形成物理接触界面信道，且所述第一导体系统的主回路导电通路的开关单元与所述第二导体系统的主回路导电通路的开关单元均处于断开状态的前提下，建立一连通所述第一导体系统与所述第二导体系统的主回路导电通路，其特征在于，所述方法依序执行以下安全接续步骤：</p>
 <p>a.非主回路导电通路使能：在所述第一导体系统与所述第二导体系统物理接触后，所述第一导体系统的非主回路导电通路的开关单元与所述第二导体系统的非主回路导电通路的开关单元均处于导通状态，从而分别使能所述第一导体系统自身的非主回路导电通路，以及使能所述第二导体系统自身的非主回路导电通路；</p>
@@ -187,7 +208,7 @@
 <p>提供给所述非主回路导电通路的工作电能，仅来源于独立于主回路能量源端的非主回路能量源端；</p>
 <p>并且，在所述主回路导电通路被完全使能之前，控制所述主回路能量源端不向所述主回路导电通路输出工作能量。</p>
       </section>
-      <section id="spec">
+      <section id="spec" lang="zh-CN">
         <h2>说明书</h2>
 <h3>一种安全序列化电连接系统及方法</h3>
 <h2>技术领域</h2>
@@ -922,12 +943,12 @@
 <p>此举可实现多个功率开关管的精确同步开通或关断，避免了因开关时序不一致而导致的环流、短路或设备损坏，是实现大功率多相并联、模块化逆变器等高级电源应用的关键技术保障。</p>
 <p>以上所描述的实施例仅为本发明技术构思的若干示例性实现，其提供具体而详细的描述，旨在充分公开本发明，而非以任何方式对本发明的保护范围构成限定。本发明的核心构思具有广泛的适用性。本领域普通技术人员在理解本发明核心构思与基本原理的基础上，能够对本文所述的技术方案进行各种形式的等效替换、修改、组合、改进或功能性扩展。凡是包含本发明核心技术特征，且在不脱离本发明精神与保护范围内的任何修改、变形或等效实现，均应被视为落入本发明所请求保护的范围之内。因此，本发明专利的实际保护范围最终将以所附的权利要求书及其等同物所界定。</p>
       </section>
-      <section id="figures">
+      <section id="figures" lang="zh-CN">
         <h2>附图</h2>
 <figure><img src="../../../portfolio/safelink/通信禁区系统架构图1.png" alt="通信禁区系统架构图1"><figcaption>图 1 · 通信禁区系统架构</figcaption></figure>
 <figure><img src="../../../portfolio/safelink/通信禁区系统架构图2.png" alt="通信禁区系统架构图2"><figcaption>图 2 · 通信禁区系统架构</figcaption></figure>
       </section>
-        <div class="doc-tail">
+        <div class="doc-tail" lang="en">
           <a href="../../index.html#patents">← 返回专利档案</a>
           <span>CHUANIS · 原创专利公开档案</span>
         </div>
