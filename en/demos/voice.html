@@ -69,6 +69,18 @@ body.embed .bar button{padding:6px 9px;font-size:10px}
 body.embed .hud .cell{padding:5px 10px}
 body.embed .hud .cell .k{font-size:9px;letter-spacing:.1em}
 body.embed .hud .cell .v{font-size:13px;margin-top:3px}
+
+/* === SEO/GEO：面包屑 + 文字摘要（嵌入态隐藏，不占 iframe 高度） === */
+.demo-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 10px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:18px}
+.demo-path a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+.demo-path a:hover{color:var(--red);border-bottom-color:var(--red)}
+.demo-path .sep2{opacity:.4}
+.demo-path [aria-current]{color:var(--ink)}
+.summary{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);max-width:840px}
+.summary h2{font:700 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--red);margin:0 0 14px}
+.summary p{margin:0 0 13px;font-size:13px;line-height:1.95;color:var(--mute)}
+.summary p b{color:var(--ink);font-weight:700}
+body.embed .demo-path,body.embed .summary{display:none}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CHUANIS">
@@ -84,9 +96,43 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/voice.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/voice.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/voice.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blueprints",
+   "item": "https://chuanis.com/en/blueprints/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Voice Core whitepaper",
+   "item": "https://chuanis.com/en/blueprints/voice-core.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Offline speech demo",
+   "item": "https://chuanis.com/en/demos/voice.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
+<nav class="demo-path" aria-label="面包屑"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../blueprints/index.html">Blueprints</a><span class="sep2">/</span><a href="../blueprints/voice-core.html">Voice Core whitepaper</a><span class="sep2">/</span><span aria-current="page">Offline speech demo</span></nav>
+
   <div class="topline"><i></i><span>PATENT MOTION STUDY · VOICE / Offline continuous speech transcription</span></div>
   <h1>Offline continuous speech · Dual-track seamless replacement</h1>
   <p class="lead">Fully offline. Speech is sliced and sent to two tracks: a fast track uses a small model to put a draft on screen, while a slow track refines it in the background with a large model; the final text is anchored to the draft by timestamp and only the differing characters are replaced.</p>
@@ -158,6 +204,13 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   </div>
 
   <div class="note">Illustrative animation: text, durations and slicing thresholds are taken from the specification of patent CN 122201305 A (preferred 500–800 ms pause cut and 8–10 s hard cut, fast track CPU / slow track NPU); parameters are examples.</div>
+  <section class="summary">
+    <h2>What this animation shows</h2>
+  <p><b>Dual-track transcription</b> sends the same audio into two inference tracks at once: a fast track puts a draft on screen with a small model, while a slow track refines it in the background with a large model. When the slow track finalises, the final text is anchored to the draft by global timestamp and <b>only the differing characters are replaced</b> — the text sharpens in place instead of being re-laid out.</p>
+  <p>Everything runs offline and audio never leaves the device. Slicing is governed by two thresholds: voice-activity silence for soft cuts (preferred 500–800 ms pause) and a compute guard for hard cuts (8–10 s forced cut).</p>
+  <p>Memory stays constant: the inference cache of one slice is released only after the next slice is finalised on screen. <b>Continuous offline recording has been measured at up to 500 minutes with a stable memory watermark.</b></p>
+  <p>The fast track buys first-character latency, the slow track buys accuracy — not a trade-off, but coarse-then-fine over the same paragraph. The fast track runs on CPU, the slow track on NPU.</p>
+  </section>
 </div>
 
 <script>
@@ -696,7 +749,5 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="../../assets/i18n-dict.js"></script>
-<script src="../../assets/i18n-runtime.js" defer></script>
 </body>
 </html>

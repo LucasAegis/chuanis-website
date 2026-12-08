@@ -73,6 +73,18 @@ body.embed .bar button{padding:6px 9px;font-size:10px}
 body.embed .hud .cell{padding:5px 10px}
 body.embed .hud .cell .k{font-size:9px;letter-spacing:.1em}
 body.embed .hud .cell .v{font-size:13px;margin-top:3px}
+
+/* === SEO/GEO：面包屑 + 文字摘要（嵌入态隐藏，不占 iframe 高度） === */
+.demo-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 10px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:18px}
+.demo-path a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+.demo-path a:hover{color:var(--red);border-bottom-color:var(--red)}
+.demo-path .sep2{opacity:.4}
+.demo-path [aria-current]{color:var(--ink)}
+.summary{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);max-width:840px}
+.summary h2{font:700 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--red);margin:0 0 14px}
+.summary p{margin:0 0 13px;font-size:13px;line-height:1.95;color:var(--mute)}
+.summary p b{color:var(--ink);font-weight:700}
+body.embed .demo-path,body.embed .summary{display:none}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CHUANIS">
@@ -88,9 +100,43 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/implicit-comm.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/implicit-comm.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/implicit-comm.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blueprints",
+   "item": "https://chuanis.com/en/blueprints/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Physical-layer implicit communication",
+   "item": "https://chuanis.com/en/blueprints/stealth-comm.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Implicit transfer demo",
+   "item": "https://chuanis.com/en/demos/implicit-comm.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
+<nav class="demo-path" aria-label="面包屑"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../blueprints/index.html">Blueprints</a><span class="sep2">/</span><a href="../blueprints/stealth-comm.html">Physical-layer implicit communication</a><span class="sep2">/</span><span aria-current="page">Implicit transfer demo</span></nav>
+
   <div class="topline"><i></i><span>CORE ARCHITECTURE · IMPLICIT COMM</span></div>
   <h1>Implicit information transfer · Logical process</h1>
   <p class="lead">No protocol and no shared clock. The receiver C2 defines its own signal cycle: physical contact → power-on anchoring → departure (T=0) → intermittent event counting → dual-timer ruling on silence → mapping-table lookup → execution at the moment of decode. The two animations present the same core architecture from the angles of connection timing and information transfer.</p>
@@ -174,6 +220,13 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 
 
   <div class="note">Illustrative animation: voltage curves and parameters are examples showing only the logical process.</div>
+  <section class="summary">
+    <h2>What this animation shows</h2>
+  <p><b>Physical-layer implicit communication</b> means sending commands with no dedicated channel and no high-frequency carrier, by reusing an existing physical connection (power contacts or a sensing surface) and encoding information in on/off states, voltage slopes and parameter offsets.</p>
+  <p>Sender and receiver share no clock, so the receiver C2 defines the signal cycle itself: <b>physical contact, power-on anchoring, departure start (T=0), intermittent event counting, dual-timer ruling on silence, mapping-table lookup, execution at the moment of decode</b>.</p>
+  <p>The hard part is deciding when a signal ends. Without a clock line, frame boundaries can only be ruled from silence length: short silence is a gap inside a frame, long silence ends the frame. Two timers keep supply jitter from triggering a false verdict.</p>
+  <p>The two animations show one logic from two angles: connection timing on one side, information transfer on the other.</p>
+  </section>
 </div>
 
 <script>
@@ -755,7 +808,5 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="../../assets/i18n-dict.js"></script>
-<script src="../../assets/i18n-runtime.js" defer></script>
 </body>
 </html>

@@ -76,6 +76,18 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   .badge{display:none}
   canvas#scene{height:auto}
 }
+
+/* === SEO/GEO：面包屑 + 文字摘要（嵌入态隐藏，不占 iframe 高度） === */
+.demo-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 10px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute);margin-bottom:18px}
+.demo-path a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+.demo-path a:hover{color:var(--red);border-bottom-color:var(--red)}
+.demo-path .sep2{opacity:.4}
+.demo-path [aria-current]{color:var(--ink)}
+.summary{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);max-width:840px}
+.summary h2{font:700 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--red);margin:0 0 14px}
+.summary p{margin:0 0 13px;font-size:13px;line-height:1.95;color:var(--mute)}
+.summary p b{color:var(--ink);font-weight:700}
+body.embed .demo-path,body.embed .summary{display:none}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CHUANIS">
@@ -91,9 +103,43 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/demos/serialization.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/demos/serialization.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/demos/serialization.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Patent archive",
+   "item": "https://chuanis.com/en/portfolio.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "SafeLink Protocol",
+   "item": "https://chuanis.com/en/portfolio/safelink/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Secure serialization demo",
+   "item": "https://chuanis.com/en/demos/serialization.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
+<nav class="demo-path" aria-label="面包屑"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../portfolio.html">Patent archive</a><span class="sep2">/</span><a href="../portfolio/safelink/index.html">SafeLink Protocol</a><span class="sep2">/</span><span aria-current="page">Secure serialization demo</span></nav>
+
   <div class="topline"><i></i><span>CORE ARCHITECTURE · SAFE SEQUENCING</span></div>
   <h1>Secure serialization · 100 ms slow motion</h1>
   <p class="lead">The 100 ms from first contact to main-loop conduction is slowed about 120 times. Watch two things:<b>How the signal is verified</b>, and<b>Why S2 must close before S1</b>. Switch to the "unexpected detachment" branch to see the fail-safe.</p>
@@ -151,6 +197,13 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   </div>
 
   <div class="note">Illustrative animation: current, signals and timers are visual representations slowed about 120 times; parameters do not represent real physical scale.</div>
+  <section class="summary">
+    <h2>What this animation shows</h2>
+  <p><b>Secure serialization</b> means two conductor systems verify each other's identity and intent before the main circuit is allowed to conduct: C2 (the powered side) verifies whether C1 (the supply side) really intends to connect, and C1 verifies whether the contact interface is real and complete. The main circuit closes only if <b>both</b> checks pass, and the whole decision finishes within 100 milliseconds.</p>
+  <p>The timing carries one hard constraint: the powered-side switch <b>S2 must close before the supply-side main switch S1</b>. Reversing the order means energising an unverified conductor.</p>
+  <p>Verification needs no dedicated clock line. The receiver runs two timers, a <b>10 ms hardware timer</b> and a <b>20 ms logic timer</b>, and only rules on a signal-period boundary once silence has ended; a single timer is thrown off by supply jitter.</p>
+  <p>On any anomaly — unexpected detachment, fingerprint count mismatch, silence timeout — both switches return to open. This is <b>fail-safe</b>: loss of integrity removes power rather than holding it.</p>
+  </section>
 </div>
 
 <script>
@@ -821,7 +874,5 @@ body.embed .hud .cell .v{font-size:13px;margin-top:3px}
   });
 })();
 </script>
-<script src="../../assets/i18n-dict.js"></script>
-<script src="../../assets/i18n-runtime.js" defer></script>
 </body>
 </html>
