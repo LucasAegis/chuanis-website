@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F1E8">
-<meta name="description" content="AEGIS Voice 离线实测档案：延迟、热词注入、噪声干扰、长时间运行稳定性，每段录像均附未经编辑的原始转写记录。">
+<meta name="description" content="AEGIS Voice 离线实测档案：延迟、热词注入、噪声干扰、长时间运行稳定性，每段录像均附未经编辑的原始转写记录。所有测试在飞行模式下完成。">
 <title>实测记录 · AEGIS Voice · CHUANIS</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CHUANIS">
 <meta property="og:title" content="实测记录 · AEGIS Voice · CHUANIS">
-<meta property="og:description" content="AEGIS Voice 离线实测档案：延迟、热词注入、噪声干扰、长时间运行稳定性，每段录像均附未经编辑的原始转写记录。">
+<meta property="og:description" content="AEGIS Voice 离线实测档案：延迟、热词注入、噪声干扰、长时间运行稳定性，每段录像均附未经编辑的原始转写记录。所有测试在飞行模式下完成。">
 <meta property="og:url" content="https://chuanis.com/voice/demo.html">
 <meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="实测记录 · AEGIS Voice · CHUANIS">
-<meta name="twitter:description" content="AEGIS Voice 离线实测档案：延迟、热词注入、噪声干扰、长时间运行稳定性。">
+<meta name="twitter:description" content="AEGIS Voice 离线实测档案：延迟、热词注入、噪声干扰、长时间运行稳定性，每段录像均附未经编辑的原始转写记录。所有测试在飞行模式下完成。">
 <meta name="twitter:image" content="https://chuanis.com/assets/og-cover.png">
 <script type="application/ld+json">
 {
@@ -30,6 +30,15 @@
    "@type": "WebPage",
    "@id": "https://chuanis.com/voice/demo.html#page",
    "url": "https://chuanis.com/voice/demo.html",
+   "name": "实测记录 · AEGIS Voice · CHUANIS",
+   "description": "AEGIS Voice 离线实测档案：延迟、热词注入、噪声干扰、长时间运行稳定性，每段录像均附未经编辑的原始转写记录。所有测试在飞行模式下完成。",
+   "inLanguage": "zh-CN",
+   "isPartOf": {
+    "@id": "https://chuanis.com/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://chuanis.com/voice/demo.html#breadcrumb"
+   },
    "about": {
     "@id": "https://chuanis.com/#aegis-voice-android"
    }
@@ -192,10 +201,10 @@
       <h2>系统状态指示</h2>
       <p>队列数与精修计数会显示引擎正在追赶的音频存量。以下四种状态均在真机上截取。</p>
       <div class="demo-status">
-        <figure><img src="images/status_queue.jpg" alt="队列堆积指示" loading="lazy"><figcaption><strong>队列堆积。</strong>音频输入快于处理速度，切片正在缓存。请保持应用在前台。</figcaption></figure>
-        <figure><img src="images/status_refining_high.jpg" alt="精修计数较高" loading="lazy"><figcaption><strong>处理债务。</strong>停止录音后仍有切片在排队。强制关闭会丢掉最后几分钟。</figcaption></figure>
-        <figure><img src="images/status_refining_low.jpg" alt="精修计数较低" loading="lazy"><figcaption><strong>即将完成。</strong>队列正在清空。等完成信号出现再操作。</figcaption></figure>
-        <figure><img src="images/status_done.jpg" alt="完成状态" loading="lazy"><figcaption><strong>完成。</strong>缓存已全部清空，文字可以复制。</figcaption></figure>
+        <figure><img width="1000" height="600" src="images/status_queue.jpg" alt="队列堆积指示" loading="lazy"><figcaption><strong>队列堆积。</strong>音频输入快于处理速度，切片正在缓存。请保持应用在前台。</figcaption></figure>
+        <figure><img width="1000" height="600" src="images/status_refining_high.jpg" alt="精修计数较高" loading="lazy"><figcaption><strong>处理债务。</strong>停止录音后仍有切片在排队。强制关闭会丢掉最后几分钟。</figcaption></figure>
+        <figure><img width="1000" height="600" src="images/status_refining_low.jpg" alt="精修计数较低" loading="lazy"><figcaption><strong>即将完成。</strong>队列正在清空。等完成信号出现再操作。</figcaption></figure>
+        <figure><img width="1000" height="600" src="images/status_done.jpg" alt="完成状态" loading="lazy"><figcaption><strong>完成。</strong>缓存已全部清空，文字可以复制。</figcaption></figure>
       </div>
     </section>
 
