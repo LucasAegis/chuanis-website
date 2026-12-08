@@ -191,6 +191,20 @@ main{position:relative;overflow-x:clip}
 .arch-frame{display:block;width:100%;height:auto;aspect-ratio:1000/500;border:0;background:var(--panel)}
 .arch-frame-tall{aspect-ratio:1000/660}
 .arch-frame-voice{aspect-ratio:1000/720}
+/* 窄屏嵌入的画布切成竖版（390×560），真实高度比桌面横版高得多。
+   占位比例若仍按 1000/720，加载瞬间会从约 250px 跳到约 700px，滚动到此处的
+   读者会看到整块内容弹跳（CLS）。下列比例按窄屏实测高度反算，把跳变压到最小。 */
+@media(max-width:899px){
+  .arch-frame{aspect-ratio:1000/2250}
+  .arch-frame-tall,.arch-frame-voice{aspect-ratio:1000/2020}
+}
+/* 平板竖屏：画布限宽 560 居中后，高度不再随容器宽度线性增长，需要单独一档占位。 */
+@media(min-width:600px) and (max-width:899px){
+  .arch-frame,.arch-frame-tall,.arch-frame-voice{aspect-ratio:1000/1275}
+}
+@media(max-width:899px) and (orientation:landscape){
+  .arch-frame,.arch-frame-tall,.arch-frame-voice{aspect-ratio:1000/500}
+}
 /* 首页两个占位主题卡 */
 .theme-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0 8px}
 .theme-pair .theme-card{border:1px solid var(--rule);padding:20px 22px;background:rgba(255,255,255,.32)}
@@ -453,6 +467,7 @@ main{position:relative;overflow-x:clip}
 @keyframes waveOut{0%{transform:scale(.1);opacity:.55}90%{opacity:.9}100%{transform:scale(7.4);opacity:0}}
 @keyframes waveIn{0%{transform:scale(1);opacity:.7}100%{transform:scale(.06);opacity:0}}
 .stage-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:clamp(34px,6vh,64px)}
+.doc-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(24px,4vh,36px)}
 .btn-solid{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:14px 26px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s}
 .btn-solid:hover{background:var(--red);color:#fff}
 .btn-line{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--rule);padding:14px 26px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);transition:border-color .3s,color .3s}

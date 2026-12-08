@@ -43,7 +43,7 @@
     /* 方向判定必须读「真正承载页面的视口」：首页把 demo 嵌在 iframe 里，
        iframe 的高由内容决定，用自身 innerHeight 会把竖屏手机判成横屏。 */
     var dirWin=window;
-    try{ if(window.parent&&window.parent!==window&&window.parent.innerWidth) dirWin=window.parent; }catch(e){}
+    try{ if(window.parent&&window.parent!==window&&window.parent.innerWidth>0&&window.parent.innerHeight>0) dirWin=window.parent; }catch(e){}
     var dirPortrait = dirWin.innerHeight >= dirWin.innerWidth;
     var portrait = cssW<900 && dirPortrait;
     MODE = cssW>=900 ? 'wide' : (portrait?'portrait':'landscape');
@@ -79,6 +79,11 @@
   }
   fit();reportHeight();
   window.addEventListener('resize',function(){fit();reportHeight();});
+  /* 首次 fit() 可能发生在父页布局未就绪时（parent.innerHeight 还是 0），
+     会被误判成横屏、把高度报小（实测首页嵌入只报 251，真实 702）。
+     布局落定后补算几次；body 尺寸若有变化再补报，父页据此校正 iframe 高度。 */
+  [0,60,200,600,1500].forEach(function(d){setTimeout(function(){fit();reportHeight();},d);});
+  if(window.ResizeObserver){try{new ResizeObserver(function(){reportHeight();}).observe(document.body);}catch(e){}}
 
   // ===== 由模拟时间推导状态（可跳帧）=====
   function voltageAt(ms){
