@@ -155,7 +155,7 @@ body.embed .demo-path,body.embed .summary{display:none}
 </head>
 <body>
 <div class="wrap">
-<nav class="demo-path" aria-label="Breadcrumb"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../blueprints/index.html">Blueprints</a><span class="sep2">/</span><a href="../blueprints/voice-core.html">Voice Core whitepaper</a><span class="sep2">/</span><a href="../portfolio/voice/index.html">Related patent</a><span class="sep2">/</span><span aria-current="page">Offline speech demo</span></nav>
+<nav class="demo-path" aria-label="Breadcrumb"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../blueprints/index.html">Blueprints</a><span class="sep2">/</span><a href="../blueprints/voice-core.html">Voice Core whitepaper</a><span class="sep2">/</span><a href="../portfolio/voice/index.html">Related patent</a><span class="sep2">/</span><span aria-current="page">Offline speech demo</span><span class="sep2">/</span><a class="path-lang" href="../../demos/voice.html" hreflang="zh-CN" lang="zh-CN">ZH</a></nav>
 
   <div class="topline"><i></i><span>PATENT MOTION STUDY · VOICE / Offline continuous speech transcription</span></div>
   <h1>Offline continuous speech · Dual-track seamless replacement</h1>
@@ -269,7 +269,7 @@ body.embed .demo-path,body.embed .summary{display:none}
   function fit(){
     var cssW=cv.clientWidth||W;
     var dirWin=window;
-    try{ if(window.parent&&window.parent!==window&&window.parent.innerWidth) dirWin=window.parent; }catch(e){}
+    try{ if(window.parent&&window.parent!==window&&window.parent.innerWidth>0&&window.parent.innerHeight>0) dirWin=window.parent; }catch(e){}
     var dirPortrait = dirWin.innerHeight >= dirWin.innerWidth;
     var portrait = cssW<900 && dirPortrait;
     MODE = cssW>=900 ? 'wide' : (portrait?'portrait':'landscape');
@@ -305,6 +305,11 @@ body.embed .demo-path,body.embed .summary{display:none}
   // Report true content height so the parent can size the iframe precisely.
   fit();reportHeight();
   window.addEventListener('resize',function(){fit();reportHeight();});
+  /* 首次 fit() 可能发生在父页布局未就绪时（parent.innerHeight 还是 0），
+     会被误判成横屏、把高度报小（实测首页嵌入只报 251，真实 702）。
+     布局落定后补算几次；body 尺寸若有变化再补报，父页据此校正 iframe 高度。 */
+  [0,60,200,600,1500].forEach(function(d){setTimeout(function(){fit();reportHeight();},d);});
+  if(window.ResizeObserver){try{new ResizeObserver(function(){reportHeight();}).observe(document.body);}catch(e){}}
 
   function box(x,y,w,h,title,active,accent){
     ctx.fillStyle=active?'rgba(181,52,42,.045)':'rgba(27,26,23,.018)';
