@@ -24,6 +24,44 @@
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/blueprints/index.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/blueprints/index.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/blueprints/index.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://chuanis.com/blueprints/index.html#page",
+   "url": "https://chuanis.com/blueprints/index.html",
+   "about": [
+    {
+     "@id": "https://chuanis.com/#patent-voice"
+    },
+    {
+     "@id": "https://chuanis.com/#patent-safelink"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://chuanis.com/blueprints/index.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "CHUANIS",
+     "item": "https://chuanis.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "技术蓝图",
+     "item": "https://chuanis.com/blueprints/index.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="nav">
@@ -53,7 +91,7 @@
                 <span class="tag">ANTI-OOM</span>
                 <span class="tag">OPEN-SOURCE</span>
             </div>
-            <h2 class="card-title">Voice Core 端侧全离线连续语音转写引擎</h2>
+            <h2 class="card-title"><a href="voice-core.html">Voice Core 端侧全离线连续语音转写引擎</a></h2>
             <div class="card-subtitle">CN 122201305 A</div>
             <p class="card-desc">
                 异步双轨并发、动态切片、时间戳锚定与 UI 原位替换，全程断网。专利 CN 122201305 A。
@@ -66,10 +104,23 @@
                 <span class="tag">ANTI-COUNTERFEIT</span>
                 <span class="tag">ZERO NETWORK</span>
             </div>
-            <h2 class="card-title">物理层瞬时正品验证技术白皮书</h2>
+            <h2 class="card-title"><a href="physical-layer-auth.html">物理层瞬时正品验证技术白皮书</a></h2>
             <div class="card-subtitle">CN 122225590 A</div>
             <p class="card-desc">
                 不依赖安全芯片与标准数据协议，通过接触界面的电压变化完成事件计数与身份核验。适用于打印机耗材、保险柜配件、医疗耗材、电池包与整机。
+            </p>
+        </div>
+
+        <div class="blueprint-card" onclick="window.location.href='stealth-comm.html'">
+            <div class="tags-row">
+                <span class="tag">COVERT CHANNEL</span>
+                <span class="tag">NO CARRIER</span>
+                <span class="tag">NO SHARED CLOCK</span>
+            </div>
+            <h2 class="card-title"><a href="stealth-comm.html">物理层隐式通信架构白皮书</a></h2>
+            <div class="card-subtitle">CN 122225590 A</div>
+            <p class="card-desc">
+                无专用通信信道、无高频载波，复用供电触点或物理感应面，把信息编码进通断、电压斜率与参数偏移的变化中，在主控与受控系统之间建立单向指令通道。
             </p>
         </div>
     <div class="footer-right meta"><a href="../index.html">专利档案 ↑</a><br><a href="../voice/privacy.html">隐私声明</a><br>© 2026 CHUANIS</div>
