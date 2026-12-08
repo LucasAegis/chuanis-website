@@ -162,7 +162,7 @@ body.embed .demo-path,body.embed .summary{display:none}
 </head>
 <body>
 <div class="wrap">
-<nav class="demo-path" aria-label="面包屑"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../portfolio.html">专利档案</a><span class="sep2">/</span><a href="../portfolio/safelink/index.html">SafeLink Protocol</a><span class="sep2">/</span><span aria-current="page">安全序列化演示</span></nav>
+<nav class="demo-path" aria-label="面包屑"><a href="../index.html">CHUANIS</a><span class="sep2">/</span><a href="../portfolio.html">专利档案</a><span class="sep2">/</span><a href="../portfolio/safelink/index.html">SafeLink Protocol</a><span class="sep2">/</span><span aria-current="page">安全序列化演示</span><span class="sep2">/</span><a class="path-lang" href="../en/demos/serialization.html" hreflang="en" lang="en">EN</a></nav>
 
   <div class="topline"><i></i><span>CORE ARCHITECTURE · SAFE SEQUENCING</span></div>
   <h1>安全序列化 · 100ms 慢放</h1>
@@ -261,7 +261,7 @@ body.embed .demo-path,body.embed .summary{display:none}
      * 同源时读父页；跨域读不到就退回自己（此时至少不会来回翻转）。 */
     var dirWin = window;
     try{
-      if(window.parent && window.parent!==window && window.parent.innerWidth) dirWin = window.parent;
+      if(window.parent && window.parent!==window && window.parent.innerWidth>0 && window.parent.innerHeight>0) dirWin = window.parent;
     }catch(e){}
     var dirPortrait = dirWin.innerHeight >= dirWin.innerWidth;
     var portrait = cssW<900 && dirPortrait;
@@ -303,6 +303,11 @@ body.embed .demo-path,body.embed .summary{display:none}
   }
   fit();reportHeight();
   window.addEventListener('resize',function(){fit();reportHeight();});
+  /* 首次 fit() 可能发生在父页布局未就绪时（parent.innerHeight 还是 0），
+     会被误判成横屏、把高度报小（实测首页嵌入只报 251，真实 702）。
+     布局落定后补算几次；body 尺寸若有变化再补报，父页据此校正 iframe 高度。 */
+  [0,60,200,600,1500].forEach(function(d){setTimeout(function(){fit();reportHeight();},d);});
+  if(window.ResizeObserver){try{new ResizeObserver(function(){reportHeight();}).observe(document.body);}catch(e){}}
 
   var DUR=11.6;                 // 动画总长（秒）
   // URL 参数：?t=9.5 直接跳到某秒；?fail=1 从意外脱离分支开始；?pause=1 打开即暂停
