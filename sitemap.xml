@@ -288,4 +288,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://chuanis.com/en/voice/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chuanis.com/voice/privacy.html"/>
   </url>
+  <url>
+    <loc>https://chuanis.com/problems/no-ack/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/problems/no-ack/"/>
+  </url>
 </urlset>
