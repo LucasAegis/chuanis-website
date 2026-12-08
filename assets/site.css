@@ -148,6 +148,9 @@ main{position:relative;overflow-x:clip}
 .sec-title .no{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--red);transform:translateY(-4px)}
 .sec-title h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw,44px);letter-spacing:-.01em;line-height:1.15}
 .sec-note{max-width:26em;font-size:13px;line-height:1.9;color:var(--ink-soft);text-align:right;text-wrap:pretty}
+.sec-note .sec-all{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.12em;color:var(--red);text-decoration:none;border-bottom:1px solid rgba(181,52,42,.35);padding-bottom:2px}
+.sec-note .sec-all:hover{border-bottom-color:var(--red)}
 @media(max-width:760px){.sec-note{text-align:left}}
 
 /* 专利行 */
@@ -262,7 +265,12 @@ main{position:relative;overflow-x:clip}
      Contact 被切成 "Cont"，要横向拖动 33px 才看得全。这里把间距和字距收窄，
      保证 ≤360 宽也能一行放下，不再有任何被切掉的词。 */
   @media(max-width:430px){
-    .nav-links{gap:10px}
+    /* 语音页导航 7 项（含 PATENTS/DOWNLOAD/GITHUB）在 390 宽放不下，
+       允许换行，避免任何一项被切掉或需要横向拖动 */
+    .nav-links{gap:10px;flex-wrap:wrap;row-gap:2px;overflow:visible;justify-content:center}
+    /* 语音站导航 7 项（含 PATENTS/YOUTUBE/GITHUB）：12px 放不下，收到 11.5px 正好一行 */
+    .nav-links:has(>a:nth-child(7)){gap:8px}
+    .nav-links:has(>a:nth-child(7)) a{font-size:11.5px;letter-spacing:.02em}
     .nav-links a{font-size:12px;letter-spacing:.06em;padding:8px 0}
     /* 390 宽：品牌 + 语言切换 + CHUANIS 会挤爆第一行，品牌断成两行、"产品"标签竖排。
        收小品牌字距、隐藏装饰标签，语言切换压薄，保证第一行永远单行不断。 */
@@ -394,6 +402,12 @@ main{position:relative;overflow-x:clip}
 .whitepaper-content img{max-width:100%;height:auto;display:block;margin:22px auto;border:1px solid var(--rule)}
 .whitepaper-content .highlight-text{color:var(--red);font-weight:500}
 .whitepaper-content .title-group,.whitepaper-content .title-meta{border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:18px}
+/* 蓝图页：所属专利入口 */
+.whitepaper-content .owner-link{display:inline-block;margin:14px 0 26px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.12em;color:var(--red);text-decoration:none;
+  border-bottom:1px solid rgba(181,52,42,.35);padding-bottom:3px;transition:.2s}
+.whitepaper-content .owner-link:hover{border-bottom-color:var(--red)}
+@media(max-width:600px){.whitepaper-content .owner-link{font-size:10px;letter-spacing:.06em;line-height:1.7}}
 .whitepaper-content .title-meta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-mute);border:0;padding:0;margin:10px 0 0}
 .whitepaper-content .mission-box,.whitepaper-content .paradigm-card,.whitepaper-content .app-card,
 .whitepaper-content .timer-item,.whitepaper-content .license-note,.whitepaper-content .image-block{
