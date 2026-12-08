@@ -361,6 +361,7 @@ main{position:relative;overflow-x:clip}
   .doc-side nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
   .doc-side .cap{display:none}
   .doc-side a{white-space:nowrap;border:1px solid var(--rule);padding:8px 14px;font-size:12px}
+  .doc-side[data-toc="five"] a{padding:8px 9px}
   .doc-side a:last-child{border-bottom:1px solid var(--rule)}
   .doc-body{font-size:14px;line-height:1.95}
   .doc-body p{text-indent:1.6em}
@@ -603,9 +604,20 @@ main{position:relative;overflow-x:clip}
   font:600 11px/1.3 var(--mono);letter-spacing:.12em;color:var(--ink-soft)}
 .p-related .r-all:hover{color:var(--red);border-color:var(--red);padding-left:0;background:none}
 
+/* 开放问题页：约束与问句列表 */
+.doc-body .q-ask{margin:24px 0 26px;padding:16px 20px;border-left:2px solid var(--red);
+  background:rgba(181,52,42,.04);text-indent:0;font-size:15.5px;line-height:1.95;color:var(--ink)}
+.doc-body .q-list{margin:16px 0 20px;padding:0;list-style:none;counter-reset:q}
+.doc-body .q-list>li{position:relative;padding:15px 0 15px 42px;border-top:1px solid var(--rule);
+  font-size:14.5px;line-height:1.9;text-indent:0;counter-increment:q}
+.doc-body .q-list>li:last-child{border-bottom:1px solid var(--rule)}
+.doc-body .q-list>li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:16px;
+  font:600 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--red)}
+.doc-body .q-list .k{display:block;font-weight:600;color:var(--ink);margin-bottom:3px}
 @media(max-width:760px){
   .p-facts{font-size:13px}
   .p-facts th{padding-right:16px}
+  .doc-body .q-list>li{padding-left:34px;font-size:14px}
   .p-three dl{grid-template-columns:1fr}
   .p-three dt{padding:16px 0 4px;border-top:1px solid var(--rule)}
   .p-three dd{border-top:0;padding:0 0 15px}
