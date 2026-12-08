@@ -21,40 +21,84 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "Patent",
- "@id": "https://chuanis.com/#patent-stealth",
- "name": "Physical-layer implicit communication series",
- "description": "Four physical-layer implicit communication method patents: signal-end boundary determination, second-system signal reception, asynchronous information exchange and information decoding.",
- "hasPart": [
+ "@graph": [
   {
-   "@type": "Patent",
-   "name": "Method for Determining the End Boundary of a Signal"
+   "@type": "WebPage",
+   "@id": "https://chuanis.com/en/portfolio/stealth/index.html#page",
+   "url": "https://chuanis.com/en/portfolio/stealth/index.html",
+   "inLanguage": "en",
+   "mainEntity": {
+    "@id": "https://chuanis.com/#patent-stealth"
+   },
+   "about": {
+    "@id": "https://chuanis.com/#patent-stealth"
+   },
+   "isPartOf": {
+    "@id": "https://chuanis.com/en/portfolio.html#page"
+   }
   },
   {
    "@type": "Patent",
-   "name": "Signal Receiving Method Applied to a Second System"
-  },
-  {
-   "@type": "Patent",
-   "name": "Asynchronous Information Exchange Method"
-  },
-  {
-   "@type": "Patent",
-   "name": "Information Decoding Method"
+   "@id": "https://chuanis.com/#patent-stealth",
+   "name": "Physical-layer implicit communication series",
+   "alternateName": "物理层隐式通信系列方法",
+   "abstract": "Full text of four method patents on physical-layer implicit communication: signal end-boundary determination with dual-timer ruling, receiver-defined signal cycles, asynchronous information exchange and information decoding.",
+   "url": "https://chuanis.com/en/portfolio/stealth/index.html",
+   "inLanguage": "en",
+   "inventor": {
+    "@id": "https://chuanis.com/#person"
+   },
+   "copyrightHolder": {
+    "@id": "https://chuanis.com/#org"
+   },
+   "hasPart": [
+    {
+     "@type": "Patent",
+     "@id": "https://chuanis.com/#patent-stealth-1",
+     "name": "Method for Determining the End Boundary of a Signal",
+     "url": "https://chuanis.com/en/portfolio/stealth/index.html",
+     "inLanguage": "en",
+     "isPartOf": {
+      "@id": "https://chuanis.com/#patent-stealth"
+     }
+    },
+    {
+     "@type": "Patent",
+     "@id": "https://chuanis.com/#patent-stealth-2",
+     "name": "Signal Receiving Method Applied to a Second System",
+     "url": "https://chuanis.com/en/portfolio/stealth/index.html",
+     "inLanguage": "en",
+     "isPartOf": {
+      "@id": "https://chuanis.com/#patent-stealth"
+     }
+    },
+    {
+     "@type": "Patent",
+     "@id": "https://chuanis.com/#patent-stealth-3",
+     "name": "Asynchronous Information Exchange Method",
+     "url": "https://chuanis.com/en/portfolio/stealth/index.html",
+     "inLanguage": "en",
+     "isPartOf": {
+      "@id": "https://chuanis.com/#patent-stealth"
+     }
+    },
+    {
+     "@type": "Patent",
+     "@id": "https://chuanis.com/#patent-stealth-4",
+     "name": "Information Decoding Method",
+     "url": "https://chuanis.com/en/portfolio/stealth/index.html",
+     "inLanguage": "en",
+     "isPartOf": {
+      "@id": "https://chuanis.com/#patent-stealth"
+     }
+    }
+   ],
+   "description": "Four physical-layer implicit communication method patents: signal-end boundary determination, second-system signal reception, asynchronous information exchange and information decoding.",
+   "isPartOf": {
+    "@id": "https://chuanis.com/en/portfolio.html#page"
+   }
   }
- ],
- "inventor": {
-  "@id": "https://chuanis.com/#person"
- },
- "url": "https://chuanis.com/en/portfolio/stealth/index.html",
- "abstract": "Full text of four method patents on physical-layer implicit communication: signal end-boundary determination with dual-timer ruling, receiver-defined signal cycles, asynchronous information exchange and information decoding.",
- "inLanguage": "en",
- "copyrightHolder": {
-  "@id": "https://chuanis.com/#org"
- },
- "isPartOf": {
-  "@id": "https://chuanis.com/en/portfolio.html#page"
- }
+ ]
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/en/portfolio/stealth/index.html">
@@ -97,6 +141,7 @@
       <a href="../../index.html#patents">Patents</a>
       <a href="../../blueprints/index.html">Blueprints</a>
       <a href="../../index.html#products">Products</a>
+      <a href="../../problems/no-ack/index.html">Problems</a>
       <a href="../../Contact.html">Contact</a>
     </nav>
     <div class="nav-right"><a class="lang-sw" href="../../../portfolio/stealth/index.html" hreflang="zh-CN" lang="zh-CN" aria-label="Chinese version">ZH</a><a href="../../voice/index.html">VOICE ↗</a></div>
@@ -146,7 +191,7 @@
         <a href="#decode">An Information Decoding Method</a>
         </nav>
       </aside>
-      <div class="doc-body" data-no-i18n>
+      <div class="doc-body" data-no-i18n lang="zh-CN">
       <section id="boundary">
         <h2>一种信号结束边界的判定方法</h2>
 <p><strong>1. 一种信号结束边界的判定方法</strong>，应用于一包含底层硬件采集单元与一逻辑控制单元的电子系统，其特征在于，所述判定方法包括以下步骤：</p>
@@ -199,7 +244,7 @@
 <p><strong>5. 根据权利要求3所述的信息解码方法</strong>，其特征在于，所述底层硬件采集单元在停止采集动作后，执行一自动复位延时计时；当所述自动复位延时计时达到一复位时长后，所述底层硬件采集单元自动恢复至初始的等待采集状态；其中，所述复位时长的时间值大于所述最终确认时长的时间值与所述预设硬件超时时长的时间值之差，以使得所述底层硬件采集单元的恢复动作发生于所述逻辑控制单元执行完成所述最终界定之后。</p>
 <p><strong>6. 根据权利要求1所述的信息解码方法</strong>，其特征在于，所述目标特征参数的提取方式由以下至少一项构成：物理特征值提取：所述物理特征的感应值进入并停留在一个区别于所述初始稳定状态范围的新稳态区间，所述第二系统提取该新稳态区间的物理特征值作为所述目标特征参数；离散事件特征提取：所述物理特征的变化表现为一个或多个离散信号事件，所述第二系统记录验证为有效的离散信号事件的总次数值，或记录单个离散信号事件所维持的时间值，作为所述目标特征参数；状态演变特征提取：所述物理特征完成一特定的演变过程，所述第二系统记录完成该特定的演变过程所消耗的时间值，作为所述目标特征参数。</p>
       </section>
-        <div class="doc-tail">
+        <div class="doc-tail" lang="en">
           <a href="../../index.html#patents">← 返回专利档案</a>
           <span>CHUANIS · 原创专利公开档案</span>
         </div>
