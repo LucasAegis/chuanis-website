@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="CHUANIS">
 <meta property="og:title" content="Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device | CN 122201305 A | CHUANIS patent">
 <meta property="og:description" content="Full text of the Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device (CN 122201305 A): abstract, claims, specification and drawings. It resolves the trade-off between low latency and high accuracy in on-device offline speech recognition.">
-<meta property="og:url" content="https://chuanis.com/portfolio/voice/index.html">
+<meta property="og:url" content="https://chuanis.com/en/portfolio/voice/index.html">
 <meta property="og:image" content="https://chuanis.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device | CN 122201305 A | CHUANIS patent">
@@ -28,13 +28,48 @@
  "inventor": {
   "@id": "https://chuanis.com/#person"
  },
- "url": "https://chuanis.com/en/portfolio/voice/index.html"
+ "url": "https://chuanis.com/en/portfolio/voice/index.html",
+ "abstract": "The invention discloses an offline continuous speech transcription and dynamic replacement method and electronic device. In a purely local environment, the audio stream is sliced and dispatched to two asynchronous tracks: a fast track emits a draft to eliminate visual latency, a slow track performs deep inference to produce the final text, which then replaces the draft seamlessly by timestamp.",
+ "inLanguage": "en",
+ "copyrightHolder": {
+  "@id": "https://chuanis.com/#org"
+ },
+ "isPartOf": {
+  "@id": "https://chuanis.com/en/portfolio.html#page"
+ }
 }
 </script>
 <link rel="canonical" href="https://chuanis.com/en/portfolio/voice/index.html">
 <link rel="alternate" hreflang="zh-CN" href="https://chuanis.com/portfolio/voice/index.html">
 <link rel="alternate" hreflang="en" href="https://chuanis.com/en/portfolio/voice/index.html">
 <link rel="alternate" hreflang="x-default" href="https://chuanis.com/portfolio/voice/index.html">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "@id": "https://chuanis.com/en/portfolio/voice/index.html#breadcrumb",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "CHUANIS",
+   "item": "https://chuanis.com/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Patent archive",
+   "item": "https://chuanis.com/en/portfolio.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Offline voice",
+   "item": "https://chuanis.com/en/portfolio/voice/index.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="nav">
@@ -54,12 +89,36 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <canvas class="cursor-glow" aria-hidden="true"></canvas>
   <article class="doc-page wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a><span class="sep">/</span><a href="../../../portfolio.html">Patent archive</a><span class="sep">/</span><span class="here">Offline voice</span>
+    </nav>
     <div class="doc-head">
       <div class="eyebrow mono" style="color:var(--red)"><i></i><span>Original patent archive</span></div>
       <h1>Offline Continuous Speech Transcription and Dynamic Replacement Method and Electronic Device</h1>
       <div class="p-num">Patent CN 122201305 A · Offline continuous speech transcription</div>
       <p class="lead">The invention discloses an offline continuous speech transcription and dynamic replacement method and electronic device. In a purely local environment, the audio stream is sliced and dispatched to two asynchronous tracks: a fast track emits a draft to eliminate visual latency, a slow track performs deep inference to produce the final text, which then replaces the draft seamlessly by timestamp.</p>
         <a class="dl" href="../../../portfolio/voice/一种离线连续语音转写与动态替换方法及电子设备.pdf" download>↓ Download the original document (PDF)</a>
+        <table class="p-facts">
+      <caption>Patent record</caption>
+      <tbody>
+        <tr><th scope="row">Publication no.</th><td>CN 122201305 A</td></tr>
+        <tr><th scope="row">Kind</th><td>Invention application · A publication (published, not granted)</td></tr>
+        <tr><th scope="row">Field</th><td>On-device speech recognition · offline continuous transcription</td></tr>
+        <tr><th scope="row">Claims</th><td>10</td></tr>
+        <tr><th scope="row">Text language</th><td>Chinese (CNIPA publication)</td></tr>
+        <tr><th scope="row">Included here</th><td>Abstract · Claims · Specification · Drawings · Official PDF</td></tr>
+      </tbody>
+    </table>
+    <div class="p-three">
+      <dl>
+        <dt>The problem</dt>
+        <dd>On-device offline speech recognition cannot be fast and accurate at the same time: emitting text first costs accuracy, waiting for accuracy stalls the screen.</dd>
+        <dt>The solution</dt>
+        <dd>The audio stream is sliced and dispatched to two asynchronous tracks. The first speech processing module emits a draft at the first response delay and writes it straight to the display area; the second module runs deeper inference in parallel at a longer second response delay to produce the final text. The draft is then replaced in place, anchored by timestamp and screen coordinates, with no communication to any external server at any point.</dd>
+        <dt>Boundary</dt>
+        <dd>This patent covers local transcription and display replacement on the terminal only. The connection sequence at a physical contact interface belongs to Secure Serialized Electrical Connection System and Method (CN 122225590 A); control of long-horizon software development belongs to Multi-Agent Automated Software Development Method and Device.</dd>
+      </dl>
+    </div>
     </div>
     <div class="doc-layout">
       <aside class="doc-side">
@@ -374,7 +433,14 @@
         </div>
       </div>
     </div>
-  </article>
+    <nav class="p-related" aria-label="Related patents">
+    <div class="cap">Related patents</div>
+    <a href="../agentic/index.html"><span class="r-k">Application no. 2026111307340</span><span class="r-t">Multi-Agent Automated Software Development Method and Device</span></a>
+    <a href="../safelink/index.html"><span class="r-k">CN 122225590 A</span><span class="r-t">Secure Serialized Electrical Connection System and Method</span></a>
+    <a href="../stealth/index.html"><span class="r-k">Four method patents</span><span class="r-t">Stealth-Comm physical-layer implicit communication series</span></a>
+    <a class="r-all" href="../../../portfolio.html">Full patent archive ↗</a>
+  </nav>
+</article>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
